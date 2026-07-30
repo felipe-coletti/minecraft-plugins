@@ -1,0 +1,16 @@
+name: iFly
+description: Allows players to fly even in survival mode
+version: '1.0'
+
+main: me.iPlugins.iFly.IFly
+api-version: '1.18'
+
+commands:
+  fly:
+    description: Allows to fly using /fly
+    usage: /<command>
+
+permissions:
+  iFly.fly:
+    description: Allows to fly
+    default: op
