@@ -1,13 +1,16 @@
 package io.github.felipecoletti.fcskyblock;
 
+import io.github.felipecoletti.fcskyblock.domain.Expansions;
 import io.github.felipecoletti.fcskyblock.domain.Islands;
 import io.github.felipecoletti.fcskyblock.integrations.IslandPlaceholders;
 import io.github.felipecoletti.fcskyblock.storage.SqliteIslandStore;
 import io.github.felipecoletti.fcskyblock.world.IslandBuilder;
+import io.github.felipecoletti.fcskyblock.world.Outline;
 import io.github.felipecoletti.fcskyblock.world.Protection;
 import io.github.felipecoletti.fcskyblock.world.Travel;
 import io.github.felipecoletti.fcskyblock.world.VoidGenerator;
 import io.github.felipecoletti.libraries.messages.Messages;
+import io.github.felipecoletti.libraries.money.Money;
 import org.bukkit.World;
 import org.bukkit.WorldCreator;
 import org.bukkit.configuration.ConfigurationSection;
@@ -48,9 +51,17 @@ public class SkyBlockPlugin extends JavaPlugin {
         ConfigurationSection texts = Objects.requireNonNull(getConfig().getConfigurationSection("messages"));
         Messages messages = new Messages(texts);
 
+        // Without Vault, its classes don't exist and nothing that uses them can be created.
+        Money money = getServer().getPluginManager().isPluginEnabled("Vault")
+                ? new Money(getServer().getServicesManager(), getLogger())
+                : null;
+        Purchase purchase = new Purchase(settings.world(), islands,
+                new Expansions(islands, settings.rules().growth(), Clock.systemUTC()), money, new Outline(this),
+                messages);
+
         getServer().getPluginManager().registerEvents(new Protection(settings.world(), islands, messages), this);
         Objects.requireNonNull(getCommand("island")).setExecutor(new IslandCommand(getServer(), getLogger(), islands,
-                new IslandBuilder(world, settings.chest()), new Travel(world), messages));
+                new IslandBuilder(world, settings.chest()), new Travel(world), messages, purchase));
 
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new IslandPlaceholders(getServer(), islands, getPluginMeta().getVersion()).register();

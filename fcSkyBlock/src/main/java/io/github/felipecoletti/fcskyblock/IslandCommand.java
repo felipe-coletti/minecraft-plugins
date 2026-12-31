@@ -21,7 +21,7 @@ import java.util.logging.Logger;
 
 /** {@code /island} and what comes after it. Alone, it takes the player home. */
 public final class IslandCommand implements TabExecutor {
-    private static final List<String> ACTIONS = List.of("create", "invite", "accept", "kick", "leave");
+    private static final List<String> ACTIONS = List.of("create", "invite", "accept", "kick", "leave", "buy");
     private static final List<String> ACTIONS_ON_PLAYERS = List.of("invite", "accept", "kick");
 
     private final Server server;
@@ -30,15 +30,17 @@ public final class IslandCommand implements TabExecutor {
     private final IslandBuilder builder;
     private final Travel travel;
     private final Messages messages;
+    private final Purchase purchase;
 
     public IslandCommand(Server server, Logger logger, Islands islands, IslandBuilder builder, Travel travel,
-                         Messages messages) {
+                         Messages messages, Purchase purchase) {
         this.server = server;
         this.logger = logger;
         this.islands = islands;
         this.builder = builder;
         this.travel = travel;
         this.messages = messages;
+        this.purchase = purchase;
     }
 
     @Override
@@ -51,6 +53,8 @@ public final class IslandCommand implements TabExecutor {
         switch (String.join(" ", arguments)) {
             case "" -> goHome(player, "home");
             case "create" -> create(player);
+            case "buy" -> purchase.look(player);
+            case "buy confirm" -> purchase.confirm(player);
             case "leave" -> leave(player, false);
             case "leave confirm" -> leave(player, true);
             default -> {
@@ -198,7 +202,8 @@ public final class IslandCommand implements TabExecutor {
             case NOT_INVITED -> "not-invited";
             case NOT_MEMBER -> "not-member";
             case HAS_MEMBERS -> "has-members";
-            case DONE -> throw new IllegalArgumentException("Not a failure");
+            case DONE, NOT_ON_ISLAND, AT_LIMIT, NO_OFFER, CANNOT_AFFORD, PAYMENT_FAILED ->
+                    throw new IllegalArgumentException("Not a failure of these: " + outcome);
         };
 
         messages.send(player, message, Messages.value("player", name),

@@ -1,8 +1,15 @@
 # The world of the islands. The plugin creates it, empty. Never the name of a world you already have.
 world: skyblock
 
-# How far from the center of an island its members can build, in blocks: from 1 to 200.
-radius: 100
+# Islands are measured in chunks, the squares of 16 by 16 blocks that the game shows with F3 and G.
+chunks:
+  # The side of the square that every island has from the start: an odd number from 1 to 25.
+  start: 3
+  # The side of the square that it can grow to, with chunks bought with /island buy. The same as start sells none.
+  max: 13
+  # What the first chunk costs and how much more each one costs than the one before. Selling them needs Vault.
+  price: 1000
+  price-increase: 100
 
 # How many players share an island, its owner included.
 max-members: 4
@@ -43,4 +50,12 @@ messages:
   has-members: '<red>You are the owner. Remove everyone with /island kick before you leave.'
   confirm-abandon: '<red>You are the owner: the island will be lost forever, with all it has. To go on, use /island leave confirm.'
   abandoned: '<gray>You abandoned the island.'
+  chunk-offer: '<gray>The chunk ahead of you costs <green><price></green>. To buy it within a minute, use <green>/island buy confirm</green>.'
+  chunk-bought: '<gray><white><player></white> bought another chunk for the island.'
+  not-on-island: '<red>Go to your island and look at the side where you want it to grow.'
+  at-limit: "<red>The island can't grow further to that side."
+  no-offer: '<red>There is no offer for you now. See one with /island buy.'
+  cannot-afford: '<red>The chunk costs <price> and you have <balance>.'
+  payment-failed: '<red>The payment failed. Nothing was charged.'
+  no-economy: "<red>This server doesn't sell chunks."
   protected: "<red>You can't do that here."

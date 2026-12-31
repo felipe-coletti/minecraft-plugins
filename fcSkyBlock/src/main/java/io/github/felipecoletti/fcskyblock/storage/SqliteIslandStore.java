@@ -2,6 +2,7 @@ package io.github.felipecoletti.fcskyblock.storage;
 
 import io.github.felipecoletti.fcskyblock.domain.Island;
 import io.github.felipecoletti.fcskyblock.domain.IslandStore;
+import io.github.felipecoletti.fcskyblock.domain.Plot;
 import io.github.felipecoletti.libraries.storage.Database;
 
 import java.nio.file.Path;
@@ -36,6 +37,14 @@ public final class SqliteIslandStore implements IslandStore, AutoCloseable {
                     player TEXT PRIMARY KEY,
                     seconds INTEGER NOT NULL
                 ) STRICT
+                """,
+                """
+                CREATE TABLE IF NOT EXISTS plot (
+                    island INTEGER NOT NULL REFERENCES island (number) ON DELETE CASCADE,
+                    x INTEGER NOT NULL,
+                    z INTEGER NOT NULL,
+                    PRIMARY KEY (island, x, z)
+                ) STRICT
                 """);
     }
 
@@ -46,9 +55,15 @@ public final class SqliteIslandStore implements IslandStore, AutoCloseable {
                 .stream()
                 .collect(Collectors.groupingBy(Member::island,
                         Collectors.mapping(Member::player, Collectors.toSet())));
+        var plots = database.select("SELECT island, x, z FROM plot",
+                        row -> new Bought(row.getLong(1), new Plot(row.getInt(2), row.getInt(3))))
+                .stream()
+                .collect(Collectors.groupingBy(Bought::island,
+                        Collectors.mapping(Bought::plot, Collectors.toSet())));
 
         return database.select("SELECT number, owner FROM island", row -> new Island(row.getLong(1),
-                UUID.fromString(row.getString(2)), members.getOrDefault(row.getLong(1), Set.of())));
+                UUID.fromString(row.getString(2)), members.getOrDefault(row.getLong(1), Set.of()),
+                plots.getOrDefault(row.getLong(1), Set.of())));
     }
 
     @Override
@@ -59,7 +74,7 @@ public final class SqliteIslandStore implements IslandStore, AutoCloseable {
                     owner.toString(), when.getEpochSecond());
 
             return database.select("INSERT INTO island (owner) VALUES (?) RETURNING number",
-                    row -> new Island(row.getLong(1), owner, Set.of()), owner.toString()).getFirst();
+                    row -> new Island(row.getLong(1), owner, Set.of(), Set.of()), owner.toString()).getFirst();
         });
     }
 
@@ -77,6 +92,11 @@ public final class SqliteIslandStore implements IslandStore, AutoCloseable {
     @Override
     public void removeMember(UUID player) {
         database.update("DELETE FROM member WHERE player = ?", player.toString());
+    }
+
+    @Override
+    public void addPlot(long island, Plot plot) {
+        database.update("INSERT INTO plot (island, x, z) VALUES (?, ?, ?)", island, plot.x(), plot.z());
     }
 
     @Override
@@ -99,5 +119,8 @@ public final class SqliteIslandStore implements IslandStore, AutoCloseable {
     }
 
     private record Member(long island, UUID player) {
+    }
+
+    private record Bought(long island, Plot plot) {
     }
 }

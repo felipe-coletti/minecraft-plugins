@@ -5,12 +5,12 @@ author: Felipe Coletti
 
 main: io.github.felipecoletti.fcskyblock.SkyBlockPlugin
 api-version: '1.21.11'
-softdepend: [PlaceholderAPI]
+softdepend: [PlaceholderAPI, Vault]
 
 commands:
   island:
-    description: Creates an island, goes to it and chooses who shares it
-    usage: /<command> [create|invite <player>|accept <player>|kick <player>|leave]
+    description: Creates an island, goes to it, chooses who shares it and makes it larger
+    usage: /<command> [create|invite <player>|accept <player>|kick <player>|leave|buy]
     aliases: [is]
     permission: fcskyblock.island
 

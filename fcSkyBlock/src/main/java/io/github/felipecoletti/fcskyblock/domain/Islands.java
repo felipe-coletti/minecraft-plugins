@@ -40,9 +40,12 @@ public final class Islands {
     public Optional<Island> at(int blockX, int blockZ) {
         Cell cell = Cell.at(blockX, blockZ);
 
-        return cell.covers(blockX, blockZ, rules.radius())
-                ? Optional.ofNullable(byCell.get(cell))
-                : Optional.empty();
+        return Optional.ofNullable(byCell.get(cell))
+                .filter(island -> island.covers(cell.plotAt(blockX, blockZ), rules.growth().start()));
+    }
+
+    Optional<Island> numbered(long number) {
+        return Optional.ofNullable(byCell.get(Cell.of(number)));
     }
 
     /** How long until the player can create an island, or zero. */
@@ -170,6 +173,11 @@ public final class Islands {
         forget(island);
 
         return Outcome.DONE;
+    }
+
+    void expand(Island island, Plot plot) {
+        store.addPlot(island.number(), plot);
+        remember(island.with(plot));
     }
 
     private void remove(Island island, UUID member) {
