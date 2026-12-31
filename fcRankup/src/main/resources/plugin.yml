@@ -1,0 +1,27 @@
+name: fcRankup
+description: Ranks that players buy one after the other
+version: '${project.version}'
+author: Felipe Coletti
+
+main: io.github.felipecoletti.fcrankup.RankupPlugin
+api-version: '1.21.11'
+depend: [Vault]
+softdepend: [PlaceholderAPI]
+
+commands:
+  rankup:
+    description: Buys the next rank
+    usage: /<command>
+    permission: fcrankup.rankup
+  ranks:
+    description: Shows every rank and its cost
+    usage: /<command>
+    permission: fcrankup.ranks
+
+permissions:
+  fcrankup.rankup:
+    description: Allows to buy the next rank
+    default: true
+  fcrankup.ranks:
+    description: Allows to see the ranks
+    default: true
