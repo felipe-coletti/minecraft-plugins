@@ -15,19 +15,7 @@
 
     <name>fcPermissions</name>
 
-    <properties>
-        <plugin.package>io.github.felipecoletti.fcpermissions</plugin.package>
-    </properties>
-
     <dependencies>
-        <dependency>
-            <groupId>io.github.felipe-coletti</groupId>
-            <artifactId>messages</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>io.github.felipe-coletti</groupId>
-            <artifactId>storage</artifactId>
-        </dependency>
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
@@ -57,8 +45,14 @@
     <build>
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-shade-plugin</artifactId>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <configuration>
+                    <sources>
+                        <source>../libraries/messages/src/main/java</source>
+                        <source>../libraries/storage/src/main/java</source>
+                    </sources>
+                </configuration>
             </plugin>
         </plugins>
     </build>

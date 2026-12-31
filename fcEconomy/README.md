@@ -5,7 +5,7 @@ Player balances for [Paper](https://papermc.io) servers. Other plugins reach the
 Built against the Paper API 1.21.11, with Java 21. It needs Vault and, for the placeholders, [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI).
 
 ```bash
-mvn verify -pl fcEconomy -am
+mvn verify -pl fcEconomy
 ```
 
 The command runs in the root of the repository and writes the plugin to `fcEconomy/target/`; it goes in the server's `plugins/` folder. Use one economy plugin per server.

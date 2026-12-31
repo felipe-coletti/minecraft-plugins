@@ -3,7 +3,7 @@
 Built against the Spigot API 1.18.2, with Java 17.
 
 ```bash
-mvn verify -pl fcFly -am
+mvn verify -pl fcFly
 ```
 
 The command runs in the root of the repository and writes the plugin to `fcFly/target/`; it goes in the server's `plugins/` folder.

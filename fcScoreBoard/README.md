@@ -5,7 +5,7 @@ A sidebar for [Paper](https://papermc.io) servers that shows what any plugin giv
 Built against the Paper API 1.21.11, with Java 21. It needs PlaceholderAPI.
 
 ```bash
-mvn verify -pl fcScoreBoard -am
+mvn verify -pl fcScoreBoard
 ```
 
 The command runs in the root of the repository and writes the plugin to `fcScoreBoard/target/`; it goes in the server's `plugins/` folder. The title, the lines and how often they are updated are in [`config.yml`](src/main/resources/config.yml).

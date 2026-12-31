@@ -19,7 +19,7 @@ It needs Java 21 and Maven.
 mvn verify
 ```
 
-It builds and tests every plugin and writes each to the `target/` of its folder. To build a single one, `mvn verify -pl fcRankup -am`.
+It builds and tests every plugin and writes each to the `target/` of its folder. To build a single one, `mvn verify -pl fcRankup`.
 
 The versions of the dependencies and of what builds the plugins are in [`pom.xml`](pom.xml), once for all of them. `.mvn/checksums` holds the hash of everything Maven downloads and the build fails on a file that doesn't match. After changing a version, record the new hashes and review them:
 

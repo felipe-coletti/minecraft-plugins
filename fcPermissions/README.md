@@ -5,7 +5,7 @@ Groups and permissions for [Paper](https://papermc.io) servers. Any plugin sees 
 Built against the Paper API 1.21.11, with Java 21. Vault, for plugins that change groups such as [fcRankup](../fcRankup), and [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI) are optional.
 
 ```bash
-mvn verify -pl fcPermissions -am
+mvn verify -pl fcPermissions
 ```
 
 The command runs in the root of the repository and writes the plugin to `fcPermissions/target/`; it goes in the server's `plugins/` folder. Use one permission plugin per server.

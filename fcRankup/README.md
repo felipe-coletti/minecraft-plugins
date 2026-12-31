@@ -5,7 +5,7 @@ Ranks that players buy one after the other, for [Paper](https://papermc.io) serv
 Built against the Paper API 1.21.11, with Java 21. It needs Vault, an economy, such as [fcEconomy](../fcEconomy), a permission plugin with groups, such as [LuckPerms](https://luckperms.net), and, for the placeholders, [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI).
 
 ```bash
-mvn verify -pl fcRankup -am
+mvn verify -pl fcRankup
 ```
 
 The command runs in the root of the repository and writes the plugin to `fcRankup/target/`; it goes in the server's `plugins/` folder. Before the first rank is sold, create a group in the permission plugin for each rank and give it the permissions of that rank.
