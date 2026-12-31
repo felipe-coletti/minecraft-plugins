@@ -1,9 +1,9 @@
-name: fcRankup
+name: fcRankUp
 description: Ranks that players buy one after the other
 version: '${project.version}'
 author: Felipe Coletti
 
-main: io.github.felipecoletti.fcrankup.RankupPlugin
+main: io.github.felipecoletti.fcrankup.RankUpPlugin
 api-version: '1.21.11'
 depend: [Vault]
 softdepend: [PlaceholderAPI]

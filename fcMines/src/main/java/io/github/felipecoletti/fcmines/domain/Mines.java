@@ -10,15 +10,8 @@ public record Mines(List<Mine> all) {
         all = List.copyOf(all);
 
         for (Mine mine : all) {
-            Arrival arrival = mine.arrival();
-            int x = (int) Math.floor(arrival.x());
-            int y = (int) Math.floor(arrival.y());
-            int z = (int) Math.floor(arrival.z());
-
             for (Mine other : all) {
-                // Both the feet and the head, for whoever arrives not to be buried.
-                if (other.area().contains(mine.area().world(), x, y, z)
-                        || other.area().contains(mine.area().world(), x, y + 1, z)) {
+                if (other instanceof ClassicMine && buries(other.area(), mine)) {
                     throw new IllegalArgumentException("players arrive at " + mine.name() + " inside " + other.name());
                 }
 
@@ -27,6 +20,20 @@ public record Mines(List<Mine> all) {
                 }
             }
         }
+    }
+
+    // Both the feet and the head.
+    private static boolean buries(Area area, Mine mine) {
+        Arrival arrival = mine.arrival();
+        int x = (int) Math.floor(arrival.x());
+        int y = (int) Math.floor(arrival.y());
+        int z = (int) Math.floor(arrival.z());
+
+        return area.contains(mine.area().world(), x, y, z) || area.contains(mine.area().world(), x, y + 1, z);
+    }
+
+    public List<ClassicMine> classic() {
+        return all.stream().filter(ClassicMine.class::isInstance).map(ClassicMine.class::cast).toList();
     }
 
     public Optional<Mine> find(String name) {

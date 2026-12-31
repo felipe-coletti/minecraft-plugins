@@ -2,9 +2,11 @@ package io.github.felipecoletti.fcmines;
 
 import io.github.felipecoletti.fcmines.domain.Area;
 import io.github.felipecoletti.fcmines.domain.Arrival;
+import io.github.felipecoletti.fcmines.domain.ClassicMine;
 import io.github.felipecoletti.fcmines.domain.Mine;
 import io.github.felipecoletti.fcmines.domain.Mines;
 import io.github.felipecoletti.fcmines.domain.Mixture;
+import io.github.felipecoletti.fcmines.domain.NaturalMine;
 import io.github.felipecoletti.libraries.yaml.StrictYaml;
 import org.bukkit.Material;
 
@@ -15,17 +17,22 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /** Reads {@code mines.yml}. */
 final class MinesFile {
     private static final Pattern NAME = Pattern.compile("[a-z0-9_-]+");
-    private static final Set<String> KEYS =
-            Set.of("world", "from", "to", "arrival", "blocks", "minutes", "refill-below");
+    private static final Set<String> CLASSIC =
+            Set.of("mode", "world", "from", "to", "arrival", "blocks", "minutes", "refill-below");
+    private static final Set<String> NATURAL =
+            Set.of("mode", "world", "from", "to", "arrival", "ores", "meanwhile", "seconds");
+    private static final String STONE = "stone";
     private static final int MAX_COORDINATE = 30_000_000;
     // A side this long is already 16 chunks, all kept loaded while the mine is filled.
     private static final int MAX_SIDE = 256;
     private static final long MAX_VOLUME = 1_000_000;
     private static final int MAX_MINUTES = 24 * 60;
+    private static final int MAX_SECONDS = MAX_MINUTES * 60;
 
     private MinesFile() {
     }
@@ -44,7 +51,15 @@ final class MinesFile {
                     + "other than " + String.join(" and ", MineCommand.ACTIONS));
         }
 
-        Map<?, ?> parts = StrictYaml.map(content, name, KEYS);
+        Map<?, ?> parts = StrictYaml.map(content, name);
+        String mode = String.valueOf(parts.get("mode"));
+
+        if (!mode.equals("classic") && !mode.equals("natural")) {
+            throw new IllegalArgumentException(name + " needs a mode, classic or natural");
+        }
+
+        boolean natural = mode.equals("natural");
+        StrictYaml.map(content, name, natural ? NATURAL : CLASSIC);
 
         if (!(parts.get("world") instanceof String world)) {
             throw new IllegalArgumentException(name + " needs the name of its world");
@@ -52,16 +67,35 @@ final class MinesFile {
 
         Area area = Area.between(world, corner(parts.get("from"), name + ", from"),
                 corner(parts.get("to"), name + ", to"));
+        Arrival arrival = arrival(parts.get("arrival"), name);
 
+        return natural ? natural(name, area, arrival, parts) : classic(name, area, arrival, parts);
+    }
+
+    private static Mine classic(String name, Area area, Arrival arrival, Map<?, ?> parts) {
         if (area.width() > MAX_SIDE || area.depth() > MAX_SIDE || area.volume() > MAX_VOLUME) {
             throw new IllegalArgumentException(name + " is too big: up to " + MAX_SIDE + " blocks to each side and "
                     + MAX_VOLUME + " in all");
         }
 
-        return new Mine(name, area, arrival(parts.get("arrival"), name), mixture(parts.get("blocks"), name),
+        return new ClassicMine(name, area, arrival, mixture(parts.get("blocks"), name),
                 Duration.ofMinutes(whole(parts.get("minutes"), name + ", minutes", 1, MAX_MINUTES)),
                 parts.containsKey("refill-below")
                         ? whole(parts.get("refill-below"), name + ", refill-below", 1, 99) : 0);
+    }
+
+    private static Mine natural(String name, Area area, Arrival arrival, Map<?, ?> parts) {
+        Set<String> ores = StrictYaml.texts(parts.get("ores"), name + ", ores").stream()
+                .map(ore -> block(ore, name)).collect(Collectors.toSet());
+
+        if (ores.isEmpty()) {
+            throw new IllegalArgumentException(name + " needs ores");
+        }
+
+        String meanwhile = parts.containsKey("meanwhile") ? block(parts.get("meanwhile"), name) : STONE;
+
+        return new NaturalMine(name, area, arrival, ores, meanwhile,
+                Duration.ofSeconds(whole(parts.get("seconds"), name + ", seconds", 1, MAX_SECONDS)));
     }
 
     private static int[] corner(Object content, String place) {
@@ -97,13 +131,7 @@ final class MinesFile {
     private static Mixture mixture(Object content, String name) {
         Map<String, Integer> parts = new LinkedHashMap<>();
         StrictYaml.map(content, name + ", blocks").forEach((key, value) -> {
-            Material material = Material.matchMaterial(String.valueOf(key));
-
-            if (material == null || !material.isBlock() || !material.isSolid()) {
-                throw new IllegalArgumentException(name + ": there is no solid block " + key);
-            }
-
-            if (parts.put(material.getKey().getKey(), whole(value, name + ", " + key, 1, 1_000_000)) != null) {
+            if (parts.put(block(key, name), whole(value, name + ", " + key, 1, 1_000_000)) != null) {
                 throw new IllegalArgumentException(name + ": " + key + " is there twice");
             }
         });
@@ -113,6 +141,17 @@ final class MinesFile {
         }
 
         return new Mixture(parts);
+    }
+
+    /** The name of a block that players can't be inside of. */
+    private static String block(Object content, String name) {
+        Material material = Material.matchMaterial(String.valueOf(content));
+
+        if (material == null || !material.isBlock() || !material.isSolid()) {
+            throw new IllegalArgumentException(name + ": there is no solid block " + content);
+        }
+
+        return material.getKey().getKey();
     }
 
     private static int whole(Object content, String place, int min, int max) {

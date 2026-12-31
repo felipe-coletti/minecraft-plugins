@@ -5,8 +5,8 @@ Plugins for Minecraft: Java Edition servers, in Java, one folder each. Each one 
 | Plugin | Does |
 | ------ | ---- |
 | [fcEconomy](fcEconomy) | Player balances, payments and a ranking, for any plugin that speaks Vault. |
-| [fcMines](fcMines) | Mines that fill up again, each for who has its permission. |
-| [fcRankup](fcRankup) | `/rankup` buys the next rank, with any economy and permission plugin that speaks Vault. |
+| [fcMines](fcMines) | Mines whose blocks come back, each for who has its permission. |
+| [fcRankUp](fcRankUp) | `/rankup` buys the next rank, with any economy and permission plugin that speaks Vault. |
 | [fcScoreBoard](fcScoreBoard) | A sidebar with what any plugin gives to PlaceholderAPI. |
 | [fcShop](fcShop) | A shop that buys and sells items, with any economy that speaks Vault. |
 | [fcSkyBlock](fcSkyBlock) | An island in the sky for each player and those they invite, protected from everyone else. |
@@ -21,7 +21,7 @@ It needs Java 21 and Maven.
 mvn verify
 ```
 
-It builds and tests every plugin and writes each to the `target/` of its folder. To build a single one, `mvn verify -pl fcRankup`.
+It builds and tests every plugin and writes each to the `target/` of its folder. To build a single one, `mvn verify -pl fcRankUp`.
 
 The versions of the dependencies and of what builds the plugins are in [`pom.xml`](pom.xml), once for all of them. `.mvn/checksums` holds the hash of everything Maven downloads and the build fails on a file that doesn't match. After changing a version, record the new hashes and review them:
 

@@ -1,11 +1,15 @@
 package io.github.felipecoletti.fcmines;
 
 import io.github.felipecoletti.fcmines.domain.Area;
+import io.github.felipecoletti.fcmines.domain.ClassicMine;
 import io.github.felipecoletti.fcmines.domain.Mine;
+import io.github.felipecoletti.fcmines.domain.NaturalMine;
 import io.github.felipecoletti.fcmines.domain.Refills;
+import io.github.felipecoletti.fcmines.domain.RestingOres;
 import io.github.felipecoletti.fcmines.server.Access;
 import io.github.felipecoletti.fcmines.server.Filler;
 import io.github.felipecoletti.libraries.messages.Messages;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Server;
 import org.bukkit.World;
 import org.bukkit.command.Command;
@@ -28,14 +32,17 @@ final class MineCommand implements TabExecutor {
 
     private final Server server;
     private final Refills refills;
+    private final RestingOres resting;
     private final Filler filler;
     private final Supplier<Optional<String>> reload;
     private final Messages messages;
 
     /** {@code reload} reads the mines again and answers what is wrong with them, if anything. */
-    MineCommand(Server server, Refills refills, Filler filler, Supplier<Optional<String>> reload, Messages messages) {
+    MineCommand(Server server, Refills refills, RestingOres resting, Filler filler,
+            Supplier<Optional<String>> reload, Messages messages) {
         this.server = server;
         this.refills = refills;
+        this.resting = resting;
         this.filler = filler;
         this.reload = reload;
         this.messages = messages;
@@ -79,10 +86,24 @@ final class MineCommand implements TabExecutor {
     private void list(CommandSender sender) {
         List<Mine> mines = refills.mines().all();
         messages.send(sender, mines.isEmpty() ? "no-mines" : "list-title");
-        mines.forEach(mine -> messages.send(sender, Access.has(sender, mine) ? "list-open" : "list-locked",
-                Messages.value("mine", mine.name()),
-                Messages.value("left", String.valueOf(refills.percentLeft(mine))),
-                Messages.value("time", TimeText.of(refills.timeLeft(mine)))));
+        mines.forEach(mine -> list(sender, mine));
+    }
+
+    private void list(CommandSender sender, Mine mine) {
+        TagResolver name = Messages.value("mine", mine.name());
+
+        if (!Access.has(sender, mine)) {
+            messages.send(sender, "list-locked", name);
+            return;
+        }
+
+        switch (mine) {
+            case ClassicMine classic -> messages.send(sender, "list-classic", name,
+                    Messages.value("left", String.valueOf(refills.percentLeft(classic))),
+                    Messages.value("time", TimeText.of(refills.timeLeft(classic))));
+            case NaturalMine natural -> messages.send(sender, "list-natural", name,
+                    Messages.value("time", TimeText.of(natural.after())));
+        }
     }
 
     private void go(CommandSender sender, Mine mine) {
@@ -104,6 +125,16 @@ final class MineCommand implements TabExecutor {
     }
 
     private void refill(CommandSender sender, Mine mine, boolean confirmed) {
+        switch (mine) {
+            case ClassicMine classic -> fill(sender, classic, confirmed);
+            case NaturalMine natural -> {
+                resting.hurry(natural.area());
+                messages.send(sender, "ores-back", Messages.value("mine", natural.name()));
+            }
+        }
+    }
+
+    private void fill(CommandSender sender, ClassicMine mine, boolean confirmed) {
         Area area = mine.area();
 
         if (refills.isFilling(mine)) {

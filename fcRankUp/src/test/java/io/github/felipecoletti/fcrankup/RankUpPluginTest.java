@@ -29,19 +29,19 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** The plugin as a player meets it, on a simulated server with a simulated economy and permission plugin. */
-class RankupPluginTest {
+class RankUpPluginTest {
     private final FakeEconomy economy = new FakeEconomy();
     private final FakePermission permission = new FakePermission();
     private ServerMock server;
     private Plugin vault;
-    private RankupPlugin plugin;
+    private RankUpPlugin plugin;
     private PlayerMock alice;
 
     @BeforeEach
     void startServer() {
         server = MockBukkit.mock();
         vault = MockBukkit.createMockPlugin("Vault");
-        plugin = MockBukkit.load(RankupPlugin.class);
+        plugin = MockBukkit.load(RankUpPlugin.class);
         // After the plugin, as happens with an economy that starts later.
         server.getServicesManager().register(Economy.class, economy.asVault(), vault, ServicePriority.Normal);
         server.getServicesManager().register(Permission.class, permission, vault, ServicePriority.Normal);

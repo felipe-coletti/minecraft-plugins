@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * When each mine is filled again. Safe for use by several threads.
+ * When each {@link ClassicMine} is filled again. Safe for use by several threads.
  *
  * <p>Nobody knows what happened to a mine while the server was off or its settings were others, so each one starts
  * due.
@@ -33,28 +33,28 @@ public final class Refills {
     public synchronized void replace(Mines replacement) {
         mines = replacement;
         statuses = new HashMap<>();
-        mines.all().forEach(mine -> statuses.put(mine.name(), new Status()));
+        mines.classic().forEach(mine -> statuses.put(mine.name(), new Status()));
     }
 
-    public synchronized boolean isApproved(Mine mine) {
+    public synchronized boolean isApproved(ClassicMine mine) {
         return approvals.isApproved(mine.name(), mine.area());
     }
 
-    public synchronized void approve(Mine mine) {
+    public synchronized void approve(ClassicMine mine) {
         approvals.approve(mine.name(), mine.area());
     }
 
     /** The mines without approval, which are never filled. */
-    public synchronized List<Mine> waiting() {
-        return mines.all().stream().filter(mine -> !isApproved(mine)).toList();
+    public synchronized List<ClassicMine> waiting() {
+        return mines.classic().stream().filter(mine -> !isApproved(mine)).toList();
     }
 
     /** The mines to fill now. */
-    public synchronized List<Mine> due() {
-        return mines.all().stream().filter(this::isDue).toList();
+    public synchronized List<ClassicMine> due() {
+        return mines.classic().stream().filter(this::isDue).toList();
     }
 
-    private boolean isDue(Mine mine) {
+    private boolean isDue(ClassicMine mine) {
         Status status = statuses.get(mine.name());
 
         if (status.filling) {
@@ -76,34 +76,34 @@ public final class Refills {
         return late || percentLeft(mine) < mine.refillBelow();
     }
 
-    public synchronized boolean isFilling(Mine mine) {
+    public synchronized boolean isFilling(ClassicMine mine) {
         return statuses.get(mine.name()).filling;
     }
 
-    public synchronized void started(Mine mine) {
+    public synchronized void started(ClassicMine mine) {
         Status status = statuses.get(mine.name());
         status.filling = true;
         status.filledAt = clock.instant();
         status.broken = 0;
     }
 
-    public synchronized void finished(Mine mine) {
+    public synchronized void finished(ClassicMine mine) {
         statuses.get(mine.name()).filling = false;
     }
 
-    public synchronized void blockBroken(Mine mine) {
+    public synchronized void blockBroken(ClassicMine mine) {
         statuses.get(mine.name()).broken++;
     }
 
     /** Rounded up, so only an empty mine has zero. */
-    public synchronized int percentLeft(Mine mine) {
+    public synchronized int percentLeft(ClassicMine mine) {
         long volume = mine.area().volume();
 
         return (int) Math.ceilDiv(Math.max(0, volume - statuses.get(mine.name()).broken) * 100, volume);
     }
 
     /** How long until the time to fill it comes. */
-    public synchronized Duration timeLeft(Mine mine) {
+    public synchronized Duration timeLeft(ClassicMine mine) {
         Instant filledAt = statuses.get(mine.name()).filledAt;
 
         if (filledAt == null) {

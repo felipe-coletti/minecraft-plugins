@@ -6,7 +6,7 @@ import net.milkbowl.vault.economy.EconomyResponse.ResponseType;
 
 import java.lang.reflect.Proxy;
 
-/** An economy plugin, as Vault sees it, for one player. It answers only what fcRankup asks. */
+/** An economy plugin, as Vault sees it, for one player. It answers only what fcRankUp asks. */
 final class FakeEconomy {
     double balance;
 

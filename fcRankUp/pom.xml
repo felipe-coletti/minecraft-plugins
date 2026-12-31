@@ -10,10 +10,10 @@
         <version>1</version>
     </parent>
 
-    <artifactId>fcRankup</artifactId>
+    <artifactId>fcRankUp</artifactId>
     <version>0.1.0</version>
 
-    <name>fcRankup</name>
+    <name>fcRankUp</name>
 
     <dependencies>
         <dependency>

@@ -1,7 +1,7 @@
 package io.github.felipecoletti.fcmines.integrations;
 
 import io.github.felipecoletti.fcmines.TimeText;
-import io.github.felipecoletti.fcmines.domain.Mine;
+import io.github.felipecoletti.fcmines.domain.ClassicMine;
 import io.github.felipecoletti.fcmines.domain.Refills;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.OfflinePlayer;
@@ -9,7 +9,7 @@ import org.bukkit.OfflinePlayer;
 import java.util.Optional;
 import java.util.function.Function;
 
-/** {@code %fcmines_time_<mine>%}, until it is filled again, and {@code %fcmines_left_<mine>%}, in percent. */
+/** {@code %fcmines_time_<mine>%}, until a mine is filled again, and {@code %fcmines_left_<mine>%}, in percent. */
 public final class MinePlaceholders extends PlaceholderExpansion {
     private final Refills refills;
     private final String version;
@@ -48,9 +48,10 @@ public final class MinePlaceholders extends PlaceholderExpansion {
                 .orElse(null);
     }
 
-    private Optional<String> answer(String name, String prefix, Function<Mine, String> value) {
+    private Optional<String> answer(String name, String prefix, Function<ClassicMine, String> value) {
         return name.startsWith(prefix)
-                ? refills.mines().find(name.substring(prefix.length())).map(value)
+                ? refills.mines().find(name.substring(prefix.length()))
+                        .filter(ClassicMine.class::isInstance).map(ClassicMine.class::cast).map(value)
                 : Optional.empty();
     }
 }

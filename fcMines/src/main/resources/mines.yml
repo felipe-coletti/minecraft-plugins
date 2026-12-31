@@ -1,15 +1,33 @@
-# After a change, run /mine reload. A new or moved mine also needs /mine refill <name>, once: filling it erases
-# whatever is in its area.
+# After a change, run /mine reload.
 #
-# Who has the permission fcmines.mine.<name> uses the mine. For example, take the # out of the lines below and give
-# fcmines.mine.miner to the group of that rank:
+# Who has the permission fcmines.mine.<name> uses the mine. There are two modes. To try one, take the # out of its
+# lines and give fcmines.mine.<name> to the group of a rank.
+#
+# natural: you build the place and only its ores can be broken. Each one comes back by itself, where it was.
+#
+# cave:
+#   mode: natural
+#   world: world
+#   # Two opposite corners, around all that you built. The game shows the coordinates with F3.
+#   from: [200, 30, 200]
+#   to: [260, 70, 260]
+#   # Where players arrive: x, y, z, and then where they look, as F3 shows in "Facing".
+#   arrival: [230.5, 64, 205.5, 0, 0]
+#   ores: [coal_ore, iron_ore]
+#   # The block in the place of an ore until it comes back. Without this line, stone.
+#   meanwhile: cobblestone
+#   # How long each ore takes to come back.
+#   seconds: 120
+#
+# classic: a box full of blocks, which is filled again all at once. A new or moved one also needs
+# /mine refill <name>, once: filling it erases whatever is in its area.
 #
 # miner:
+#   mode: classic
 #   world: world
-#   # Two opposite corners. The game shows the coordinates with F3.
 #   from: [100, 40, 100]
 #   to: [129, 59, 129]
-#   # Where players arrive, outside every mine: x, y, z, and then where they look, as F3 shows in "Facing".
+#   # Outside the box.
 #   arrival: [115.5, 60, 97.5, 0, 0]
 #   # How many parts of the mine each block is.
 #   blocks:
