@@ -1,0 +1,29 @@
+# The rank of who is in none of the groups below.
+starting-rank: Novice
+
+# From the first a player can buy to the last. Each group must exist in the permission plugin.
+ranks:
+  - group: miner
+    name: Miner
+    cost: 1000
+  - group: knight
+    name: Knight
+    cost: 10000
+  - group: king
+    name: King
+    cost: 100000
+
+# In MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+messages:
+  only-players: '<red>Only players can use this command.'
+  promoted: '<gray>You are now <green><rank></green>.'
+  # Shown to every player online. Leave it empty to announce nothing.
+  announcement: '<gray><white><player></white> is now <green><rank></green>.'
+  last-rank: '<gray>You already have the last rank.'
+  cannot-afford: '<red><rank> costs <cost> and you have <balance>.'
+  failed: '<red>The promotion failed and you were not charged.'
+  not-refunded: '<red>The promotion failed and <cost> could not be returned. Tell the staff.'
+  ranks-title: '<gray>Ranks'
+  ranks-start: '<gray>- <name>'
+  ranks-line: '<gray>- <name>: <cost>'
+  ranks-current: '<green>- <name> (you)'

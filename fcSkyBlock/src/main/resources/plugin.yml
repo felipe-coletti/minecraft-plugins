@@ -1,0 +1,23 @@
+name: fcSkyBlock
+description: An island in the sky for each player and those they invite
+version: '${project.version}'
+author: Felipe Coletti
+
+main: io.github.felipecoletti.fcskyblock.SkyBlockPlugin
+api-version: '1.21.11'
+softdepend: [PlaceholderAPI]
+
+commands:
+  island:
+    description: Creates an island, goes to it and chooses who shares it
+    usage: /<command> [create|invite <player>|accept <player>|kick <player>|leave]
+    aliases: [is]
+    permission: fcskyblock.island
+
+permissions:
+  fcskyblock.island:
+    description: Allows to have an island
+    default: true
+  fcskyblock.bypass:
+    description: Allows to change the islands of others
+    default: op

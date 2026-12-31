@@ -1,0 +1,46 @@
+# The world of the islands. The plugin creates it, empty. Never the name of a world you already have.
+world: skyblock
+
+# How far from the center of an island its members can build, in blocks: from 1 to 200.
+radius: 100
+
+# How many players share an island, its owner included.
+max-members: 4
+
+# How long a player waits to create another island, so nobody creates them only for the chest.
+hours-between-islands: 24
+
+# What the chest of a new island has: items of the game and how many.
+chest:
+  lava_bucket: 1
+  water_bucket: 2
+  oak_sapling: 2
+  wheat_seeds: 4
+  carrot: 1
+  bone_meal: 4
+  bread: 8
+
+# In MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+messages:
+  only-players: '<red>Only players can use this command.'
+  created: '<green>Your island is ready.'
+  home: '<gray>Welcome to your island.'
+  teleport-failed: '<red>You could not be taken to your island.'
+  has-island: '<red>You already have an island.'
+  no-island: "<red>You don't have an island. Create one with /island create or accept an invitation."
+  too-soon: '<red>You can create another island in <time>.'
+  not-online: '<red><player> is not online.'
+  not-owner: '<red>Only the owner of the island can do that.'
+  invited: '<gray>You invited <white><player></white>.'
+  invitation: '<gray><white><player></white> invited you to their island. Accept within 5 minutes with <green>/island accept <player></green>.'
+  not-invited: '<red><player> has not invited you or the invitation is over.'
+  already-has-island: '<red><player> already has an island.'
+  full: '<red>The island is full.'
+  joined: '<gray><white><player></white> now shares the island.'
+  not-member: "<red><player> doesn't share your island."
+  kicked: '<gray><white><player></white> no longer shares the island.'
+  left: '<gray>You left the island.'
+  has-members: '<red>You are the owner. Remove everyone with /island kick before you leave.'
+  confirm-abandon: '<red>You are the owner: the island will be lost forever, with all it has. To go on, use /island leave confirm.'
+  abandoned: '<gray>You abandoned the island.'
+  protected: "<red>You can't do that here."
