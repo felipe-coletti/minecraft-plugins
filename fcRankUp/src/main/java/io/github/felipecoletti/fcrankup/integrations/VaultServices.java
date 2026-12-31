@@ -3,8 +3,7 @@ package io.github.felipecoletti.fcrankup.integrations;
 import io.github.felipecoletti.fcrankup.domain.Groups;
 import io.github.felipecoletti.fcrankup.domain.Ladder;
 import io.github.felipecoletti.fcrankup.domain.Rank;
-import io.github.felipecoletti.fcrankup.domain.Wallet;
-import net.milkbowl.vault.economy.Economy;
+import io.github.felipecoletti.libraries.money.Money;
 import net.milkbowl.vault.permission.Permission;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.plugin.ServicesManager;
@@ -26,15 +25,17 @@ public final class VaultServices {
 
     private final ServicesManager services;
     private final Logger logger;
+    private final Money money;
 
     public VaultServices(ServicesManager services, Logger logger) {
         this.services = services;
         this.logger = logger;
+        money = new Money(services, logger);
     }
 
     /** What the server lacks for ranks to work at all, or empty. */
     public Optional<String> missing() {
-        if (services.load(Economy.class) == null) {
+        if (money.isMissing()) {
             return Optional.of("no economy plugin is registered in Vault");
         }
 
@@ -57,33 +58,8 @@ public final class VaultServices {
                 .toList();
     }
 
-    public String format(double amount) {
-        return economy().format(amount);
-    }
-
-    public double balance(OfflinePlayer player) {
-        return economy().getBalance(player);
-    }
-
-    public Wallet wallet(OfflinePlayer player) {
-        return new Wallet() {
-            @Override
-            public boolean has(double amount) {
-                return economy().has(player, amount);
-            }
-
-            @Override
-            public boolean withdraw(double amount) {
-                return confirmed("charge " + amount + " from", player,
-                        () -> economy().withdrawPlayer(player, amount).transactionSuccess());
-            }
-
-            @Override
-            public boolean deposit(double amount) {
-                return confirmed("return " + amount + " to", player,
-                        () -> economy().depositPlayer(player, amount).transactionSuccess());
-            }
-        };
+    public Money money() {
+        return money;
     }
 
     public Groups groups(OfflinePlayer player) {
@@ -107,7 +83,7 @@ public final class VaultServices {
         };
     }
 
-    // An exception of the other plugin counts as a refusal, so a payment already made is still returned.
+    // An exception of the other plugin counts as a refusal, so the payment is still returned.
     private boolean confirmed(String action, OfflinePlayer player, Change change) {
         RuntimeException cause = null;
 
@@ -124,22 +100,14 @@ public final class VaultServices {
         return false;
     }
 
-    private Economy economy() {
-        return required(Economy.class);
-    }
-
     private Permission permission() {
-        return required(Permission.class);
-    }
+        Permission permission = services.load(Permission.class);
 
-    private <T> T required(Class<T> service) {
-        T provider = services.load(service);
-
-        if (provider == null) {
-            throw new IllegalStateException("Vault lost its " + service.getSimpleName() + " provider");
+        if (permission == null) {
+            throw new IllegalStateException("Vault lost its permission plugin");
         }
 
-        return provider;
+        return permission;
     }
 
     @FunctionalInterface

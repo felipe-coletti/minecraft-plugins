@@ -61,7 +61,7 @@ public final class RankPlaceholders extends PlaceholderExpansion {
         return switch (name) {
             case "rank" -> ladder.name(current);
             case "next" -> next.map(Rank::name).orElse("");
-            case "cost" -> next.map(rank -> vault.format(rank.cost())).orElse("");
+            case "cost" -> next.map(rank -> vault.money().format(rank.cost())).orElse("");
             case "progress" -> Integer.toString(next.map(rank -> progress(player, rank)).orElse(100));
             default -> null;
         };
@@ -69,6 +69,6 @@ public final class RankPlaceholders extends PlaceholderExpansion {
 
     // Rounded down, so 100 always means the player can pay.
     private int progress(OfflinePlayer player, Rank next) {
-        return (int) Math.clamp(Math.floor(vault.balance(player) / next.cost() * 100), 0, 100);
+        return (int) Math.clamp(Math.floor(vault.money().balance(player) / next.cost().doubleValue() * 100), 0, 100);
     }
 }

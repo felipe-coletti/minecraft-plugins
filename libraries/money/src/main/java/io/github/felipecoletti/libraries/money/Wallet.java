@@ -1,4 +1,4 @@
-package io.github.felipecoletti.fcshop.domain;
+package io.github.felipecoletti.libraries.money;
 
 import java.math.BigDecimal;
 

@@ -37,7 +37,7 @@ public final class RankUpCommand implements TabExecutor {
             return true;
         }
 
-        switch (Promotion.attempt(ladder, vault.wallet(player), vault.groups(player))) {
+        switch (Promotion.attempt(ladder, vault.money().wallet(player), vault.groups(player))) {
             case Promotion.Promoted(Rank rank) -> {
                 messages.send(player, "promoted", rankName(rank));
                 messages.send(Audience.audience(player.getServer().getOnlinePlayers()), "announcement",
@@ -45,7 +45,8 @@ public final class RankUpCommand implements TabExecutor {
             }
             case Promotion.LastRank() -> messages.send(player, "last-rank");
             case Promotion.CannotAfford(Rank rank) -> messages.send(player, "cannot-afford",
-                    rankName(rank), cost(rank), Messages.value("balance", vault.format(vault.balance(player))));
+                    rankName(rank), cost(rank),
+                    Messages.value("balance", vault.money().format(vault.money().balance(player))));
             case Promotion.Failed ignored -> messages.send(player, "failed");
             case Promotion.NotRefunded(Rank rank) -> messages.send(player, "not-refunded", cost(rank));
         }
@@ -58,7 +59,7 @@ public final class RankUpCommand implements TabExecutor {
     }
 
     private TagResolver cost(Rank rank) {
-        return Messages.value("cost", vault.format(rank.cost()));
+        return Messages.value("cost", vault.money().format(rank.cost()));
     }
 
     @Override

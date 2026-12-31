@@ -4,6 +4,7 @@ import io.github.felipecoletti.fcrankup.domain.Ladder;
 import io.github.felipecoletti.fcrankup.domain.Rank;
 import org.bukkit.configuration.ConfigurationSection;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -24,11 +25,11 @@ public final class Settings {
             throw new IllegalArgumentException("a rank needs a group, a name and a cost: " + entry);
         }
 
-        if (!(rank.get("cost") instanceof Number cost)) {
+        if (!(rank.get("cost") instanceof Number cost) || !Double.isFinite(cost.doubleValue())) {
             throw new IllegalArgumentException("the cost of a rank must be a number: " + entry);
         }
 
-        return new Rank(text(rank, "group"), text(rank, "name"), cost.doubleValue());
+        return new Rank(text(rank, "group"), text(rank, "name"), BigDecimal.valueOf(cost.doubleValue()));
     }
 
     private static String text(Map<?, ?> rank, String key) {

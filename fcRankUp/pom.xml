@@ -46,6 +46,7 @@
                 <configuration>
                     <sources>
                         <source>../libraries/messages/src/main/java</source>
+                        <source>../libraries/money/src/main/java</source>
                     </sources>
                 </configuration>
             </plugin>

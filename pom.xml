@@ -13,6 +13,7 @@
 
     <modules>
         <module>libraries/messages</module>
+        <module>libraries/money</module>
         <module>libraries/storage</module>
         <module>libraries/yaml</module>
         <module>fcEconomy</module>

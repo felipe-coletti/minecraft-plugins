@@ -41,7 +41,7 @@ public final class RanksCommand implements TabExecutor {
         for (Rank rank : ladder.ranks()) {
             messages.send(sender, current.equals(rank.name()) ? "ranks-current" : "ranks-line",
                     Messages.value("name", rank.name()),
-                    Messages.value("cost", vault.format(rank.cost())));
+                    Messages.value("cost", vault.money().format(rank.cost())));
         }
 
         return true;

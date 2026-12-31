@@ -140,6 +140,7 @@ class RankUpPluginTest {
         "ranks: [{group: miner, name: Miner}]",
         "ranks: [{group: miner, name: Miner, cost: lots}]",
         "ranks: [{group: miner, name: Miner, cost: -1}]",
+        "ranks: [{group: miner, name: Miner, cost: .nan}]",
         "ranks: [{name: Miner, cost: 1}]"
     })
     void refusesInvalidRanks(String ranks) throws InvalidConfigurationException {
