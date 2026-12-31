@@ -1,0 +1,8 @@
+name: fcScoreBoard
+description: A sidebar with what any plugin gives to PlaceholderAPI
+version: '${project.version}'
+author: Felipe Coletti
+
+main: io.github.felipecoletti.fcscoreboard.ScoreBoardPlugin
+api-version: '1.21.11'
+depend: [PlaceholderAPI]

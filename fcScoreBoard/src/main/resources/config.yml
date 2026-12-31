@@ -1,0 +1,13 @@
+# How often the sidebar is updated, in ticks: 20 are one second.
+update-interval: 20
+
+# The title and up to 15 lines, in MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+# Any placeholder of PlaceholderAPI works. One that no plugin answers is shown as it is written.
+title: '<gold><bold>My server'
+lines:
+  - ''
+  - '<gray>Balance: <green>%fceconomy_balance_formatted%'
+  - '<gray>Rank: <white>%fcrankup_rank%'
+  - '<gray>Next: <white>%fcrankup_next%</white> (%fcrankup_progress%%)'
+  - ''
+  - '<yellow>play.example.com'
