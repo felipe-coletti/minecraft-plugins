@@ -16,6 +16,7 @@
         <module>libraries/storage</module>
         <module>fcEconomy</module>
         <module>fcFly</module>
+        <module>fcPermissions</module>
         <module>fcRankup</module>
         <module>fcScoreBoard</module>
         <module>fcSkyBlock</module>

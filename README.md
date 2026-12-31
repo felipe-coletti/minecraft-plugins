@@ -8,6 +8,7 @@ Plugins for Minecraft: Java Edition servers, in Java, one folder each. Each one 
 | [fcRankup](fcRankup) | `/rankup` buys the next rank, with any economy and permission plugin that speaks Vault. |
 | [fcScoreBoard](fcScoreBoard) | A sidebar with what any plugin gives to PlaceholderAPI. |
 | [fcSkyBlock](fcSkyBlock) | An island in the sky for each player and those they invite, protected from everyone else. |
+| [fcPermissions](fcPermissions) | Groups and permissions, for any plugin. |
 | [fcFly](fcFly) | `/fly` turns flight on and off for the player who runs it, in any game mode. |
 
 ## Building

@@ -1,0 +1,14 @@
+# From the weakest group to the strongest: where two disagree, the one below wins.
+# After a change, run /permissions reload.
+#
+# inherits: groups above this one, whose permissions it also has.
+# allow and deny: permissions. 'fcfly.*' is all that start with fcfly. and that a plugin declares.
+
+# The first group is the one of every player, without being added to it.
+default: {}
+
+moderator:
+  inherits: [default]
+  allow:
+    - minecraft.command.kick
+    - minecraft.command.teleport

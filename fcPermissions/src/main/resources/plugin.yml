@@ -1,0 +1,24 @@
+name: fcPermissions
+description: Groups and permissions, for any plugin
+version: '${project.version}'
+author: Felipe Coletti
+
+main: io.github.felipecoletti.fcpermissions.PermissionsPlugin
+api-version: '1.21.11'
+softdepend: [Vault, PlaceholderAPI]
+
+commands:
+  permissions:
+    description: Changes the groups and the permissions of players
+    usage: |
+      /<command> player <player>
+      /<command> <add|remove> <player> <group>
+      /<command> <allow|deny|unset|check> <player> <permission>
+      /<command> reload
+    aliases: [perm]
+    permission: fcpermissions.admin
+
+permissions:
+  fcpermissions.admin:
+    description: Allows to give any permission to anyone, oneself included
+    default: op

@@ -1,0 +1,26 @@
+# The groups are in groups.yml.
+
+# In MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+messages:
+  unknown-player: '<red><player> has never joined this server.'
+  unknown-group: '<red>There is no group <group> in groups.yml.'
+  everyones-group: '<red>Every player is in the group <group>.'
+  invalid-permission: '<red>"<input>" is not a permission. Write one like fcfly.fly or, for all that start the same, fcfly.*'
+  unchanged: '<gray>Nothing to change: it already was like that.'
+  group-added: '<gray><white><player></white> is now in the group <green><group></green>.'
+  group-removed: '<gray><white><player></white> is no longer in the group <green><group></green>.'
+  permission-allowed: '<gray><green><permission></green> is now allowed to <white><player></white>.'
+  permission-denied: '<gray><red><permission></red> is now denied to <white><player></white>.'
+  permission-unset: '<gray><white><permission></white> now depends on the groups of <white><player></white>.'
+  undeclared: '<yellow>No plugin declares <permission>. Some work anyway, but check the spelling.'
+  check-allowed: '<gray><white><player></white> has <green><permission></green>.'
+  check-denied: "<gray><white><player></white> doesn't have <red><permission></red>."
+  check-own: '<gray>It was given to the player directly.'
+  check-group: '<gray>It comes from the group <white><group></white>.'
+  check-other: '<gray>Nothing here decides it: it is the default or comes from another plugin.'
+  player-groups: '<gray>Groups of <white><player></white>: <green><groups>'
+  player-missing-groups: '<yellow>Groups that no longer exist: <groups>'
+  player-allowed: '<gray>- <green><permission></green> allowed'
+  player-denied: '<gray>- <red><permission></red> denied'
+  reloaded: '<gray>The groups were read again.'
+  reload-failed: '<red>Nothing changed. In groups.yml, <problem>'
