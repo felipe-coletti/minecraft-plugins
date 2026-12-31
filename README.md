@@ -1,6 +1,6 @@
 # Minecraft Plugins
 
-Plugins for Minecraft: Java Edition servers, in Java, one Maven project per folder.
+Plugins for Minecraft: Java Edition servers, in Java, one folder each. Each one works on its own.
 
 | Plugin | Does |
 | ------ | ---- |
@@ -9,6 +9,22 @@ Plugins for Minecraft: Java Edition servers, in Java, one Maven project per fold
 | [fcScoreBoard](fcScoreBoard) | A sidebar with what any plugin gives to PlaceholderAPI. |
 | [fcSkyBlock](fcSkyBlock) | An island in the sky for each player and those they invite, protected from everyone else. |
 | [fcFly](fcFly) | `/fly` turns flight on and off for the player who runs it, in any game mode. |
+
+## Building
+
+It needs Java 21 and Maven.
+
+```bash
+mvn verify
+```
+
+It builds and tests every plugin and writes each to the `target/` of its folder. To build a single one, `mvn verify -pl fcRankup -am`.
+
+The versions of the dependencies and of what builds the plugins are in [`pom.xml`](pom.xml), once for all of them. `.mvn/checksums` holds the hash of everything Maven downloads and the build fails on a file that doesn't match. After changing a version, record the new hashes and review them:
+
+```bash
+mvn clean verify -Daether.artifactResolver.postProcessor.trustedChecksums.record=true
+```
 
 ## License
 

@@ -12,15 +12,6 @@ jobs:
   test:
     runs-on: ubuntu-24.04
 
-    strategy:
-      fail-fast: false
-      matrix:
-        plugin: [fcEconomy, fcRankup, fcScoreBoard, fcSkyBlock]
-
-    defaults:
-      run:
-        working-directory: ${{ matrix.plugin }}
-
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

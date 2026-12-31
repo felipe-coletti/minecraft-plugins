@@ -3,11 +3,10 @@
 Built against the Spigot API 1.18.2, with Java 17.
 
 ```bash
-cd fcFly
-mvn package
+mvn verify -pl fcFly -am
 ```
 
-The plugin is written to `fcFly/target/`; it goes in the server's `plugins/` folder.
+The command runs in the root of the repository and writes the plugin to `fcFly/target/`; it goes in the server's `plugins/` folder.
 
 | Command | Permission | Does |
 | ------- | ---------- | ---- |

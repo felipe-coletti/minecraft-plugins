@@ -5,11 +5,10 @@ An island in the sky for each player and those they invite, for [Paper](https://
 Built against the Paper API 1.21.11, with Java 21. For the placeholders, it needs [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI).
 
 ```bash
-cd fcSkyBlock
-mvn verify
+mvn verify -pl fcSkyBlock -am
 ```
 
-The plugin is written to `fcSkyBlock/target/`; it goes in the server's `plugins/` folder. On the first start it creates an empty world for the islands.
+The command runs in the root of the repository and writes the plugin to `fcSkyBlock/target/`; it goes in the server's `plugins/` folder. On the first start it creates an empty world for the islands.
 
 | Command | Does |
 | ------- | ---- |
@@ -35,12 +34,6 @@ The permissions are in [`plugin.yml`](src/main/resources/plugin.yml). The size o
 
 Portals follow the server's own rules: one lit on an island leads to the server's Nether, which this plugin doesn't protect.
 
-## Dependencies
-
-`.mvn/checksums` holds the hash of everything Maven downloads and the build fails on a file that doesn't match. After changing a version, record the new hashes and review them:
-
-```bash
-mvn verify -Daether.artifactResolver.postProcessor.trustedChecksums.record=true
-```
+## Tests
 
 The tests cover the rules of the islands and the database. The simulated server they use, [MockBukkit](https://github.com/MockBukkit/MockBukkit), has no world generation or teleport: check the protection and the world on a real server after changing them.
