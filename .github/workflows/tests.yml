@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        plugin: [fcEconomy, fcRankup]
+        plugin: [fcEconomy, fcRankup, fcScoreBoard]
 
     defaults:
       run:
