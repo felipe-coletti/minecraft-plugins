@@ -1,0 +1,45 @@
+name: fcEconomy
+description: Player balances, for any plugin that speaks Vault
+version: '${project.version}'
+author: Felipe Coletti
+
+main: io.github.felipecoletti.fceconomy.EconomyPlugin
+api-version: '1.21.11'
+depend: [Vault]
+softdepend: [PlaceholderAPI]
+
+commands:
+  money:
+    description: Shows your balance or another player's
+    usage: /<command> [player]
+    aliases: [balance]
+    permission: fceconomy.balance
+  pay:
+    description: Pays another player
+    usage: /<command> <player> <amount>
+    permission: fceconomy.pay
+  baltop:
+    description: Shows the richest players
+    usage: /<command>
+    permission: fceconomy.top
+  eco:
+    description: Changes a player's balance
+    usage: /<command> <give|take|set> <player> <amount>
+    permission: fceconomy.admin
+
+permissions:
+  fceconomy.balance:
+    description: Allows to see one's own balance
+    default: true
+  fceconomy.balance.others:
+    description: Allows to see the balance of others
+    default: true
+  fceconomy.pay:
+    description: Allows to pay other players
+    default: true
+  fceconomy.top:
+    description: Allows to see the richest players
+    default: true
+  fceconomy.admin:
+    description: Allows to change any balance
+    default: op
