@@ -4,8 +4,8 @@ world: skyblock
 # Islands are measured in chunks, the squares of 16 by 16 blocks that the game shows with F3 and G.
 chunks:
   # The side of the square that every island has from the start: an odd number from 1 to 25.
-  start: 3
-  # The side of the square that it can grow to, with chunks bought with /island buy. The same as start sells none.
+  start: 1
+  # The side of the square that it can grow to, with chunks bought one by one with /island buy. They come empty. The same as start sells none.
   max: 13
   # What the first chunk costs and how much more each one costs than the one before. Selling them needs Vault.
   price: 1000

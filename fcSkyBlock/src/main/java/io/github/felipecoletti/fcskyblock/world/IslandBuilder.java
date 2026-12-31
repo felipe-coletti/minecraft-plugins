@@ -10,13 +10,20 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
-/** Builds a new island: a round piece of ground with a tree and a chest, all within one chunk. */
+/**
+ * Builds a new island, all within one chunk: ground in the shape of an L, with a tree at one end and a chest at the
+ * other. Players arrive at its corner, which is the middle of the chunk.
+ */
 public final class IslandBuilder {
     /** The height of the grass. */
     public static final int GROUND = 64;
 
-    private static final int TREE_X = -2;
-    private static final int CHEST_X = 2;
+    /** How many blocks thick the ground is, grass included. */
+    private static final int THICKNESS = 3;
+
+    /** How far from the corner the end of each arm is. */
+    private static final int ARM = 4;
+
     private static final int TRUNK = 4;
 
     private final World world;
@@ -29,29 +36,28 @@ public final class IslandBuilder {
 
     public void build(Cell cell) {
         Block center = world.getBlockAt(cell.centerX(), GROUND, cell.centerZ());
-        disc(center, 10, Material.GRASS_BLOCK);
-        disc(center.getRelative(0, -1, 0), 8, Material.DIRT);
-        disc(center.getRelative(0, -2, 0), 4, Material.DIRT);
-        disc(center.getRelative(0, -3, 0), 1, Material.DIRT);
-        // Can't be broken, so there is always a place to come back to.
-        center.getRelative(0, -3, 0).setType(Material.BEDROCK);
-        tree(center.getRelative(TREE_X, 1, 0));
 
-        Block chestBlock = center.getRelative(CHEST_X, 1, 0);
+        for (int depth = 0; depth < THICKNESS; depth++) {
+            ground(center.getRelative(0, -depth, 0), depth == 0 ? Material.GRASS_BLOCK : Material.DIRT);
+        }
+
+        // Can't be broken, so there is always a place to come back to.
+        center.getRelative(0, 1 - THICKNESS, 0).setType(Material.BEDROCK);
+        tree(center.getRelative(ARM, 1, 0));
+
+        Block chestBlock = center.getRelative(0, 1, ARM);
         chestBlock.setType(Material.CHEST);
         ((Chest) chestBlock.getState(false)).getBlockInventory().addItem(chest.stream()
                 .map(ItemStack::clone)
                 .toArray(ItemStack[]::new));
     }
 
-    private static void disc(Block center, int radiusSquared, Material material) {
-        int radius = (int) Math.sqrt(radiusSquared);
-
-        for (int x = -radius; x <= radius; x++) {
-            for (int z = -radius; z <= radius; z++) {
-                if (x * x + z * z <= radiusSquared) {
-                    center.getRelative(x, 0, z).setType(material);
-                }
+    /** A layer of the L, whose arms are three blocks wide. */
+    private static void ground(Block corner, Material material) {
+        for (int along = -1; along <= ARM; along++) {
+            for (int across = -1; across <= 1; across++) {
+                corner.getRelative(along, 0, across).setType(material);
+                corner.getRelative(across, 0, along).setType(material);
             }
         }
     }

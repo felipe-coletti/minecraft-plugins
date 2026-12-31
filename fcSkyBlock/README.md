@@ -26,7 +26,7 @@ The permissions are in [`plugin.yml`](src/main/resources/plugin.yml). The size o
 
 - **A world of its own:** the plugin creates the world and refuses one that already exists, so it never builds over something else. After a `/reload` the world is already there: restart the server instead.
 - **Islands never move:** each one gets a number that decides its place, 512 blocks from the next. The number is never used again, so a new island is never built on an abandoned one.
-- **Measured in chunks:** an island starts as a square of them and grows one at a time, always next to what it already has. Players see where each one ends with F3 and G.
+- **Measured in chunks:** a player starts with a single chunk, in the middle of the place reserved for them, and buys one at a time, always next to what they already have. A bought chunk comes empty: it gives room to build, not ground. Players see where each one ends with F3 and G.
 - **Room to grow:** even the largest island is over 100 blocks from the next, so growing never moves anyone.
 - **Whoever shares it can buy:** the chunk is of the island, not of who paid. It stays when they leave and is lost when the island is abandoned.
 - **Only who shares it changes it:** blocks, chests, animals and items on the ground are closed to everyone else. Monsters can always be fought. Players hurting each other is left to the server.
