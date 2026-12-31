@@ -42,6 +42,7 @@
                 <configuration>
                     <sources>
                         <source>../libraries/messages/src/main/java</source>
+                        <source>../libraries/yaml/src/main/java</source>
                     </sources>
                 </configuration>
             </plugin>

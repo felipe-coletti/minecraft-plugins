@@ -30,7 +30,7 @@ mvn clean verify -Daether.artifactResolver.postProcessor.trustedChecksums.record
 
 ## Shared code
 
-What more than one plugin does the same way is in [`libraries`](libraries), one folder for each purpose: [`messages`](libraries/messages) sends the messages of a configuration and [`storage`](libraries/storage) keeps data in a SQLite file. Each plugin that uses them carries its own copy inside its jar, so a server needs nothing else installed and two plugins never have to agree on a version.
+What more than one plugin does the same way is in [`libraries`](libraries), one folder for each purpose: [`messages`](libraries/messages) sends the messages of a configuration, [`storage`](libraries/storage) keeps data in a SQLite file and [`yaml`](libraries/yaml) reads files where a mistake must not pass unnoticed. Each plugin that uses them carries its own copy inside its jar, so a server needs nothing else installed and two plugins never have to agree on a version.
 
 ## License
 

@@ -2,11 +2,8 @@ package io.github.felipecoletti.fcshop;
 
 import io.github.felipecoletti.fcshop.domain.Price;
 import io.github.felipecoletti.fcshop.domain.Prices;
+import io.github.felipecoletti.libraries.yaml.StrictYaml;
 import org.bukkit.Material;
-import org.yaml.snakeyaml.LoaderOptions;
-import org.yaml.snakeyaml.Yaml;
-import org.yaml.snakeyaml.constructor.SafeConstructor;
-import org.yaml.snakeyaml.error.YAMLException;
 
 import java.math.BigDecimal;
 import java.util.LinkedHashMap;
@@ -25,20 +22,9 @@ final class PricesFile {
 
     /** Throws an {@link IllegalArgumentException} that says what is wrong with the text. */
     static Prices parse(String text) {
-        // The server's own configuration class would keep only the last of two prices of the same item.
-        LoaderOptions options = new LoaderOptions();
-        options.setAllowDuplicateKeys(false);
-        Object content;
-
-        try {
-            content = new Yaml(new SafeConstructor(options)).load(text);
-        } catch (YAMLException exception) {
-            throw new IllegalArgumentException(exception.getMessage(), exception);
-        }
-
-        Map<?, ?> parts = map(content, "the file", Set.of("items", "multipliers"));
+        Map<?, ?> parts = StrictYaml.map(StrictYaml.read(text), "the file", Set.of("items", "multipliers"));
         Map<String, Price> items = new LinkedHashMap<>();
-        map(parts.get("items"), "items").forEach((key, value) -> {
+        StrictYaml.map(parts.get("items"), "items").forEach((key, value) -> {
             String item = item(String.valueOf(key));
 
             if (items.put(item, price(value, item)) != null) {
@@ -51,7 +37,7 @@ final class PricesFile {
         }
 
         Map<String, BigDecimal> multipliers = new LinkedHashMap<>();
-        map(parts.get("multipliers"), "multipliers").forEach((key, value) -> {
+        StrictYaml.map(parts.get("multipliers"), "multipliers").forEach((key, value) -> {
             String name = String.valueOf(key);
 
             if (!MULTIPLIER.matcher(name).matches()) {
@@ -76,7 +62,7 @@ final class PricesFile {
     }
 
     private static Price price(Object content, String item) {
-        Map<?, ?> parts = map(content, item, Set.of("buy", "sell"));
+        Map<?, ?> parts = StrictYaml.map(content, item, Set.of("buy", "sell"));
 
         if (parts.isEmpty()) {
             throw new IllegalArgumentException(item + " needs a price to buy, to sell or both");
@@ -104,26 +90,5 @@ final class PricesFile {
 
         throw new IllegalArgumentException(place + ": \"" + content + "\" is not a number like 1500 or 1.5, above zero, "
                 + "with up to two decimal places and up to one billion");
-    }
-
-    private static Map<?, ?> map(Object content, String place, Set<String> keys) {
-        Map<?, ?> map = map(content, place);
-
-        for (Object key : map.keySet()) {
-            if (!keys.contains(String.valueOf(key))) {
-                throw new IllegalArgumentException(place + " has \"" + key + "\", which is none of "
-                        + String.join(" and ", keys.stream().sorted().toList()));
-            }
-        }
-
-        return map;
-    }
-
-    private static Map<?, ?> map(Object content, String place) {
-        return switch (content) {
-            case null -> Map.of();
-            case Map<?, ?> map -> map;
-            default -> throw new IllegalArgumentException(place + " is not written as in the example");
-        };
     }
 }
