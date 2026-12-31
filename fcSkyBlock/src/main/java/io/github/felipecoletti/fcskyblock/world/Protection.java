@@ -1,8 +1,8 @@
 package io.github.felipecoletti.fcskyblock.world;
 
-import io.github.felipecoletti.fcskyblock.Messages;
 import io.github.felipecoletti.fcskyblock.domain.Island;
 import io.github.felipecoletti.fcskyblock.domain.Islands;
+import io.github.felipecoletti.libraries.messages.Messages;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;

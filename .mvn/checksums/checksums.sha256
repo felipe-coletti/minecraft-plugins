@@ -65,6 +65,8 @@ f877d304660ac2a142f3865badfc971dec7ed73c747c7f8d5d2f5139ca736513  commons-io/com
 0c23863893a2291f5a7afdbd8d15923b3948afd87e563fa341cdcf6eae338a60  commons-io/commons-io/2.6/commons-io-2.6.pom
 50f11b09f877c294d56f24463f47d28f929cf5044f648661c0f0cfbae9a2f49c  commons-lang/commons-lang/2.6/commons-lang-2.6.jar
 ed76b8891c30b566289c743656f8a4d435986982438d40c567c626233247e711  commons-lang/commons-lang/2.6/commons-lang-2.6.pom
+0327862b4b218683349a3f8b7e4ef5f355a8dfe71593c11716d43faa624ab215  io/github/felipe-coletti/messages/1/messages-1.jar
+0cd4ac6fe2e699c458174101e518220021d35a60ca7c41c69f06e0f9de0f24b2  io/github/felipe-coletti/messages/1/messages-1.pom
 c577b181c11a8674310e56c92a91e31c010b7f04c9bd10b91c3be18374401070  io/papermc/paper/paper-api/1.21.11-R0.1-SNAPSHOT/paper-api-1.21.11-R0.1-20261212.192922-92.jar
 cc6f86c850e5199decac1364fc6110f32c4fe7df31a68700438eeaaa190b38ae  io/papermc/paper/paper-api/1.21.11-R0.1-SNAPSHOT/paper-api-1.21.11-R0.1-20261212.192922-92.pom
 cffeb6673bdf1e6e4377d684df2f55ac359cf5cf6df613e05e62deeea500936a  it/unimi/dsi/fastutil/8.5.15/fastutil-8.5.15.jar
@@ -204,8 +206,11 @@ be9318cc19895ffd5532df090df37adb5b97396d9a827f961fde65753b5a922f  org/apache/mav
 18085afbef3a17942b442135a3f0e77018cda66edd33c6b18fd18440661bc29e  org/apache/maven/plugins/maven-plugins/39/maven-plugins-39.pom
 9e64593239bb69d80b2db9e595d8c0fc3cb44cf2aa5c1ed547718b4cfd732efe  org/apache/maven/plugins/maven-plugins/41/maven-plugins-41.pom
 5b31681ea67e838a8ed1f08af891d1ae50f16dfadd3fc2b787900ed69d5f2503  org/apache/maven/plugins/maven-plugins/42/maven-plugins-42.pom
+58ddbb8e429cb5e9054c2f5f7b7cdfeb7adbcdfda21d92b67f67fa2b94edf982  org/apache/maven/plugins/maven-plugins/47/maven-plugins-47.pom
 eb4069c7fe50a313b3f5295ccd214f30402f63971c26f443f7f3e798be8cc2a7  org/apache/maven/plugins/maven-resources-plugin/3.3.1/maven-resources-plugin-3.3.1.jar
 3269d0a6e3cd614a29486f57fc86488b0f1e458a11bebc61f9408fd6c7cf85ae  org/apache/maven/plugins/maven-resources-plugin/3.3.1/maven-resources-plugin-3.3.1.pom
+185c3e9b816f3fc6c4fd2f3bf17e550b196f9115e3b4c993db16ba4e1d1e6f49  org/apache/maven/plugins/maven-shade-plugin/3.6.2/maven-shade-plugin-3.6.2.jar
+7458c23a0ceeb99210b2db695ff285cd08ebc2934bbc69e9fc1547149044783b  org/apache/maven/plugins/maven-shade-plugin/3.6.2/maven-shade-plugin-3.6.2.pom
 5fea3d2f0ad1d790717d66aa31d995c22ca528612316f8380d67c40367af3464  org/apache/maven/plugins/maven-surefire-plugin/3.5.6/maven-surefire-plugin-3.5.6.jar
 a9fe60995e2bf4146e3bdd4e4a12737bdafd23cffa52626af57e2162cb077ee1  org/apache/maven/plugins/maven-surefire-plugin/3.5.6/maven-surefire-plugin-3.5.6.pom
 33dc67306cc95da14e5444e8b494d967924abf1d01bae1894676164cbd3f6112  org/apache/maven/resolver/maven-resolver-api/1.4.1/maven-resolver-api-1.4.1.jar
@@ -304,6 +309,8 @@ a28f034d79815cd7a4b107f66182c21ebf45fbb2fbe2c15697860b720c8a3bf7  org/codehaus/p
 aa4ea451bb6fa92e9cc96654eef53e334ff4d36a946633e01765fed41e845e03  org/codehaus/plexus/plexus-utils/3.5.0/plexus-utils-3.5.0.pom
 86e0255d4c879c61b4833ed7f13124e8bb679df47debb127326e7db7dd49a07b  org/codehaus/plexus/plexus-utils/3.5.1/plexus-utils-3.5.1.jar
 94ff68edeb48204d12c99189c767164d3a9f778a1372d1dce11a41462e6236f2  org/codehaus/plexus/plexus-utils/3.5.1/plexus-utils-3.5.1.pom
+27ef130e32c236090e408fb5498d94cb9ea26d14070fb1c8985d607b62d098d1  org/codehaus/plexus/plexus-utils/3.6.0/plexus-utils-3.6.0.jar
+6138300481471c7fe6aeb115f912961f886e1a46ee9c2bd2841b65184824da28  org/codehaus/plexus/plexus-utils/3.6.0/plexus-utils-3.6.0.pom
 270cd703b48c6e5c8c691f1875f22d62d22cfe072c73ae2f5814d83d68c1da0b  org/codehaus/plexus/plexus-utils/4.0.0/plexus-utils-4.0.0.jar
 a44c5479426dea0e7bfffd2ec3adf49c68515019788965c4d231fc3f04da4129  org/codehaus/plexus/plexus-utils/4.0.0/plexus-utils-4.0.0.pom
 96b9cc44439191d2d0635974e2d44e768736b4fb2abcb65f94cd95e41912fa8b  org/codehaus/plexus/plexus-utils/4.0.1/plexus-utils-4.0.1.jar
@@ -315,6 +322,7 @@ bba9c521064b9ca132ce97cc1cc7eb4afc2dbe32bc88cb872c88e99f6162301f  org/codehaus/p
 96dc0fbe73664a0f05c6770910473c1a12e1c112cb648364fca867daa689c21d  org/codehaus/plexus/plexus/15/plexus-15.pom
 68d4eed65a3dbbc342ed80dd138fbe9c67cb7fb4c2abc4f5201cdb5b9f645868  org/codehaus/plexus/plexus/16/plexus-16.pom
 91526ee66327c7f50fbb25bd41bfcb916e284414b868e31d50a23004bd7deea7  org/codehaus/plexus/plexus/17/plexus-17.pom
+8d3e51c3902fd7596e548eab121ebf6b0d4aa73857077f26a24fc86f9b8455b4  org/codehaus/plexus/plexus/19/plexus-19.pom
 89a1bc79e46c35ab108b7e215bb2c5c215ff8f3af1ae3cfef82d9a2b33b06c51  org/codehaus/plexus/plexus/24/plexus-24.pom
 a343e44ff5796aed0ea60be11454c935ce20ab1c5f164acc8da574482dcbc7e9  org/codehaus/plexus/plexus/5.1/plexus-5.1.pom
 205c039a42cbae3556efbeb04a483eb3a3cf9550bd75bf84260dc8f28218f105  org/eclipse/ee4j/project/1.0.7/project-1.0.7.pom
@@ -327,7 +335,10 @@ c2976972b4242ffd8604716d8475f56755da0fa28618344ec4e5327810696d71  org/eclipse/si
 4a04a68133bf32461f47b8a53c8ee9df4ce2f49a0dad9794bce8717bee5bac31  org/hamcrest/hamcrest/3.0/hamcrest-3.0.pom
 46a0c87d504ce9d6063e1ff6e4d20738feb49d8abf85b5071a7d18df4f11bac9  org/iq80/snappy/snappy/0.4/snappy-0.4.jar
 a709ce17111e4149d9b79a5295644e0cd5a8355aec4b2ef4c0436aba7b25d08a  org/iq80/snappy/snappy/0.4/snappy-0.4.pom
+0b20f45e3a0fd8f0d12cdc5316b06776e902b1365db00118876f9175c60f302c  org/jdom/jdom2/2.0.6.1/jdom2-2.0.6.1.jar
+55795e1018b8ae647b937967cf810a99b08582c2374e7873c128734c8c914bf3  org/jdom/jdom2/2.0.6.1/jdom2-2.0.6.1.pom
 a5ef0ce1dc5d3bfd6f6100fadc0377455b1cfb0251c2c217d3266a5a43585bb5  org/jetbrains/annotations/22.0.0/annotations-22.0.0.pom
+2037be378980d3ba9333e97955f3b2cde392aa124d04ca73ce2eee6657199297  org/jetbrains/annotations/26.0.2-1/annotations-26.0.2-1.jar
 9a7e1ede1b90173052c1e6ed724fb0f0ebcc88ff682d023f0c9b343e1377a7ff  org/jetbrains/annotations/26.0.2-1/annotations-26.0.2-1.pom
 7ebeceade8dada7cb17eff3e014922c39022d2a378e3e2d2461f28f016ffc7f7  org/jetbrains/annotations/26.0.2/annotations-26.0.2.pom
 ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054  org/jetbrains/annotations/26.1.0/annotations-26.1.0.jar
@@ -340,8 +351,10 @@ e006dd8894f9fc7b75fc32bb12fe5ed8be65667d5b454f99e2e0b8c5bb8d30b3  org/junit/juni
 21c4b0286f4b20069577ff4b20978a85c100ac8a46b6f1c8672fbaab337bc3f2  org/junit/junit-bom/5.10.1/junit-bom-5.10.1.pom
 169dd904a4b0f6520cffe658cc62292bfe9f3c14a989fa92120724cde43a9968  org/junit/junit-bom/5.10.2/junit-bom-5.10.2.pom
 10937d44c425984cb8739225d34712e1a3145641ca93ac3f7ef186fa25f6babc  org/junit/junit-bom/5.10.3/junit-bom-5.10.3.pom
+c72124a9c9a79910c1858766b72c350e1a39244cbfb4b076348fbfe078281965  org/junit/junit-bom/5.11.1/junit-bom-5.11.1.pom
 cef80fec86454f6806bfb0df24669b5c6f32e2cb728539ea859f47dfdc9bbc17  org/junit/junit-bom/5.12.2/junit-bom-5.12.2.pom
 d7a08a99b2502f0bb68cd4e1f984f0bf69324aaa208bd0f73366c03fc3548a42  org/junit/junit-bom/5.13.4/junit-bom-5.13.4.pom
+ed2dcc7855bd460bccc93a1bf0c962e63b566ff7d8f1ded0f1f2593ba8183aaf  org/junit/junit-bom/5.14.2/junit-bom-5.14.2.pom
 0b9b14a3d62106fafe8c68a717b87b87ad18685899451b753c04fa41b6857784  org/junit/junit-bom/5.7.1/junit-bom-5.7.1.pom
 cd14aaa869991f82021c585d570d31ff342bcba58bb44233b70193771b96487b  org/junit/junit-bom/5.7.2/junit-bom-5.7.2.pom
 4d0329cd9e72f2420e5ca15724cbfe6ffa6e5fd2888361516271190fdc342ed7  org/junit/junit-bom/5.9.3/junit-bom-5.9.3.pom
@@ -374,6 +387,10 @@ d84cb1e866114bead73b15efdf44439ddb0f5ffcd797f4ee91eb9a57771f8f0a  org/mockbukkit
 d8531a746c988f7f68ed5f188cdea945006aea993ec5df9e524e0d27d61491da  org/mockito/mockito-bom/4.11.0/mockito-bom-4.11.0.pom
 48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b  org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar
 9bf7cffc410f3e8372c2522578df9ca56d9d43bd937e30948706c232a943b355  org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.pom
+c2319e014ce7199f2b7f7d56d6bb991863168c3f4b6cd6c9f542a4937ef7ef88  org/ow2/asm/asm-commons/9.9.1/asm-commons-9.9.1.jar
+def70fa7d3a4bb71660bc661523329579a4bc31ccc96c42d3a5c3b9f76a6b649  org/ow2/asm/asm-commons/9.9.1/asm-commons-9.9.1.pom
+0f3555096b720b820bbacab0b515589bee0200bee099bda14c561738ae837ba1  org/ow2/asm/asm-tree/9.9.1/asm-tree-9.9.1.jar
+67fee446ba512871300738f0f956f61a500a852f6861ff70f0a3c7bf0c0fa405  org/ow2/asm/asm-tree/9.9.1/asm-tree-9.9.1.pom
 3c6fac2424db3d4a853b669f4e3d1d9c3c552235e19a319673f887083c2303a1  org/ow2/asm/asm/9.6/asm-9.6.jar
 92eee24bc3c843e4881d46c1dd6505471ee3142facfb466b428cfea5a56c6b60  org/ow2/asm/asm/9.6/asm-9.6.pom
 6f3828a215c920059a5efa2fb55c233d6c54ec5cadca99ce1b1bdd10077c7ddd  org/ow2/asm/asm/9.9.1/asm-9.9.1.jar
@@ -401,6 +418,8 @@ e067317a47ed9e84b2ba85a76d3cf72980e2b0dc873a90b9cbfe74fe80c37c17  org/sonatype/p
 f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b  org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom
 211b306cfc44f8f96df3a0a3ddaf75ba8c5289eed77d60d72f889bb855f535e5  org/tukaani/xz/1.9/xz-1.9.jar
 093be1b03331bce2932d6825c37e98272d7621e6a9e9fb93289a002518b8dd5a  org/tukaani/xz/1.9/xz-1.9.pom
+f28343d5a0d68e9618788e366df5a0443806195539172ed1d3205c62be4e4193  org/vafer/jdependency/2.15/jdependency-2.15.jar
+dbb0cd14bf7d67ae4866b9124c834c595099f1a4fc93b7f4611a7feb8c8b95a3  org/vafer/jdependency/2.15/jdependency-2.15.pom
 5c8609d2ca341deb8c6f71778974b5ba4995c7d32d7c7c89d9392a3e72c39291  org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar
 09fbfea30d3d386fad03a84a71f96142108075ea33daa034e51eb7a02e4bfa80  org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.pom
 f43a4e40a946b8cdfd0321bc1c9a839bc3f119c57e4ca84fb87c367f51c8b2b3  org/yaml/snakeyaml/1.30/snakeyaml-1.30.jar

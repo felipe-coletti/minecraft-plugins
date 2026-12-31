@@ -1,9 +1,10 @@
 package io.github.felipecoletti.fceconomy.commands;
 
-import io.github.felipecoletti.fceconomy.Messages;
+import io.github.felipecoletti.fceconomy.Currency;
 import io.github.felipecoletti.fceconomy.domain.Bank;
 import io.github.felipecoletti.fceconomy.domain.Money;
 import io.github.felipecoletti.fceconomy.domain.Outcome;
+import io.github.felipecoletti.libraries.messages.Messages;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
@@ -18,10 +19,12 @@ public final class AdminCommand implements TabExecutor {
 
     private final Bank bank;
     private final Messages messages;
+    private final Currency currency;
 
-    public AdminCommand(Bank bank, Messages messages) {
+    public AdminCommand(Bank bank, Messages messages, Currency currency) {
         this.bank = bank;
         this.messages = messages;
+        this.currency = currency;
     }
 
     @Override
@@ -59,7 +62,7 @@ public final class AdminCommand implements TabExecutor {
         }
 
         Money balance = bank.balance(player).orElseThrow();
-        messages.send(sender, "changed", Messages.value("player", name), messages.amount(balance));
+        messages.send(sender, "changed", Messages.value("player", name), currency.value(balance));
     }
 
     /** Null, for the player's place, makes the server suggest the players online. */

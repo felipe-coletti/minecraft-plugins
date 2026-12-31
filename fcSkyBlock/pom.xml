@@ -15,7 +15,15 @@
 
     <name>fcSkyBlock</name>
 
+    <properties>
+        <plugin.package>io.github.felipecoletti.fcskyblock</plugin.package>
+    </properties>
+
     <dependencies>
+        <dependency>
+            <groupId>io.github.felipe-coletti</groupId>
+            <artifactId>messages</artifactId>
+        </dependency>
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
@@ -37,4 +45,13 @@
             <artifactId>mockbukkit-v1.21</artifactId>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
 </project>

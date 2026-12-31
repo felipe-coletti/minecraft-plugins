@@ -1,10 +1,10 @@
 package io.github.felipecoletti.fcrankup.commands;
 
-import io.github.felipecoletti.fcrankup.Messages;
 import io.github.felipecoletti.fcrankup.domain.Ladder;
 import io.github.felipecoletti.fcrankup.domain.Promotion;
 import io.github.felipecoletti.fcrankup.domain.Rank;
 import io.github.felipecoletti.fcrankup.integrations.VaultServices;
+import io.github.felipecoletti.libraries.messages.Messages;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.command.Command;

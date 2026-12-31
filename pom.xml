@@ -12,6 +12,7 @@
     <name>Minecraft Plugins</name>
 
     <modules>
+        <module>libraries/messages</module>
         <module>fcEconomy</module>
         <module>fcFly</module>
         <module>fcRankup</module>
@@ -45,9 +46,15 @@
         </repository>
     </repositories>
 
-    <!-- The versions the plugins share. The server provides them or they only test the code. -->
+    <!-- The versions the plugins share. Only the libraries of this repository go into their jars: the server provides
+         the others or they only test the code. -->
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>io.github.felipe-coletti</groupId>
+                <artifactId>messages</artifactId>
+                <version>1</version>
+            </dependency>
             <dependency>
                 <groupId>io.papermc.paper</groupId>
                 <artifactId>paper-api</artifactId>
@@ -101,6 +108,47 @@
     </dependencyManagement>
 
     <build>
+        <pluginManagement>
+            <plugins>
+                <!-- For the plugins that use the libraries. Each jar has its own copy under a package of its own,
+                     because the server lets plugins see each other's classes and their versions could mix. -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-shade-plugin</artifactId>
+                    <version>3.6.2</version>
+                    <configuration>
+                        <createDependencyReducedPom>false</createDependencyReducedPom>
+                        <artifactSet>
+                            <includes>
+                                <include>io.github.felipe-coletti:*</include>
+                            </includes>
+                        </artifactSet>
+                        <relocations>
+                            <relocation>
+                                <pattern>io.github.felipecoletti.libraries</pattern>
+                                <shadedPattern>${plugin.package}.libraries</shadedPattern>
+                            </relocation>
+                        </relocations>
+                        <filters>
+                            <filter>
+                                <artifact>io.github.felipe-coletti:*</artifact>
+                                <excludes>
+                                    <exclude>META-INF/**</exclude>
+                                </excludes>
+                            </filter>
+                        </filters>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <phase>package</phase>
+                            <goals>
+                                <goal>shade</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
         <resources>
             <resource>
                 <directory>src/main/resources</directory>

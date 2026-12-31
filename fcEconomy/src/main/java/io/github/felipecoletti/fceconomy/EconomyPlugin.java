@@ -8,6 +8,7 @@ import io.github.felipecoletti.fceconomy.domain.Bank;
 import io.github.felipecoletti.fceconomy.integrations.BalancePlaceholders;
 import io.github.felipecoletti.fceconomy.integrations.VaultEconomy;
 import io.github.felipecoletti.fceconomy.storage.SqliteAccountStore;
+import io.github.felipecoletti.libraries.messages.Messages;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.configuration.ConfigurationSection;
@@ -35,23 +36,24 @@ public class EconomyPlugin extends JavaPlugin {
 
         store = new SqliteAccountStore(getDataFolder().toPath().resolve("accounts.db"));
         Bank bank = new Bank(store, settings.startingBalance());
+        Currency currency = settings.currency();
         ConfigurationSection texts = Objects.requireNonNull(getConfig().getConfigurationSection("messages"));
-        Messages messages = new Messages(texts, settings.currency());
+        Messages messages = new Messages(texts);
 
         AccountListener listener = new AccountListener(bank);
         getServer().getPluginManager().registerEvents(listener, this);
         getServer().getOnlinePlayers().forEach(listener::register);
 
-        register("money", new BalanceCommand(bank, messages));
-        register("pay", new PayCommand(bank, messages));
-        register("baltop", new TopCommand(bank, messages, settings.topSize()));
-        register("eco", new AdminCommand(bank, messages));
+        register("money", new BalanceCommand(bank, messages, currency));
+        register("pay", new PayCommand(bank, messages, currency));
+        register("baltop", new TopCommand(bank, messages, currency, settings.topSize()));
+        register("eco", new AdminCommand(bank, messages, currency));
 
         getServer().getServicesManager().register(
-                Economy.class, new VaultEconomy(bank, settings.currency()), this, ServicePriority.Normal);
+                Economy.class, new VaultEconomy(bank, currency), this, ServicePriority.Normal);
 
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
-            new BalancePlaceholders(bank, settings.currency(), getPluginMeta().getVersion()).register();
+            new BalancePlaceholders(bank, currency, getPluginMeta().getVersion()).register();
         }
     }
 
