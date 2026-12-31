@@ -1,0 +1,29 @@
+# What a player has on joining for the first time.
+starting-balance: 0
+
+currency:
+  symbol: '$'
+  singular: dollar
+  plural: dollars
+  # How numbers are written: en-US gives 1,234.50 and pt-BR gives 1.234,50.
+  locale: en-US
+
+# How many players /baltop shows.
+top-size: 10
+
+# In MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+messages:
+  only-players: '<red>Only players can use this command.'
+  unknown-player: '<red><player> has never joined this server.'
+  invalid-amount: '<red>"<input>" is not a valid amount. Write it like 1500 or 1500.50.'
+  balance: '<gray>Balance: <green><amount>'
+  balance-other: '<gray>Balance of <white><player></white>: <green><amount>'
+  paid: '<gray>You paid <green><amount></green> to <white><player></white>.'
+  received: '<gray>You received <green><amount></green> from <white><player></white>.'
+  changed: '<gray><white><player></white> now has <green><amount></green>.'
+  insufficient-funds: '<red>Not enough money.'
+  limit-exceeded: '<red>That would go over the highest balance allowed.'
+  same-account: "<red>You can't pay yourself."
+  top-title: '<gray>Richest players'
+  top-line: '<gray><position>. <white><player></white>: <green><amount>'
+  top-empty: '<gray>Nobody has an account yet.'
