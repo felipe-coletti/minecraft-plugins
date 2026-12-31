@@ -19,7 +19,7 @@ The commands and their permissions are in [`plugin.yml`](src/main/resources/plug
 - **Written before confirmed:** every change goes to a SQLite file before anyone is told it worked. A payment changes both balances in one transaction. A crash of the server loses nothing; a power cut may lose the last changes, but never half of one.
 - **Clear amounts only:** `/pay` refuses `1.000`, which is one in some countries and one thousand in others, instead of guessing.
 - **Names come from who joined:** a player is found by the name of their last visit, without asking Mojang's servers. Who never joined can't be paid.
-- **Nothing in the jar but the plugin:** the server provides everything it uses, SQLite included.
+- **Only this repository in the jar:** the server provides everything else it uses, SQLite included.
 
 ## Tests
 

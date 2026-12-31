@@ -13,6 +13,7 @@
 
     <modules>
         <module>libraries/messages</module>
+        <module>libraries/storage</module>
         <module>fcEconomy</module>
         <module>fcFly</module>
         <module>fcRankup</module>
@@ -53,6 +54,11 @@
             <dependency>
                 <groupId>io.github.felipe-coletti</groupId>
                 <artifactId>messages</artifactId>
+                <version>1</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.felipe-coletti</groupId>
+                <artifactId>storage</artifactId>
                 <version>1</version>
             </dependency>
             <dependency>

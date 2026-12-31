@@ -67,6 +67,8 @@ f877d304660ac2a142f3865badfc971dec7ed73c747c7f8d5d2f5139ca736513  commons-io/com
 ed76b8891c30b566289c743656f8a4d435986982438d40c567c626233247e711  commons-lang/commons-lang/2.6/commons-lang-2.6.pom
 0327862b4b218683349a3f8b7e4ef5f355a8dfe71593c11716d43faa624ab215  io/github/felipe-coletti/messages/1/messages-1.jar
 0cd4ac6fe2e699c458174101e518220021d35a60ca7c41c69f06e0f9de0f24b2  io/github/felipe-coletti/messages/1/messages-1.pom
+4ee245c2fef1edbb5f462d519e17111e6994fbf3b5db046b817f2241f0761208  io/github/felipe-coletti/storage/1/storage-1.jar
+62f9217403b34ab358a42002cb7d6713db4b1b0cda4667c695ceee8203a552a7  io/github/felipe-coletti/storage/1/storage-1.pom
 c577b181c11a8674310e56c92a91e31c010b7f04c9bd10b91c3be18374401070  io/papermc/paper/paper-api/1.21.11-R0.1-SNAPSHOT/paper-api-1.21.11-R0.1-20261212.192922-92.jar
 cc6f86c850e5199decac1364fc6110f32c4fe7df31a68700438eeaaa190b38ae  io/papermc/paper/paper-api/1.21.11-R0.1-SNAPSHOT/paper-api-1.21.11-R0.1-20261212.192922-92.pom
 cffeb6673bdf1e6e4377d684df2f55ac359cf5cf6df613e05e62deeea500936a  it/unimi/dsi/fastutil/8.5.15/fastutil-8.5.15.jar

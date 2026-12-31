@@ -25,6 +25,10 @@
             <artifactId>messages</artifactId>
         </dependency>
         <dependency>
+            <groupId>io.github.felipe-coletti</groupId>
+            <artifactId>storage</artifactId>
+        </dependency>
+        <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
         </dependency>
