@@ -1,8 +1,8 @@
-name: iFly
+name: fcFly
 description: Allows players to fly even in survival mode
 version: '1.0'
 
-main: me.iPlugins.iFly.IFly
+main: io.github.felipecoletti.fcfly.FlyPlugin
 api-version: '1.18'
 
 commands:
@@ -11,6 +11,6 @@ commands:
     usage: /<command>
 
 permissions:
-  iFly.fly:
+  fcfly.fly:
     description: Allows to fly
     default: op

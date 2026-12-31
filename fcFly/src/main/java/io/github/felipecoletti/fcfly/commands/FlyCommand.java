@@ -1,4 +1,4 @@
-package me.iPlugins.iFly.commands;
+package io.github.felipecoletti.fcfly.commands;
 
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
@@ -15,7 +15,7 @@ public class FlyCommand implements CommandExecutor {
             return true;
         }
 
-        if (!(player.hasPermission("iFly.fly"))) {
+        if (!(player.hasPermission("fcfly.fly"))) {
             player.sendMessage("You don't have permission to use this command");
 
             return true;
