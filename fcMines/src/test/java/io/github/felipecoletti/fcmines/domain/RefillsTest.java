@@ -22,7 +22,7 @@ class RefillsTest {
     private static final Arrival OUTSIDE = new Arrival(0, 100, 0, 0, 0);
 
     // 100 blocks.
-    private final Mine mine = mine("a", Area.between("world", new int[] {9, 0, 9}, new int[] {0, 0, 0}));
+    private final ClassicMine mine = mine("a", Area.between("world", new int[] {9, 0, 9}, new int[] {0, 0, 0}));
     private final Map<String, Area> approved = new HashMap<>();
     private Instant now = Instant.EPOCH;
     private Refills refills;
@@ -67,7 +67,7 @@ class RefillsTest {
         assertEquals(List.of(mine), refills.due());
         assertEquals(List.of(), refills.waiting());
 
-        Mine moved = mine("a", new Area("world", 0, 1, 0, 9, 1, 9));
+        ClassicMine moved = mine("a", new Area("world", 0, 1, 0, 9, 1, 9));
         refills.replace(new Mines(List.of(moved)));
         assertEquals(List.of(), refills.due());
     }
@@ -115,7 +115,7 @@ class RefillsTest {
         assertEquals(elsewhere, new Mines(List.of(mine, elsewhere)).at("other", 9, 3, 12).orElseThrow());
 
         // The head of who arrives would be in the lowest layer.
-        Mine buried = new Mine("c", new Area("world", 50, 50, 50, 60, 60, 60), new Arrival(5.5, -1, 5.5, 0, 0), STONE,
+        Mine buried = new ClassicMine("c", new Area("world", 50, 50, 50, 60, 60, 60), new Arrival(5.5, -1, 5.5, 0, 0), STONE,
                 Duration.ofMinutes(10), 0);
         assertThrows(IllegalArgumentException.class, () -> new Mines(List.of(mine, buried)));
     }
@@ -149,7 +149,7 @@ class RefillsTest {
         now = now.plus(time);
     }
 
-    private static Mine mine(String name, Area area) {
-        return new Mine(name, area, OUTSIDE, STONE, Duration.ofMinutes(10), 30);
+    private static ClassicMine mine(String name, Area area) {
+        return new ClassicMine(name, area, OUTSIDE, STONE, Duration.ofMinutes(10), 30);
     }
 }

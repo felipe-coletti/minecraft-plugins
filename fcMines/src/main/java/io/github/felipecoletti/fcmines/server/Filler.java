@@ -2,6 +2,7 @@ package io.github.felipecoletti.fcmines.server;
 
 import io.github.felipecoletti.fcmines.domain.Area;
 import io.github.felipecoletti.fcmines.domain.Arrival;
+import io.github.felipecoletti.fcmines.domain.ClassicMine;
 import io.github.felipecoletti.fcmines.domain.Mine;
 import io.github.felipecoletti.fcmines.domain.Refills;
 import org.bukkit.Bukkit;
@@ -56,7 +57,7 @@ public final class Filler {
     }
 
     /** Fills a mine that isn't being filled. Answers false, after saying why in the log, when it can't. */
-    public boolean fill(Mine mine) {
+    public boolean fill(ClassicMine mine) {
         refills.started(mine);
         Area area = mine.area();
         World world = plugin.getServer().getWorld(area.world());
@@ -95,14 +96,14 @@ public final class Filler {
     }
 
     private final class Filling extends BukkitRunnable {
-        private final Mine mine;
+        private final ClassicMine mine;
         private final World world;
         private final Location arrival;
         private final List<Chunk> chunks;
         private final Map<String, BlockData> blocks = new HashMap<>();
         private long next;
 
-        private Filling(Mine mine, World world, Location arrival, List<Chunk> chunks) {
+        private Filling(ClassicMine mine, World world, Location arrival, List<Chunk> chunks) {
             this.mine = mine;
             this.world = world;
             this.arrival = arrival;

@@ -1,13 +1,16 @@
 package io.github.felipecoletti.fcmines;
 
-import io.github.felipecoletti.fcmines.domain.Mine;
+import io.github.felipecoletti.fcmines.domain.ClassicMine;
 import io.github.felipecoletti.fcmines.domain.Mines;
 import io.github.felipecoletti.fcmines.domain.Refills;
+import io.github.felipecoletti.fcmines.domain.RestingOres;
 import io.github.felipecoletti.fcmines.integrations.MinePlaceholders;
 import io.github.felipecoletti.fcmines.server.Access;
 import io.github.felipecoletti.fcmines.server.Filler;
 import io.github.felipecoletti.fcmines.server.Guard;
+import io.github.felipecoletti.fcmines.server.Restorer;
 import io.github.felipecoletti.fcmines.storage.SqliteApprovals;
+import io.github.felipecoletti.fcmines.storage.SqliteRestStore;
 import io.github.felipecoletti.libraries.messages.Messages;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -26,6 +29,7 @@ public class MinesPlugin extends JavaPlugin {
     private static final int TICKS_PER_SECOND = 20;
 
     private SqliteApprovals approvals;
+    private SqliteRestStore rests;
     private Refills refills;
     private Filler filler;
 
@@ -52,14 +56,20 @@ public class MinesPlugin extends JavaPlugin {
         approvals = new SqliteApprovals(getDataFolder().toPath().resolve("approvals.db"));
         refills = new Refills(mines, approvals, Clock.systemUTC());
         filler = new Filler(this, refills, new SplittableRandom(), player -> messages.send(player, "taken-out"));
+        rests = new SqliteRestStore(getDataFolder().toPath().resolve("ores.db"));
+        RestingOres resting = new RestingOres(rests, Clock.systemUTC());
+        Restorer restorer = new Restorer(this, resting);
         warnOfWaiting();
 
         Objects.requireNonNull(getCommand("mine")).setExecutor(
-                new MineCommand(getServer(), refills, filler, this::reloadMines, messages));
+                new MineCommand(getServer(), refills, resting, filler, this::reloadMines, messages));
         getServer().getPluginManager().registerEvents(
-                new Guard(refills, (player, message) -> messages.send(player, message)), this);
+                new Guard(refills, restorer, (player, message) -> messages.send(player, message)), this);
         // The first time only after every plugin has started: some of them load worlds.
-        getServer().getScheduler().runTaskTimer(this, filler::fillDue, 1, TICKS_PER_SECOND);
+        getServer().getScheduler().runTaskTimer(this, () -> {
+            filler.fillDue();
+            restorer.restoreDue();
+        }, 1, TICKS_PER_SECOND);
 
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new MinePlaceholders(refills, getPluginMeta().getVersion()).register();
@@ -74,6 +84,10 @@ public class MinesPlugin extends JavaPlugin {
 
         if (approvals != null) {
             approvals.close();
+        }
+
+        if (rests != null) {
+            rests.close();
         }
     }
 
@@ -106,7 +120,7 @@ public class MinesPlugin extends JavaPlugin {
     }
 
     private void warnOfWaiting() {
-        for (Mine mine : refills.waiting()) {
+        for (ClassicMine mine : refills.waiting()) {
             getLogger().warning("The mine " + mine.name() + " is new or was moved. It is only filled after "
                     + "/mine refill " + mine.name() + ", because that erases whatever is in its area.");
         }

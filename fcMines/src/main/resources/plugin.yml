@@ -1,5 +1,5 @@
 name: fcMines
-description: Mines that fill up again, each for who may use it
+description: Mines whose blocks come back, each for who may use it
 version: '${project.version}'
 author: Felipe Coletti
 
@@ -19,7 +19,7 @@ permissions:
     description: Allows to see the mines and to go to those one may use
     default: true
   fcmines.build:
-    description: Allows to put blocks in the mines
+    description: Allows to build in the mines, in creative mode for the natural ones
     default: op
   fcmines.admin:
     description: Allows to fill the mines and to read them again, with /mine refill <mine> and /mine reload
