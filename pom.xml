@@ -19,6 +19,7 @@
         <module>fcPermissions</module>
         <module>fcRankup</module>
         <module>fcScoreBoard</module>
+        <module>fcShop</module>
         <module>fcSkyBlock</module>
     </modules>
 

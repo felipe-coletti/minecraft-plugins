@@ -1,0 +1,29 @@
+name: fcShop
+description: Buys and sells items, with any economy that speaks Vault
+version: '${project.version}'
+author: Felipe Coletti
+
+main: io.github.felipecoletti.fcshop.ShopPlugin
+api-version: '1.21.11'
+depend: [Vault]
+
+commands:
+  shop:
+    description: Opens the shop
+    usage: /<command>
+    permission: fcshop.shop
+  sell:
+    description: Sells the items in your hand or all that the shop buys
+    usage: /<command> <hand|all>
+    permission: fcshop.sell
+
+permissions:
+  fcshop.shop:
+    description: Allows to open the shop and buy
+    default: true
+  fcshop.sell:
+    description: Allows to sell
+    default: true
+  fcshop.admin:
+    description: Allows to read the prices again with /shop reload
+    default: op
