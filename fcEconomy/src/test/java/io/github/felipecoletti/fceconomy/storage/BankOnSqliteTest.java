@@ -4,6 +4,7 @@ import io.github.felipecoletti.fceconomy.domain.Bank;
 import io.github.felipecoletti.fceconomy.domain.Money;
 import io.github.felipecoletti.fceconomy.domain.Outcome;
 import io.github.felipecoletti.fceconomy.domain.RankedAccount;
+import io.github.felipecoletti.libraries.storage.StorageException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

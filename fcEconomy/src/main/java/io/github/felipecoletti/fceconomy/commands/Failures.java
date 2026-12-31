@@ -1,7 +1,7 @@
 package io.github.felipecoletti.fceconomy.commands;
 
-import io.github.felipecoletti.fceconomy.Messages;
 import io.github.felipecoletti.fceconomy.domain.Outcome;
+import io.github.felipecoletti.libraries.messages.Messages;
 import net.kyori.adventure.audience.Audience;
 
 /** Tells why a change was refused. */

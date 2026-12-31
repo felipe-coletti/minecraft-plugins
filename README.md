@@ -1,6 +1,6 @@
 # Minecraft Plugins
 
-Plugins for Minecraft: Java Edition servers, in Java, one Maven project per folder.
+Plugins for Minecraft: Java Edition servers, in Java, one folder each. Each one works on its own.
 
 | Plugin | Does |
 | ------ | ---- |
@@ -8,7 +8,28 @@ Plugins for Minecraft: Java Edition servers, in Java, one Maven project per fold
 | [fcRankup](fcRankup) | `/rankup` buys the next rank, with any economy and permission plugin that speaks Vault. |
 | [fcScoreBoard](fcScoreBoard) | A sidebar with what any plugin gives to PlaceholderAPI. |
 | [fcSkyBlock](fcSkyBlock) | An island in the sky for each player and those they invite, protected from everyone else. |
+| [fcPermissions](fcPermissions) | Groups and permissions, for any plugin. |
 | [fcFly](fcFly) | `/fly` turns flight on and off for the player who runs it, in any game mode. |
+
+## Building
+
+It needs Java 21 and Maven.
+
+```bash
+mvn verify
+```
+
+It builds and tests every plugin and writes each to the `target/` of its folder. To build a single one, `mvn verify -pl fcRankup -am`.
+
+The versions of the dependencies and of what builds the plugins are in [`pom.xml`](pom.xml), once for all of them. `.mvn/checksums` holds the hash of everything Maven downloads and the build fails on a file that doesn't match. After changing a version, record the new hashes and review them:
+
+```bash
+mvn clean verify -Daether.artifactResolver.postProcessor.trustedChecksums.record=true
+```
+
+## Shared code
+
+What more than one plugin does the same way is in [`libraries`](libraries), one folder for each purpose: [`messages`](libraries/messages) sends the messages of a configuration and [`storage`](libraries/storage) keeps data in a SQLite file. Each plugin that uses them carries its own copy inside its jar, so a server needs nothing else installed and two plugins never have to agree on a version.
 
 ## License
 

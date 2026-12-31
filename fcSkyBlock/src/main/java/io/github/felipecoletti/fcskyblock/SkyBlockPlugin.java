@@ -7,6 +7,7 @@ import io.github.felipecoletti.fcskyblock.world.IslandBuilder;
 import io.github.felipecoletti.fcskyblock.world.Protection;
 import io.github.felipecoletti.fcskyblock.world.Travel;
 import io.github.felipecoletti.fcskyblock.world.VoidGenerator;
+import io.github.felipecoletti.libraries.messages.Messages;
 import org.bukkit.World;
 import org.bukkit.WorldCreator;
 import org.bukkit.configuration.ConfigurationSection;

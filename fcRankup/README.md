@@ -5,11 +5,10 @@ Ranks that players buy one after the other, for [Paper](https://papermc.io) serv
 Built against the Paper API 1.21.11, with Java 21. It needs Vault, an economy, such as [fcEconomy](../fcEconomy), a permission plugin with groups, such as [LuckPerms](https://luckperms.net), and, for the placeholders, [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI).
 
 ```bash
-cd fcRankup
-mvn verify
+mvn verify -pl fcRankup -am
 ```
 
-The plugin is written to `fcRankup/target/`; it goes in the server's `plugins/` folder. Before the first rank is sold, create a group in the permission plugin for each rank and give it the permissions of that rank.
+The command runs in the root of the repository and writes the plugin to `fcRankup/target/`; it goes in the server's `plugins/` folder. Before the first rank is sold, create a group in the permission plugin for each rank and give it the permissions of that rank.
 
 The commands and their permissions are in [`plugin.yml`](src/main/resources/plugin.yml). The ranks, their costs and every message are in [`config.yml`](src/main/resources/config.yml).
 
@@ -27,12 +26,6 @@ The commands and their permissions are in [`plugin.yml`](src/main/resources/plug
 - **Never paid for nothing:** the player is charged first and paid back if the permission plugin refuses the group. If even that fails, the player is told and the server's log has the amount.
 - **Off when it can't work:** without an economy or a permission plugin with groups, it turns itself off as soon as the server has started and the log says why.
 
-## Dependencies
-
-`.mvn/checksums` holds the hash of everything Maven downloads and the build fails on a file that doesn't match. After changing a version, record the new hashes and review them:
-
-```bash
-mvn verify -Daether.artifactResolver.postProcessor.trustedChecksums.record=true
-```
+## Tests
 
 The tests run on a simulated server, [MockBukkit](https://github.com/MockBukkit/MockBukkit), with a simulated economy and permission plugin.

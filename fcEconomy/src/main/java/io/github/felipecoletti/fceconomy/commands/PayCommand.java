@@ -1,9 +1,10 @@
 package io.github.felipecoletti.fceconomy.commands;
 
-import io.github.felipecoletti.fceconomy.Messages;
+import io.github.felipecoletti.fceconomy.Currency;
 import io.github.felipecoletti.fceconomy.domain.Bank;
 import io.github.felipecoletti.fceconomy.domain.Money;
 import io.github.felipecoletti.fceconomy.domain.Outcome;
+import io.github.felipecoletti.libraries.messages.Messages;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -16,10 +17,12 @@ import java.util.UUID;
 public final class PayCommand implements CommandExecutor {
     private final Bank bank;
     private final Messages messages;
+    private final Currency currency;
 
-    public PayCommand(Bank bank, Messages messages) {
+    public PayCommand(Bank bank, Messages messages, Currency currency) {
         this.bank = bank;
         this.messages = messages;
+        this.currency = currency;
     }
 
     @Override
@@ -56,11 +59,11 @@ public final class PayCommand implements CommandExecutor {
             return;
         }
 
-        messages.send(payer, "paid", messages.amount(amount), Messages.value("player", payeeName));
+        messages.send(payer, "paid", currency.value(amount), Messages.value("player", payeeName));
         Player online = payer.getServer().getPlayer(payee);
 
         if (online != null) {
-            messages.send(online, "received", messages.amount(amount), Messages.value("player", payer.getName()));
+            messages.send(online, "received", currency.value(amount), Messages.value("player", payer.getName()));
         }
     }
 }

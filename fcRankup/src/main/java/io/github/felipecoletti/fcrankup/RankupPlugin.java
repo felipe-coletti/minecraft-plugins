@@ -5,6 +5,7 @@ import io.github.felipecoletti.fcrankup.commands.RankupCommand;
 import io.github.felipecoletti.fcrankup.domain.Ladder;
 import io.github.felipecoletti.fcrankup.integrations.RankPlaceholders;
 import io.github.felipecoletti.fcrankup.integrations.VaultServices;
+import io.github.felipecoletti.libraries.messages.Messages;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.event.EventHandler;
