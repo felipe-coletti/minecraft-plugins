@@ -1,0 +1,23 @@
+# The prices are in prices.yml.
+
+# In MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+messages:
+  only-players: '<red>Only players can use this command.'
+  bought: '<gray>You bought <white><amount> <item></white> for <green><total></green>.'
+  sold: '<gray>You sold <white><amount> <item></white> for <green><total></green>.'
+  sold-all: '<gray>You sold <white><amount></white> items for <green><total></green>.'
+  not-traded: "<red>The shop doesn't trade that."
+  nothing-to-sell: '<red>You have nothing to sell. Items with a name or an enchantment are never sold.'
+  worth-nothing: '<red>That is too little to be worth anything.'
+  no-space: "<red>You don't have space for <amount> <item>."
+  insufficient-funds: '<red><amount> <item> cost <total>. You need more money.'
+  creative: "<red>You can't sell in creative mode."
+  failed: '<red>The trade failed and nothing changed.'
+  menu-title: 'Shop'
+  menu-buy: '<gray>Left click: buy for <green><price>'
+  menu-sell: '<gray>Right click: sell for <green><price>'
+  menu-help: '<dark_gray>With Shift: a whole stack'
+  menu-previous: '<white>Previous page'
+  menu-next: '<white>Next page'
+  reloaded: '<gray>The prices were read again.'
+  reload-failed: '<red>Nothing changed. In prices.yml, <problem>'

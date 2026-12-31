@@ -1,0 +1,35 @@
+# After a change, run /shop reload.
+
+# The price of one of each, in the order of the menu. Without buy, it isn't for sale; without sell, nobody buys it.
+# The names are those of the game: https://minecraft.wiki/w/Java_Edition_data_values#Items
+items:
+  cobblestone: { buy: 2, sell: 0.5 }
+  dirt: { buy: 4 }
+  sand: { buy: 4, sell: 0.5 }
+  oak_log: { buy: 12, sell: 2 }
+  oak_sapling: { buy: 20 }
+  coal: { buy: 12, sell: 3 }
+  raw_iron: { buy: 40, sell: 8 }
+  iron_ingot: { buy: 40, sell: 10 }
+  raw_gold: { buy: 80, sell: 16 }
+  gold_ingot: { buy: 80, sell: 20 }
+  redstone: { buy: 12, sell: 3 }
+  lapis_lazuli: { buy: 12, sell: 3 }
+  emerald: { buy: 300, sell: 75 }
+  diamond: { buy: 400, sell: 100 }
+  wheat_seeds: { buy: 5 }
+  wheat: { buy: 10, sell: 2 }
+  carrot: { buy: 8, sell: 1.5 }
+  potato: { buy: 8, sell: 1.5 }
+  sugar_cane: { buy: 8, sell: 1.5 }
+  pumpkin: { buy: 16, sell: 3 }
+  bread: { buy: 40 }
+  torch: { buy: 6 }
+
+# Who sells for more: 1.2 is 20% more. Give the permission fcshop.multiplier.<name> to a group. The highest counts.
+# For example:
+#
+# multipliers:
+#   miner: 1.1
+#   knight: 1.2
+multipliers: {}
