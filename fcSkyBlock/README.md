@@ -5,7 +5,7 @@ An island in the sky for each player and those they invite, for [Paper](https://
 Built against the Paper API 1.21.11, with Java 21. For the placeholders, it needs [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI).
 
 ```bash
-mvn verify -pl fcSkyBlock -am
+mvn verify -pl fcSkyBlock
 ```
 
 The command runs in the root of the repository and writes the plugin to `fcSkyBlock/target/`; it goes in the server's `plugins/` folder. On the first start it creates an empty world for the islands.
