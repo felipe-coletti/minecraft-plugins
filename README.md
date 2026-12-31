@@ -12,3 +12,7 @@ Plugins for Minecraft: Java Edition servers, in Java, one Maven project per fold
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+The repository and the plugins hold only their own code. The server and the plugins they work with, such as Paper and PlaceholderAPI, are not included and have licenses of their own.
+
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
