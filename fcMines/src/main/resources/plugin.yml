@@ -1,0 +1,26 @@
+name: fcMines
+description: Mines that fill up again, each for who may use it
+version: '${project.version}'
+author: Felipe Coletti
+
+main: io.github.felipecoletti.fcmines.MinesPlugin
+api-version: '1.21.11'
+softdepend: [PlaceholderAPI]
+
+commands:
+  mine:
+    description: Shows the mines or goes to one
+    usage: /<command> [mine]
+    aliases: [mines]
+    permission: fcmines.use
+
+permissions:
+  fcmines.use:
+    description: Allows to see the mines and to go to those one may use
+    default: true
+  fcmines.build:
+    description: Allows to put blocks in the mines
+    default: op
+  fcmines.admin:
+    description: Allows to fill the mines and to read them again, with /mine refill <mine> and /mine reload
+    default: op
