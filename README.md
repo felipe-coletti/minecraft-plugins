@@ -5,13 +5,13 @@ Plugins for Minecraft: Java Edition servers, in Java, one folder each. Each one 
 | Plugin | Does |
 | ------ | ---- |
 | [fcEconomy](fcEconomy) | Player balances, payments and a ranking, for any plugin that speaks Vault. |
+| [fcFly](fcFly) | `/fly` turns flight on and off for the player who runs it, in any game mode. |
 | [fcMines](fcMines) | Mines whose blocks come back, each for who has its permission. |
+| [fcPermissions](fcPermissions) | Groups and permissions, for any plugin. |
 | [fcRankUp](fcRankUp) | `/rankup` buys the next rank, with any economy and permission plugin that speaks Vault. |
 | [fcScoreBoard](fcScoreBoard) | A sidebar with what any plugin gives to PlaceholderAPI. |
 | [fcShop](fcShop) | A shop that buys and sells items, with any economy that speaks Vault. |
 | [fcSkyBlock](fcSkyBlock) | An island in the sky for each player and those they invite, protected from everyone else. |
-| [fcPermissions](fcPermissions) | Groups and permissions, for any plugin. |
-| [fcFly](fcFly) | `/fly` turns flight on and off for the player who runs it, in any game mode. |
 
 ## Building
 
