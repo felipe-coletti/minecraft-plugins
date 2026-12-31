@@ -14,8 +14,10 @@
     <modules>
         <module>libraries/messages</module>
         <module>libraries/storage</module>
+        <module>libraries/yaml</module>
         <module>fcEconomy</module>
         <module>fcFly</module>
+        <module>fcMines</module>
         <module>fcPermissions</module>
         <module>fcRankup</module>
         <module>fcScoreBoard</module>

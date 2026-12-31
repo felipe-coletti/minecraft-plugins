@@ -46,7 +46,7 @@ class PricesFileTest {
     @ParameterizedTest
     @CsvSource(delimiter = '|', value = {
         "''|at least one item",
-        "{item: {}}|\"item\", which is none of items and multipliers",
+        "{item: {}}|\"item\", which is none of items, multipliers",
         "{items: {stoen: {buy: 1}}}|there is no item stoen",
         "{items: {air: {buy: 1}}}|there is no item air",
         "{items: {stone: {}}}|stone needs a price",

@@ -5,6 +5,7 @@ Plugins for Minecraft: Java Edition servers, in Java, one folder each. Each one 
 | Plugin | Does |
 | ------ | ---- |
 | [fcEconomy](fcEconomy) | Player balances, payments and a ranking, for any plugin that speaks Vault. |
+| [fcMines](fcMines) | Mines that fill up again, each for who has its permission. |
 | [fcRankup](fcRankup) | `/rankup` buys the next rank, with any economy and permission plugin that speaks Vault. |
 | [fcScoreBoard](fcScoreBoard) | A sidebar with what any plugin gives to PlaceholderAPI. |
 | [fcShop](fcShop) | A shop that buys and sells items, with any economy that speaks Vault. |
@@ -30,7 +31,7 @@ mvn clean verify -Daether.artifactResolver.postProcessor.trustedChecksums.record
 
 ## Shared code
 
-What more than one plugin does the same way is in [`libraries`](libraries), one folder for each purpose: [`messages`](libraries/messages) sends the messages of a configuration and [`storage`](libraries/storage) keeps data in a SQLite file. Each plugin that uses them carries its own copy inside its jar, so a server needs nothing else installed and two plugins never have to agree on a version.
+What more than one plugin does the same way is in [`libraries`](libraries), one folder for each purpose: [`messages`](libraries/messages) sends the messages of a configuration, [`storage`](libraries/storage) keeps data in a SQLite file and [`yaml`](libraries/yaml) reads files where a mistake must not pass unnoticed. Each plugin that uses them carries its own copy inside its jar, so a server needs nothing else installed and two plugins never have to agree on a version.
 
 ## License
 
