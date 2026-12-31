@@ -1,7 +1,7 @@
 package io.github.felipecoletti.fcrankup;
 
 import io.github.felipecoletti.fcrankup.commands.RanksCommand;
-import io.github.felipecoletti.fcrankup.commands.RankupCommand;
+import io.github.felipecoletti.fcrankup.commands.RankUpCommand;
 import io.github.felipecoletti.fcrankup.domain.Ladder;
 import io.github.felipecoletti.fcrankup.integrations.RankPlaceholders;
 import io.github.felipecoletti.fcrankup.integrations.VaultServices;
@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Objects;
 
 /** Puts the parts together. */
-public class RankupPlugin extends JavaPlugin implements Listener {
+public class RankUpPlugin extends JavaPlugin implements Listener {
     private Ladder ladder;
     private VaultServices vault;
 
@@ -36,7 +36,7 @@ public class RankupPlugin extends JavaPlugin implements Listener {
         ConfigurationSection texts = Objects.requireNonNull(getConfig().getConfigurationSection("messages"));
         Messages messages = new Messages(texts);
 
-        register("rankup", new RankupCommand(ladder, vault, messages));
+        register("rankup", new RankUpCommand(ladder, vault, messages));
         register("ranks", new RanksCommand(ladder, vault, messages));
         getServer().getPluginManager().registerEvents(this, this);
 

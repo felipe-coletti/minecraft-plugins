@@ -2,7 +2,7 @@
 
 Groups and permissions for [Paper](https://papermc.io) servers. Any plugin sees them without knowing fcPermissions, by asking the server or through [Vault](https://github.com/MilkBowl/Vault).
 
-Built against the Paper API 1.21.11, with Java 21. Vault, for plugins that change groups such as [fcRankup](../fcRankup), and [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI) are optional.
+Built against the Paper API 1.21.11, with Java 21. Vault, for plugins that change groups such as [fcRankUp](../fcRankUp), and [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI) are optional.
 
 ```bash
 mvn verify -pl fcPermissions

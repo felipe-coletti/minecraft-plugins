@@ -15,12 +15,12 @@ import org.bukkit.entity.Player;
 import java.util.List;
 
 /** {@code /rankup}. */
-public final class RankupCommand implements TabExecutor {
+public final class RankUpCommand implements TabExecutor {
     private final Ladder ladder;
     private final VaultServices vault;
     private final Messages messages;
 
-    public RankupCommand(Ladder ladder, VaultServices vault, Messages messages) {
+    public RankUpCommand(Ladder ladder, VaultServices vault, Messages messages) {
         this.ladder = ladder;
         this.vault = vault;
         this.messages = messages;
