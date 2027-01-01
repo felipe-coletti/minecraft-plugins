@@ -16,11 +16,15 @@ import org.bukkit.WorldCreator;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Clock;
 import java.util.Objects;
 
 /** Puts the parts together. */
 public class SkyBlockPlugin extends JavaPlugin {
+    private static final String MAP = "island.nbt";
+
     private SqliteIslandStore store;
 
     @Override
@@ -32,6 +36,21 @@ public class SkyBlockPlugin extends JavaPlugin {
             settings = Settings.read(getConfig());
         } catch (IllegalArgumentException exception) {
             disable("config.yml: " + exception.getMessage());
+            return;
+        }
+
+        Path map = getDataFolder().toPath().resolve(MAP);
+
+        if (Files.notExists(map)) {
+            saveResource(MAP, false);
+        }
+
+        final IslandBuilder builder;
+
+        try {
+            builder = IslandBuilder.read(getServer().getStructureManager(), map, settings.chest());
+        } catch (IllegalArgumentException exception) {
+            disable(MAP + ": " + exception.getMessage());
             return;
         }
 
@@ -61,7 +80,7 @@ public class SkyBlockPlugin extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents(new Protection(settings.world(), islands, messages), this);
         Objects.requireNonNull(getCommand("island")).setExecutor(new IslandCommand(getServer(), getLogger(), islands,
-                new IslandBuilder(world, settings.chest()), new Travel(world), messages, purchase));
+                cell -> builder.build(world, cell), new Travel(world), messages, purchase));
 
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new IslandPlaceholders(getServer(), islands, getPluginMeta().getVersion()).register();
