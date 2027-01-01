@@ -1,0 +1,12 @@
+# The spawn is set in the game, with /setspawn.
+
+# Whether everyone who joins arrives at the spawn. With false, only who joins for the first time.
+every-join: false
+
+# In MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+messages:
+  only-players: '<red>Only players can use this command.'
+  not-set: '<red>There is no spawn yet.'
+  arrived: '<gray>You are at the spawn.'
+  failed: '<red>It was not possible to take you there.'
+  set: '<gray>The spawn is now here.'

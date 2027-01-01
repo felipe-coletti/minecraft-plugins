@@ -1,0 +1,25 @@
+name: fcSpawn
+description: The place where players arrive and come back to
+version: '${project.version}'
+author: Felipe Coletti
+
+main: io.github.felipecoletti.fcspawn.SpawnPlugin
+api-version: '1.21.11'
+
+commands:
+  spawn:
+    description: Goes to the spawn
+    usage: /<command>
+    permission: fcspawn.spawn
+  setspawn:
+    description: Makes the spawn the place where you are, looking where you look
+    usage: /<command>
+    permission: fcspawn.set
+
+permissions:
+  fcspawn.spawn:
+    description: Allows to go to the spawn
+    default: true
+  fcspawn.set:
+    description: Allows to choose where the spawn is
+    default: op

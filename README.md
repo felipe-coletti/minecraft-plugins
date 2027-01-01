@@ -13,6 +13,7 @@ Plugins for Minecraft: Java Edition servers, in Java, one folder each. Each one 
 | [fcScoreBoard](fcScoreBoard) | A sidebar with what any plugin gives to PlaceholderAPI. |
 | [fcShop](fcShop) | A shop that buys and sells items, with any economy that speaks Vault. |
 | [fcSkyBlock](fcSkyBlock) | An island in the sky for each player and those they invite, protected from everyone else. |
+| [fcSpawn](fcSpawn) | Where players arrive, go back to with `/spawn` and come back to when they die. |
 
 ## Building
 
