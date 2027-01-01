@@ -1,0 +1,14 @@
+# The warps are created in the game, with /setwarp.
+
+# In MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+messages:
+  only-players: '<red>Only players can use this command.'
+  list: '<gray>Warps: <green><warps>'
+  no-warps: '<gray>There are no warps for you yet.'
+  unknown-warp: '<red>There is no warp <warp>.'
+  locked: "<red>You can't go to <warp> yet."
+  arrived: '<gray>You are at <green><warp></green>.'
+  failed: '<red>It was not possible to take you there.'
+  invalid-name: '<red>The name of a warp has only a to z, 0 to 9, _ and -.'
+  set: '<gray>The warp <green><warp></green> is now here.'
+  deleted: '<gray>The warp <green><warp></green> was deleted.'

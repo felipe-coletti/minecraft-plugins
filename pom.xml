@@ -30,6 +30,7 @@
         <module>fcShop</module>
         <module>fcSkyBlock</module>
         <module>fcSpawn</module>
+        <module>fcWarp</module>
     </modules>
 
     <properties>
