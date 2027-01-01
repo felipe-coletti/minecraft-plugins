@@ -1,4 +1,4 @@
-package io.github.felipecoletti.fcscoreboard;
+package io.github.felipecoletti.libraries.templates;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.function.UnaryOperator;
 
 /** Turns templates into what players see. */
-final class Renderer {
+public final class Renderer {
     // Plugins color the values of their placeholders with the old § codes, hexadecimal ones included.
     private static final LegacyComponentSerializer VALUES = LegacyComponentSerializer.builder()
             .character(LegacyComponentSerializer.SECTION_CHAR)
@@ -21,10 +21,10 @@ final class Renderer {
     private Renderer() {
     }
 
-    /** Fills a template. {@code valueOf} takes a placeholder and returns its value. */
-    static Component render(Template template, UnaryOperator<String> valueOf) {
+    /** Fills a template. {@code valueOf} takes a placeholder and returns its value; {@code tags} are its other tags. */
+    public static Component render(Template template, UnaryOperator<String> valueOf, TagResolver... tags) {
         List<String> placeholders = template.placeholders();
-        TagResolver.Builder values = TagResolver.builder();
+        TagResolver.Builder values = TagResolver.builder().resolvers(tags);
 
         for (int index = 0; index < placeholders.size(); index++) {
             Component value = VALUES.deserialize(valueOf.apply(placeholders.get(index)));

@@ -1,4 +1,4 @@
-package io.github.felipecoletti.fcscoreboard;
+package io.github.felipecoletti.libraries.templates;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;

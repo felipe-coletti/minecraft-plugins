@@ -1,5 +1,6 @@
 package io.github.felipecoletti.fcscoreboard;
 
+import io.github.felipecoletti.libraries.templates.Template;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.configuration.InvalidConfigurationException;
