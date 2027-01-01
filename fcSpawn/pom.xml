@@ -38,6 +38,7 @@
                 <configuration>
                     <sources>
                         <source>../libraries/messages/src/main/java</source>
+                        <source>../libraries/places/src/main/java</source>
                     </sources>
                 </configuration>
             </plugin>

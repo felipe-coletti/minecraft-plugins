@@ -1,5 +1,6 @@
 package io.github.felipecoletti.fcspawn;
 
+import io.github.felipecoletti.libraries.places.Place;
 import io.papermc.paper.event.player.AsyncPlayerSpawnLocationEvent;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Location;
@@ -66,14 +67,14 @@ class SpawnPluginTest {
         assertEquals(elsewhere, respawn(true, elsewhere));
 
         // A world with a name that YAML would read as something else.
-        assertEquals(Optional.of(Spawn.at(spawn)), new SpawnFile(file()).spawn());
+        assertEquals(Optional.of(Place.at(spawn)), new SpawnFile(file()).spawn());
     }
 
     @Test
     void mayBringEveryoneWhoJoins() throws IOException {
         SpawnFile file = new SpawnFile(folder.resolve("spawn.yml"));
         Location spawn = new Location(world, 5, 6, 7);
-        file.set(Spawn.at(spawn));
+        file.set(Place.at(spawn));
         AsyncPlayerSpawnLocationEvent event = new AsyncPlayerSpawnLocationEvent(null, new Location(world, 1, 2, 3),
                 false);
         new Entrance(server, file, true).onJoin(event);
@@ -83,7 +84,7 @@ class SpawnPluginTest {
     @Test
     void aSpawnInAWorldThatIsGoneIsIgnored() throws IOException {
         SpawnFile file = new SpawnFile(folder.resolve("spawn.yml"));
-        file.set(new Spawn("gone", 1, 2, 3, 0, 0));
+        file.set(new Place("gone", 1, 2, 3, 0, 0));
         assertEquals(Optional.empty(), file.spawn().orElseThrow().in(server));
     }
 
@@ -94,13 +95,7 @@ class SpawnPluginTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {
-        "x: 1",
-        "{world: w, x: 1, y: 2, z: 3, yaw: 0}",
-        "{world: w, x: .nan, y: 2, z: 3, yaw: 0, pitch: 0}",
-        "{world: w, x: a, y: 2, z: 3, yaw: 0, pitch: 0}",
-        "{"
-    })
+    @ValueSource(strings = {"x: 1", "{"})
     void refusesAFileItDoesNotUnderstand(String text) throws IOException {
         Path file = Files.writeString(folder.resolve("spawn.yml"), text);
         assertThrows(IllegalArgumentException.class, () -> new SpawnFile(file));

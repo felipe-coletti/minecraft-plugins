@@ -1,6 +1,7 @@
 package io.github.felipecoletti.fcspawn;
 
 import io.github.felipecoletti.libraries.messages.Messages;
+import io.github.felipecoletti.libraries.places.Place;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -31,7 +32,7 @@ final class SpawnCommand implements TabExecutor {
             return true;
         }
 
-        Optional<Spawn> spawn = file.spawn();
+        Optional<Place> spawn = file.spawn();
 
         if (spawn.isEmpty()) {
             messages.send(player, "not-set");
