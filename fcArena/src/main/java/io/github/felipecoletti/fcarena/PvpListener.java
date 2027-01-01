@@ -17,7 +17,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectTypeCategory;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -109,7 +109,7 @@ final class PvpListener implements Listener {
 
     private static boolean isHarmful(Collection<PotionEffect> effects) {
         return effects.stream().anyMatch(effect ->
-                effect.getType().getCategory() == PotionEffectTypeCategory.HARMFUL);
+                effect.getType().getEffectCategory() == PotionEffectType.Category.HARMFUL);
     }
 
     /** Flying would decide the fight. The staff, in creative mode, is left alone. */
