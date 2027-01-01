@@ -15,6 +15,7 @@
         <module>libraries/messages</module>
         <module>libraries/mines</module>
         <module>libraries/money</module>
+        <module>libraries/places</module>
         <module>libraries/storage</module>
         <module>libraries/templates</module>
         <module>libraries/yaml</module>
@@ -29,6 +30,7 @@
         <module>fcShop</module>
         <module>fcSkyBlock</module>
         <module>fcSpawn</module>
+        <module>fcWarp</module>
     </modules>
 
     <properties>

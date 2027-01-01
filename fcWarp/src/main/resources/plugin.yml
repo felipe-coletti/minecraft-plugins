@@ -1,0 +1,31 @@
+name: fcWarp
+description: Places with a name that players go to
+version: '${project.version}'
+author: Felipe Coletti
+
+main: io.github.felipecoletti.fcwarp.WarpPlugin
+api-version: '1.21.11'
+
+commands:
+  warp:
+    description: Shows the warps or goes to one
+    usage: /<command> [warp]
+    aliases: [warps]
+    permission: fcwarp.use
+  setwarp:
+    description: Creates a warp where you are, looking where you look, or moves it there
+    usage: /<command> <warp>
+    permission: fcwarp.edit
+  delwarp:
+    description: Deletes a warp
+    usage: /<command> <warp>
+    permission: fcwarp.edit
+
+# Besides these, each warp has its own, fcwarp.warp.<warp>, which everyone has until a group is denied it.
+permissions:
+  fcwarp.use:
+    description: Allows to see the warps and to go to them
+    default: true
+  fcwarp.edit:
+    description: Allows to create, move and delete warps
+    default: op

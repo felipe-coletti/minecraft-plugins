@@ -15,6 +15,7 @@ Plugins for Minecraft: Java Edition servers, in Java, one folder each. Each one 
 | [fcShop](fcShop) | A shop that buys and sells items, with any economy that speaks Vault. |
 | [fcSkyBlock](fcSkyBlock) | An island in the sky for each player and those they invite, protected from everyone else. |
 | [fcSpawn](fcSpawn) | Where players arrive, go back to with `/spawn` and come back to when they die. |
+| [fcWarp](fcWarp) | Places with a name that players go to with `/warp`, each open to all or only to some. |
 
 ## Building
 
@@ -34,7 +35,7 @@ mvn clean verify -Daether.artifactResolver.postProcessor.trustedChecksums.record
 
 ## Shared code
 
-What more than one plugin does the same way is in [`libraries`](libraries), one folder for each purpose: [`messages`](libraries/messages) sends the messages of a configuration, [`mines`](libraries/mines) has what every mine needs, such as its area and who may use it, [`money`](libraries/money) charges and pays players with the economy of the server, [`storage`](libraries/storage) keeps data in a SQLite file, [`templates`](libraries/templates) fills texts with the placeholders of other plugins and [`yaml`](libraries/yaml) reads files where a mistake must not pass unnoticed. Each plugin that uses them carries its own copy inside its jar, so a server needs nothing else installed and two plugins never have to agree on a version.
+What more than one plugin does the same way is in [`libraries`](libraries), one folder for each purpose: [`messages`](libraries/messages) sends the messages of a configuration, [`mines`](libraries/mines) has what every mine needs, such as its area and who may use it, [`money`](libraries/money) charges and pays players with the economy of the server, [`places`](libraries/places) keeps where players arrive, [`storage`](libraries/storage) keeps data in a SQLite file, [`templates`](libraries/templates) fills texts with the placeholders of other plugins and [`yaml`](libraries/yaml) reads files where a mistake must not pass unnoticed. Each plugin that uses them carries its own copy inside its jar, so a server needs nothing else installed and two plugins never have to agree on a version.
 
 ## License
 
