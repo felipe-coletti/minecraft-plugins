@@ -18,6 +18,8 @@ The command runs in the root of the repository and writes the plugin to `fcSkyBl
 | `/island accept <player>` | Accepts the invitation of a player |
 | `/island kick <player>` | Removes a player from it |
 | `/island buy` | Shows the chunk ahead of the player and what it costs. `/island buy confirm` adds it to the island |
+| `/island visit <player>` | Visits the island that a player has or shares, even if they are not online |
+| `/island close` | Closes the island to visits and sends away who is visiting. `/island open` opens it again |
 | `/island leave` | Leaves it. An owner who is alone abandons it, after confirming |
 
 The permissions are in [`plugin.yml`](src/main/resources/plugin.yml). The size of the islands, what chunks cost, how many players share one, what the chest has and every message are in [`config.yml`](src/main/resources/config.yml). `%fcskyblock_owner%` gives the owner of the player's island and `%fcskyblock_members%` how many share it.
@@ -40,6 +42,9 @@ The islands that already exist stay as they are. What goes in the chest is in `c
 - **Room to grow:** even the largest island is over 100 blocks from the next, so growing never moves anyone.
 - **Whoever shares it can buy:** the chunk is of the island, not of who paid. It stays when they leave and is lost when the island is abandoned.
 - **Only who shares it changes it:** blocks, chests, animals and items on the ground are closed to everyone else. Monsters can always be fought. Players hurting each other is left to the server.
+- **Open to visits:** seeing what others built is part of the game and visitors can't change anything, so an island is open until its owner closes it.
+- **A visit costs nothing:** a visitor who dies keeps everything. Otherwise, lava where they arrive would give their things to the owner.
+- **Sent to the spawn of the main world:** it is where visitors go when an island closes. Set it with the game's `/setworldspawn`.
 - **Nothing gets out:** water, lava, pistons and explosions stop at the border of the island they come from. What is outside every island can't be changed.
 - **A place to come back to:** the map has one block of bedrock, which goes in the middle of the chunk, so `/island` always finds ground.
 - **A wait between islands:** without it, a player could create one after another only for the chest.

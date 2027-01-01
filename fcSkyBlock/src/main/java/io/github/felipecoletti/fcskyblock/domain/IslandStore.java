@@ -21,6 +21,9 @@ public interface IslandStore {
 
     void addPlot(long island, Plot plot);
 
+    /** Opens an island to visits or closes it. New ones are open. */
+    void setOpen(long island, boolean open);
+
     void delete(long island);
 
     /** Deletes an island that could not be built, as if its owner had never created it. */

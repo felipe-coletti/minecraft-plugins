@@ -22,8 +22,9 @@ import java.util.logging.Logger;
 
 /** {@code /island} and what comes after it. Alone, it takes the player home. */
 public final class IslandCommand implements TabExecutor {
-    private static final List<String> ACTIONS = List.of("create", "invite", "accept", "kick", "leave", "buy");
-    private static final List<String> ACTIONS_ON_PLAYERS = List.of("invite", "accept", "kick");
+    private static final List<String> ACTIONS = List.of("create", "invite", "accept", "kick", "leave", "buy", "visit",
+            "open", "close");
+    private static final List<String> ACTIONS_ON_PLAYERS = List.of("invite", "accept", "kick", "visit");
 
     private final Server server;
     private final Logger logger;
@@ -32,10 +33,11 @@ public final class IslandCommand implements TabExecutor {
     private final Travel travel;
     private final Messages messages;
     private final Purchase purchase;
+    private final Visits visits;
 
     /** {@code builder} builds a new island in its cell. */
     public IslandCommand(Server server, Logger logger, Islands islands, Consumer<Cell> builder, Travel travel,
-                         Messages messages, Purchase purchase) {
+                         Messages messages, Purchase purchase, Visits visits) {
         this.server = server;
         this.logger = logger;
         this.islands = islands;
@@ -43,6 +45,7 @@ public final class IslandCommand implements TabExecutor {
         this.travel = travel;
         this.messages = messages;
         this.purchase = purchase;
+        this.visits = visits;
     }
 
     @Override
@@ -57,6 +60,8 @@ public final class IslandCommand implements TabExecutor {
             case "create" -> create(player);
             case "buy" -> purchase.look(player);
             case "buy confirm" -> purchase.confirm(player);
+            case "open" -> visits.open(player);
+            case "close" -> visits.close(player);
             case "leave" -> leave(player, false);
             case "leave confirm" -> leave(player, true);
             default -> {
@@ -67,6 +72,7 @@ public final class IslandCommand implements TabExecutor {
                 switch (arguments[0]) {
                     case "invite" -> invite(player, arguments[1]);
                     case "accept" -> accept(player, arguments[1]);
+                    case "visit" -> visits.visit(player, arguments[1]);
                     default -> kick(player, arguments[1]);
                 }
             }
@@ -204,7 +210,7 @@ public final class IslandCommand implements TabExecutor {
             case NOT_INVITED -> "not-invited";
             case NOT_MEMBER -> "not-member";
             case HAS_MEMBERS -> "has-members";
-            case DONE, NOT_ON_ISLAND, AT_LIMIT, NO_OFFER, CANNOT_AFFORD, PAYMENT_FAILED ->
+            case DONE, NOTHING_TO_VISIT, CLOSED, NOT_ON_ISLAND, AT_LIMIT, NO_OFFER, CANNOT_AFFORD, PAYMENT_FAILED ->
                     throw new IllegalArgumentException("Not a failure of these: " + outcome);
         };
 

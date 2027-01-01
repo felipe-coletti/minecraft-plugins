@@ -9,8 +9,8 @@ softdepend: [PlaceholderAPI, Vault]
 
 commands:
   island:
-    description: Creates an island, goes to it, chooses who shares it and makes it larger
-    usage: /<command> [create|invite <player>|accept <player>|kick <player>|leave|buy]
+    description: Creates an island, goes to it, chooses who shares it, makes it larger and visits others
+    usage: /<command> [create|invite <player>|accept <player>|kick <player>|leave|buy|visit <player>|open|close]
     aliases: [is]
     permission: fcskyblock.island
 
