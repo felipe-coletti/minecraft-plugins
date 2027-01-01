@@ -1,0 +1,21 @@
+name: fcArena
+description: Areas where players fight, and nowhere else
+version: '${project.version}'
+author: Felipe Coletti
+
+main: io.github.felipecoletti.fcarena.ArenaPlugin
+api-version: '1.21.11'
+
+commands:
+  arena:
+    description: Shows the arenas, goes to one or invites a player to fight in one
+    usage: /<command> [<arena>|invite <player> <arena>|accept <player>]
+    permission: fcarena.use
+
+permissions:
+  fcarena.use:
+    description: Allows to go to the arenas and to invite players
+    default: true
+  fcarena.admin:
+    description: Allows to read arenas.yml again with /arena reload
+    default: op

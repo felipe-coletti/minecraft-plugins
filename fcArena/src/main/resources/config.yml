@@ -1,0 +1,33 @@
+# After each hit, for how long a player in an arena can't leave with a command, such as /spawn, in seconds.
+combat-seconds: 10
+
+# Whether who dies in an arena keeps their items and levels.
+keep-items: true
+
+# In MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+messages:
+  only-players: '<red>Only players can use this command.'
+  no-arenas: '<gray>There are no arenas yet.'
+  list-title: '<gray>Arenas'
+  list-public: '<gray>- <green><arena></green>: open to all'
+  list-invitation: '<gray>- <green><arena></green>: by invitation'
+  unknown-arena: '<red>There is no arena <arena>.'
+  arrived: '<gray>You are at the arena <green><arena></green>.'
+  failed: '<red>It was not possible to take you there.'
+  no-pvp: "<red>You can't hurt other players here."
+  fighting: "<red>You can't leave in the middle of a fight."
+  by-invitation: '<red><arena> is by invitation. Use /arena invite <white>player</white> <arena>.'
+  is-public: '<red><arena> is open to all. Go there with /arena <arena>.'
+  not-online: '<red><player> is not online.'
+  yourself: "<red>You can't invite yourself."
+  busy: '<red>One of you is already in a fight.'
+  invited: '<gray>You invited <white><player></white> to fight in <green><arena></green>.'
+  invitation: '<gray><white><player></white> invited you to fight in <green><arena></green>. Accept within a minute with <green>/arena accept <player></green>.'
+  not-invited: '<red><player> has not invited you or the invitation is over.'
+  taken: '<red>There is a fight in that arena. Try again when it ends.'
+  match-soon: '<gray>The fight against <white><player></white> starts in <seconds> seconds.'
+  match-started: '<green>Fight!'
+  match-won: '<green>You won.'
+  match-lost: '<red>You lost.'
+  reloaded: '<gray>The arenas were read again.'
+  reload-failed: '<red>Nothing changed. In arenas.yml, <problem>'

@@ -2,6 +2,7 @@ package io.github.felipecoletti.fcwarp;
 
 import io.github.felipecoletti.libraries.places.Place;
 import io.github.felipecoletti.libraries.places.PlaceFile;
+import io.github.felipecoletti.libraries.places.Places;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 
@@ -34,7 +35,7 @@ final class Warps {
             }
 
             try {
-                places.put(name, Place.read(section));
+                places.put(name, Places.read(section));
             } catch (IllegalArgumentException exception) {
                 throw new IllegalArgumentException(name + ": " + exception.getMessage(), exception);
             }
@@ -78,7 +79,7 @@ final class Warps {
     private void write(Map<String, Place> changed) throws IOException {
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.options().setHeader(List.of(HEADER));
-        changed.forEach((name, place) -> place.write(yaml.createSection(name)));
+        changed.forEach((name, place) -> Places.write(place, yaml.createSection(name)));
         PlaceFile.write(file, yaml);
         places = changed;
     }

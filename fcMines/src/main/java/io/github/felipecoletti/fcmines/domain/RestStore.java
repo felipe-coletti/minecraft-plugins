@@ -9,5 +9,5 @@ public interface RestStore {
     /** Replaces what was kept for the same place. */
     void save(Rest rest);
 
-    void delete(Place place);
+    void delete(Spot place);
 }

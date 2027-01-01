@@ -1,9 +1,9 @@
 package io.github.felipecoletti.fcmines.storage;
 
-import io.github.felipecoletti.fcmines.domain.Place;
 import io.github.felipecoletti.fcmines.domain.Rest;
 import io.github.felipecoletti.fcmines.domain.RestingOres;
-import io.github.felipecoletti.libraries.mines.Area;
+import io.github.felipecoletti.fcmines.domain.Spot;
+import io.github.felipecoletti.libraries.places.Area;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -17,8 +17,8 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class RestingOresOnSqliteTest {
-    private static final Place PLACE = new Place("world", 1, -2, 3);
-    private static final Place FAR = new Place("world", 100, 0, 0);
+    private static final Spot PLACE = new Spot("world", 1, -2, 3);
+    private static final Spot FAR = new Spot("world", 100, 0, 0);
 
     @TempDir
     private Path folder;

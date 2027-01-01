@@ -47,6 +47,7 @@
                     <sources>
                         <source>../libraries/messages/src/main/java</source>
                         <source>../libraries/mines/src/main/java</source>
+                        <source>../libraries/places/src/main/java</source>
                         <source>../libraries/storage/src/main/java</source>
                         <source>../libraries/yaml/src/main/java</source>
                     </sources>

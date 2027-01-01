@@ -1,4 +1,4 @@
-package io.github.felipecoletti.libraries.mines;
+package io.github.felipecoletti.libraries.places;
 
 /** A box of blocks in a world, with both corners in it. */
 public record Area(String world, int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {

@@ -1,7 +1,7 @@
 package io.github.felipecoletti.fcminesclassic.storage;
 
 import io.github.felipecoletti.fcminesclassic.domain.Approvals;
-import io.github.felipecoletti.libraries.mines.Area;
+import io.github.felipecoletti.libraries.places.Area;
 import io.github.felipecoletti.libraries.storage.Database;
 
 import java.nio.file.Path;

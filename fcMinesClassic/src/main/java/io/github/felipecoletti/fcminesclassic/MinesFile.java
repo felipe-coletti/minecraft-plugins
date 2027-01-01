@@ -2,10 +2,10 @@ package io.github.felipecoletti.fcminesclassic;
 
 import io.github.felipecoletti.fcminesclassic.domain.ClassicMine;
 import io.github.felipecoletti.fcminesclassic.domain.Mixture;
-import io.github.felipecoletti.libraries.mines.Area;
 import io.github.felipecoletti.libraries.mines.MineEntry;
 import io.github.felipecoletti.libraries.mines.MineFile;
 import io.github.felipecoletti.libraries.mines.Mines;
+import io.github.felipecoletti.libraries.places.Area;
 import io.github.felipecoletti.libraries.yaml.StrictYaml;
 
 import java.time.Duration;

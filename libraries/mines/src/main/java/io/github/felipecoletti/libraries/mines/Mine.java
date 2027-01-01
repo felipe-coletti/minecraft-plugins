@@ -1,12 +1,15 @@
 package io.github.felipecoletti.libraries.mines;
 
+import io.github.felipecoletti.libraries.places.Area;
+import io.github.felipecoletti.libraries.places.Place;
+
 /** A place where players break blocks that come back. */
 public interface Mine {
     String name();
 
     Area area();
 
-    Arrival arrival();
+    Place arrival();
 
     /** Whether who arrives at it has the feet or the head in an area. */
     default boolean arrivesIn(Area other) {

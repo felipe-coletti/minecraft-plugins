@@ -2,8 +2,8 @@ package io.github.felipecoletti.fcminesclassic.server;
 
 import io.github.felipecoletti.fcminesclassic.domain.ClassicMine;
 import io.github.felipecoletti.fcminesclassic.domain.Refills;
-import io.github.felipecoletti.libraries.mines.Area;
-import io.github.felipecoletti.libraries.mines.Arrivals;
+import io.github.felipecoletti.libraries.places.Area;
+import io.github.felipecoletti.libraries.places.Places;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.GameMode;
@@ -70,7 +70,7 @@ public final class Filler {
 
         int asked = generation;
         List<CompletableFuture<Chunk>> chunks = new ArrayList<>();
-        Location arrival = Arrivals.of(mine, world);
+        Location arrival = Places.locate(mine.arrival(), plugin.getServer()).orElseThrow();
         chunks.add(world.getChunkAtAsync(arrival));
 
         for (int x = area.minX() >> 4; x <= area.maxX() >> 4; x++) {

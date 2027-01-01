@@ -2,6 +2,7 @@ package io.github.felipecoletti.fcspawn;
 
 import io.github.felipecoletti.libraries.messages.Messages;
 import io.github.felipecoletti.libraries.places.Place;
+import io.github.felipecoletti.libraries.places.Places;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -39,7 +40,7 @@ final class SpawnCommand implements TabExecutor {
             return true;
         }
 
-        Optional<Location> place = spawn.get().in(player.getServer());
+        Optional<Location> place = Places.locate(spawn.get(), player.getServer());
 
         if (place.isEmpty()) {
             messages.send(player, "failed");

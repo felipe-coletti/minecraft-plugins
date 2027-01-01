@@ -1,7 +1,7 @@
 package io.github.felipecoletti.fcspawn;
 
 import io.github.felipecoletti.libraries.messages.Messages;
-import io.github.felipecoletti.libraries.places.Place;
+import io.github.felipecoletti.libraries.places.Places;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
@@ -33,7 +33,7 @@ final class SetSpawnCommand implements TabExecutor {
         }
 
         try {
-            file.set(Place.at(player.getLocation()));
+            file.set(Places.of(player.getLocation()));
         } catch (IOException exception) {
             throw new UncheckedIOException(exception);
         }

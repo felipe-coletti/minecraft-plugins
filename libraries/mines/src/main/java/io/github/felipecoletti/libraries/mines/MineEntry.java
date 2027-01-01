@@ -1,5 +1,7 @@
 package io.github.felipecoletti.libraries.mines;
 
+import io.github.felipecoletti.libraries.places.Area;
+import io.github.felipecoletti.libraries.places.Place;
 import org.bukkit.Material;
 
 import java.util.Map;
@@ -10,7 +12,7 @@ import java.util.Map;
  *
  * @param options everything that is written, by name
  */
-public record MineEntry(String name, Area area, Arrival arrival, Map<?, ?> options) {
+public record MineEntry(String name, Area area, Place arrival, Map<?, ?> options) {
     public boolean has(String option) {
         return options.containsKey(option);
     }

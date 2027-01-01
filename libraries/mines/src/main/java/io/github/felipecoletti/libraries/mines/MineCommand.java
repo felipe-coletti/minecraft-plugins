@@ -1,8 +1,9 @@
 package io.github.felipecoletti.libraries.mines;
 
 import io.github.felipecoletti.libraries.messages.Messages;
+import io.github.felipecoletti.libraries.places.Places;
+import org.bukkit.Location;
 import org.bukkit.Server;
-import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
@@ -94,14 +95,14 @@ public final class MineCommand<M extends Mine> implements TabExecutor {
             return;
         }
 
-        World world = server.getWorld(mine.area().world());
+        Optional<Location> arrival = Places.locate(mine.arrival(), server);
 
         if (!access.mayUse(player, mine)) {
             messages.send(player, "locked", Messages.value("mine", mine.name()));
-        } else if (world == null) {
+        } else if (arrival.isEmpty()) {
             messages.send(player, "failed");
         } else {
-            player.teleportAsync(Arrivals.of(mine, world)).thenAccept(arrived ->
+            player.teleportAsync(arrival.get()).thenAccept(arrived ->
                     messages.send(player, arrived ? "arrived" : "failed", Messages.value("mine", mine.name())));
         }
     }

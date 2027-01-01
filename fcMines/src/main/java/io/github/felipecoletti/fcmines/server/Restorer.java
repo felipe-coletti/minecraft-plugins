@@ -1,9 +1,9 @@
 package io.github.felipecoletti.fcmines.server;
 
 import io.github.felipecoletti.fcmines.domain.NaturalMine;
-import io.github.felipecoletti.fcmines.domain.Place;
 import io.github.felipecoletti.fcmines.domain.Rest;
 import io.github.felipecoletti.fcmines.domain.RestingOres;
+import io.github.felipecoletti.fcmines.domain.Spot;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -43,7 +43,7 @@ public final class Restorer {
 
     // Waits for the chunk to be loaded, which it always is by the time someone sees it.
     private void restore(Rest rest) {
-        Place place = rest.place();
+        Spot place = rest.place();
         World world = plugin.getServer().getWorld(place.world());
 
         if (world == null || !world.isChunkLoaded(place.x() >> 4, place.z() >> 4)) {
@@ -60,7 +60,7 @@ public final class Restorer {
         resting.forget(place);
     }
 
-    private static Place place(Block block) {
-        return new Place(block.getWorld().getName(), block.getX(), block.getY(), block.getZ());
+    private static Spot place(Block block) {
+        return new Spot(block.getWorld().getName(), block.getX(), block.getY(), block.getZ());
     }
 }

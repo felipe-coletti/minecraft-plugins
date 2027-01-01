@@ -38,6 +38,7 @@
                 <configuration>
                     <sources>
                         <source>../messages/src/main/java</source>
+                        <source>../places/src/main/java</source>
                         <source>../yaml/src/main/java</source>
                     </sources>
                 </configuration>

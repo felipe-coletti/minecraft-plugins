@@ -1,7 +1,7 @@
 package io.github.felipecoletti.fcminesclassic;
 
 import io.github.felipecoletti.fcminesclassic.domain.ClassicMine;
-import io.github.felipecoletti.libraries.mines.Area;
+import io.github.felipecoletti.libraries.places.Area;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.block.Block;

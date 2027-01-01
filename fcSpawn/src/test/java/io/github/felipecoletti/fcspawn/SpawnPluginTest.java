@@ -1,6 +1,7 @@
 package io.github.felipecoletti.fcspawn;
 
 import io.github.felipecoletti.libraries.places.Place;
+import io.github.felipecoletti.libraries.places.Places;
 import io.papermc.paper.event.player.AsyncPlayerSpawnLocationEvent;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Location;
@@ -67,14 +68,14 @@ class SpawnPluginTest {
         assertEquals(elsewhere, respawn(true, elsewhere));
 
         // A world with a name that YAML would read as something else.
-        assertEquals(Optional.of(Place.at(spawn)), new SpawnFile(file()).spawn());
+        assertEquals(Optional.of(Places.of(spawn)), new SpawnFile(file()).spawn());
     }
 
     @Test
     void mayBringEveryoneWhoJoins() throws IOException {
         SpawnFile file = new SpawnFile(folder.resolve("spawn.yml"));
         Location spawn = new Location(world, 5, 6, 7);
-        file.set(Place.at(spawn));
+        file.set(Places.of(spawn));
         AsyncPlayerSpawnLocationEvent event = new AsyncPlayerSpawnLocationEvent(null, new Location(world, 1, 2, 3),
                 false);
         new Entrance(server, file, true).onJoin(event);
@@ -85,7 +86,7 @@ class SpawnPluginTest {
     void aSpawnInAWorldThatIsGoneIsIgnored() throws IOException {
         SpawnFile file = new SpawnFile(folder.resolve("spawn.yml"));
         file.set(new Place("gone", 1, 2, 3, 0, 0));
-        assertEquals(Optional.empty(), file.spawn().orElseThrow().in(server));
+        assertEquals(Optional.empty(), Places.locate(file.spawn().orElseThrow(), server));
     }
 
     @Test
