@@ -4,6 +4,7 @@ Plugins for Minecraft: Java Edition servers, in Java, one folder each. Each one 
 
 | Plugin | Does |
 | ------ | ---- |
+| [fcArena](fcArena) | The only places where players can hurt each other: arenas open to all and arenas by invitation, for two. |
 | [fcChat](fcChat) | Messages in the chat with the rank of who writes, or whatever else any plugin gives to PlaceholderAPI. |
 | [fcEconomy](fcEconomy) | Player balances, payments and a ranking, for any plugin that speaks Vault. |
 | [fcFly](fcFly) | `/fly` turns flight on and off for the player who runs it, in any game mode. |

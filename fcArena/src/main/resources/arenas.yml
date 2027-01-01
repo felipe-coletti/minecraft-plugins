@@ -1,0 +1,24 @@
+# After a change, run /arena reload.
+#
+# Players hurt each other only inside an arena. To try the ones below, take the # out of their lines.
+#
+# A public arena: everyone in it can fight.
+#
+# pit:
+#   world: world
+#   # Two opposite corners, around the whole place of the fight. The game shows the coordinates with F3.
+#   from: [300, 50, 300]
+#   to: [340, 70, 340]
+#   # Where players arrive: x, y, z, and then where they look, as F3 shows in "Facing". Better outside the corners, such
+#   # as a stand from which players jump in, so that nobody is attacked while they arrive.
+#   arrival: [320.5, 75, 296.5, 0, 0]
+#
+# An arena by invitation: only the two players of a match can fight in it. What makes it one is guest-arrival, where the
+# invited player arrives. Both places must be inside the corners, because who leaves them loses.
+#
+# duel:
+#   world: world
+#   from: [400, 50, 400]
+#   to: [430, 65, 430]
+#   arrival: [415.5, 51, 403.5, 0, 0]
+#   guest-arrival: [415.5, 51, 427.5, 180, 0]
