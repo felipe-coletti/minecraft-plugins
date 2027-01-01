@@ -127,7 +127,7 @@ class ClassicMinesPluginTest {
     void aWrongFileKeepsTheMines() throws IOException {
         reload("a: {" + MINE + "}");
         assertEquals("Nothing changed. In mines.yml, a has \"x\", which is none of arrival, blocks, from, minutes, "
-                + "refill-below, to, world", reload("a: {x: 1}"));
+                + "monster-limit, monsters, refill-below, to, world", reload("a: {x: 1}"));
         assertTrue(breakBlock(0, 0, 0));
     }
 

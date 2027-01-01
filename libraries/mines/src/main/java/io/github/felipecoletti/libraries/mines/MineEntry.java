@@ -12,7 +12,7 @@ import java.util.Map;
  *
  * @param options everything that is written, by name
  */
-public record MineEntry(String name, Area area, Place arrival, Map<?, ?> options) {
+public record MineEntry(String name, Area area, Place arrival, Monsters monsters, Map<?, ?> options) {
     public boolean has(String option) {
         return options.containsKey(option);
     }

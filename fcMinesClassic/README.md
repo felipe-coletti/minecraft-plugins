@@ -35,6 +35,7 @@ The permissions are in [`plugin.yml`](src/main/resources/plugin.yml) and every m
 - **A little at a time:** a mine is filled over several ticks, so a big one doesn't stop the server.
 - **Full when the server starts:** nobody knows what was left of a mine before, so all are filled again.
 - **A full mine is left alone:** the time starts over while nobody breaks anything, or the first block would fill it at once.
+- **Monsters that spare the blocks:** a mine may have monsters, born near whoever is in it, where there is already room. Not even creepers and endermen change its blocks, nor those around it. Without them in `mines.yml`, none is born there, no matter how dark it is.
 - **Only what is inside:** explosions and creatures don't break the blocks of a mine either, but what is around it needs a protection plugin. That plugin must allow breaking blocks inside the mine.
 
 ## Tests

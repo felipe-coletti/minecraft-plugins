@@ -49,7 +49,7 @@ final class MinesFile {
                     + " blocks to each side and " + MAX_VOLUME + " in all");
         }
 
-        return new ClassicMine(entry.name(), area, entry.arrival(), mixture(entry),
+        return new ClassicMine(entry.name(), area, entry.arrival(), entry.monsters(), mixture(entry),
                 Duration.ofMinutes(entry.whole("minutes", 1, MAX_MINUTES)),
                 entry.has("refill-below") ? entry.whole("refill-below", 1, 99) : 0);
     }

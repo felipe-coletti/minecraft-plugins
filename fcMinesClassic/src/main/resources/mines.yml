@@ -20,3 +20,7 @@
 #   # Fills it every 10 minutes and, optionally, as soon as less than 30% is left.
 #   minutes: 10
 #   refill-below: 30
+#   # The monsters that are born in the mine while someone is in it, by their names in the game, and how many there are
+#   # at a time. They hurt players and never the blocks. Without these lines, none.
+#   monsters: [zombie, skeleton, creeper]
+#   monster-limit: 5

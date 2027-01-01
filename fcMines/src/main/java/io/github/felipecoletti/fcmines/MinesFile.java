@@ -32,7 +32,7 @@ final class MinesFile {
             throw new IllegalArgumentException(entry.name() + " needs ores");
         }
 
-        return new NaturalMine(entry.name(), entry.area(), entry.arrival(), ores,
+        return new NaturalMine(entry.name(), entry.area(), entry.arrival(), entry.monsters(), ores,
                 entry.has("meanwhile") ? entry.block(entry.options().get("meanwhile")) : STONE,
                 Duration.ofSeconds(entry.whole("seconds", 1, MAX_SECONDS)));
     }

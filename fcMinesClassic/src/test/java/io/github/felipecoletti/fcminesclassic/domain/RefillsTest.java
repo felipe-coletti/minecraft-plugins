@@ -1,6 +1,7 @@
 package io.github.felipecoletti.fcminesclassic.domain;
 
 import io.github.felipecoletti.libraries.mines.Mines;
+import io.github.felipecoletti.libraries.mines.Monsters;
 import io.github.felipecoletti.libraries.places.Area;
 import io.github.felipecoletti.libraries.places.Place;
 import org.junit.jupiter.api.BeforeEach;
@@ -139,6 +140,6 @@ class RefillsTest {
     }
 
     private static ClassicMine mine(String name, Area area) {
-        return new ClassicMine(name, area, OUTSIDE, STONE, Duration.ofMinutes(10), 30);
+        return new ClassicMine(name, area, OUTSIDE, Monsters.NONE, STONE, Duration.ofMinutes(10), 30);
     }
 }

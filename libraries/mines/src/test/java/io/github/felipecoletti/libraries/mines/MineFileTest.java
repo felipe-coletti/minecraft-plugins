@@ -23,7 +23,8 @@ class MineFileTest {
         Mines<Plain> mines = parse("b: {" + MINE + ", size: 3}\na: {" + MINE.replace("w,", "v,") + ", size: 4}");
         assertEquals(List.of("b", "a"), mines.all().stream().map(Plain::name).toList());
         Plain mine = mines.find("B").orElseThrow();
-        assertEquals(new Plain("b", new Area("w", 0, 0, 0, 9, 9, 9), new Place("w", 5.5, 10, 5, 90, 0), 3), mine);
+        assertEquals(new Plain("b", new Area("w", 0, 0, 0, 9, 9, 9), new Place("w", 5.5, 10, 5, 90, 0),
+                Monsters.NONE, 3), mine);
         assertEquals(Optional.of(mine), mines.at("w", 9, 0, 9));
         assertEquals(Optional.empty(), mines.at("w", 9, 0, 10));
         assertEquals(List.of(), parse("# only comments").all());
@@ -37,11 +38,23 @@ class MineFileTest {
         "from: [9, 9, 9]|from: [.nan, 9, 9]|from needs 3 numbers",
         "to: [0, 0, 0]|to: [0, 0, 30000001]|to needs 3 numbers",
         "arrival: [5.5, 10, 5, 90, 0]|arrival: [5.5, 10, 5]|arrival needs 5 numbers",
-        "world: w|word: w|which is none of arrival, from, size, to, world"
+        "world: w|world: w, monsters: [cow]|there is no monster cow",
+        "world: w|world: w, monsters: [wither]|there is no monster wither",
+        "world: w|world: w, monster-limit: 3|has monster-limit and no monsters",
+        "world: w|world: w, monsters: [zombie], monster-limit: 0|is not a whole number",
+        "world: w|word: w|which is none of arrival, from, monster-limit, monsters, size, to, world"
     })
     void saysWhatIsWrong(String right, String wrong, String reason) {
         assertTrue(MINE.contains(right));
         assertRefused(reason, "a: {" + MINE.replace(right, wrong) + ", size: 3}");
+    }
+
+    @Test
+    void readsTheMonsters() {
+        assertEquals(new Monsters(List.of("zombie", "cave_spider"), 5),
+                parse("a: {" + MINE + ", size: 3, monsters: [zombie, cave_spider]}").all().getFirst().monsters());
+        assertEquals(new Monsters(List.of("creeper"), 2),
+                parse("a: {" + MINE + ", size: 3, monsters: [creeper], monster-limit: 2}").all().getFirst().monsters());
     }
 
     @Test
@@ -67,9 +80,9 @@ class MineFileTest {
 
     private static Mines<Plain> parse(String text) {
         return MineFile.parse(text, Set.of("size"), entry ->
-                new Plain(entry.name(), entry.area(), entry.arrival(), entry.whole("size", 1, 9)));
+                new Plain(entry.name(), entry.area(), entry.arrival(), entry.monsters(), entry.whole("size", 1, 9)));
     }
 
-    private record Plain(String name, Area area, Place arrival, int size) implements Mine {
+    private record Plain(String name, Area area, Place arrival, Monsters monsters, int size) implements Mine {
     }
 }
