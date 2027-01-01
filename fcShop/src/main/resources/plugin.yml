@@ -2,6 +2,7 @@ name: fcShop
 description: Buys and sells items, with any economy that speaks Vault
 version: '${project.version}'
 author: Felipe Coletti
+website: https://github.com/felipe-coletti/minecraft-plugins/tree/main/fcShop
 
 main: io.github.felipecoletti.fcshop.ShopPlugin
 api-version: '1.21.11'

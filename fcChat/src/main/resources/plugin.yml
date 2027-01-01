@@ -2,6 +2,7 @@ name: fcChat
 description: Messages in the chat with what any plugin gives to PlaceholderAPI
 version: '${project.version}'
 author: Felipe Coletti
+website: https://github.com/felipe-coletti/minecraft-plugins/tree/main/fcChat
 
 main: io.github.felipecoletti.fcchat.ChatPlugin
 api-version: '1.21.11'

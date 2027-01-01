@@ -2,6 +2,7 @@ name: fcMines
 description: Mines whose ores come back, each for who may use it
 version: '${project.version}'
 author: Felipe Coletti
+website: https://github.com/felipe-coletti/minecraft-plugins/tree/main/fcMines
 
 main: io.github.felipecoletti.fcmines.MinesPlugin
 api-version: '1.21.11'

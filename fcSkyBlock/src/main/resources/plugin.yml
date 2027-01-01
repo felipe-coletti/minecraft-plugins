@@ -2,6 +2,7 @@ name: fcSkyBlock
 description: An island in the sky for each player and those they invite
 version: '${project.version}'
 author: Felipe Coletti
+website: https://github.com/felipe-coletti/minecraft-plugins/tree/main/fcSkyBlock
 
 main: io.github.felipecoletti.fcskyblock.SkyBlockPlugin
 api-version: '1.21.11'

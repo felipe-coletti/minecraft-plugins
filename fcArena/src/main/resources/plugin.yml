@@ -2,6 +2,7 @@ name: fcArena
 description: Areas where players fight, and nowhere else
 version: '${project.version}'
 author: Felipe Coletti
+website: https://github.com/felipe-coletti/minecraft-plugins/tree/main/fcArena
 
 main: io.github.felipecoletti.fcarena.ArenaPlugin
 api-version: '1.21.11'
