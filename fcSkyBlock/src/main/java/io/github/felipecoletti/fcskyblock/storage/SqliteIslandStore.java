@@ -45,6 +45,12 @@ public final class SqliteIslandStore implements IslandStore, AutoCloseable {
                     z INTEGER NOT NULL,
                     PRIMARY KEY (island, x, z)
                 ) STRICT
+                """,
+                // A table and not a column of island, so a file from before visits needs no change.
+                """
+                CREATE TABLE IF NOT EXISTS closed (
+                    island INTEGER PRIMARY KEY REFERENCES island (number) ON DELETE CASCADE
+                ) STRICT
                 """);
     }
 
@@ -61,9 +67,11 @@ public final class SqliteIslandStore implements IslandStore, AutoCloseable {
                 .collect(Collectors.groupingBy(Bought::island,
                         Collectors.mapping(Bought::plot, Collectors.toSet())));
 
+        Set<Long> closed = Set.copyOf(database.select("SELECT island FROM closed", row -> row.getLong(1)));
+
         return database.select("SELECT number, owner FROM island", row -> new Island(row.getLong(1),
                 UUID.fromString(row.getString(2)), members.getOrDefault(row.getLong(1), Set.of()),
-                plots.getOrDefault(row.getLong(1), Set.of())));
+                plots.getOrDefault(row.getLong(1), Set.of()), !closed.contains(row.getLong(1))));
     }
 
     @Override
@@ -74,7 +82,7 @@ public final class SqliteIslandStore implements IslandStore, AutoCloseable {
                     owner.toString(), when.getEpochSecond());
 
             return database.select("INSERT INTO island (owner) VALUES (?) RETURNING number",
-                    row -> new Island(row.getLong(1), owner, Set.of(), Set.of()), owner.toString()).getFirst();
+                    row -> new Island(row.getLong(1), owner, Set.of(), Set.of(), true), owner.toString()).getFirst();
         });
     }
 
@@ -97,6 +105,13 @@ public final class SqliteIslandStore implements IslandStore, AutoCloseable {
     @Override
     public void addPlot(long island, Plot plot) {
         database.update("INSERT INTO plot (island, x, z) VALUES (?, ?, ?)", island, plot.x(), plot.z());
+    }
+
+    @Override
+    public void setOpen(long island, boolean open) {
+        database.update(open
+                ? "DELETE FROM closed WHERE island = ?"
+                : "INSERT INTO closed (island) VALUES (?) ON CONFLICT DO NOTHING", island);
     }
 
     @Override

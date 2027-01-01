@@ -8,6 +8,7 @@ import io.github.felipecoletti.fcskyblock.world.IslandBuilder;
 import io.github.felipecoletti.fcskyblock.world.Outline;
 import io.github.felipecoletti.fcskyblock.world.Protection;
 import io.github.felipecoletti.fcskyblock.world.Travel;
+import io.github.felipecoletti.fcskyblock.world.Visitors;
 import io.github.felipecoletti.fcskyblock.world.VoidGenerator;
 import io.github.felipecoletti.libraries.messages.Messages;
 import io.github.felipecoletti.libraries.money.Money;
@@ -78,9 +79,14 @@ public class SkyBlockPlugin extends JavaPlugin {
                 new Expansions(islands, settings.rules().growth(), Clock.systemUTC()), money, new Outline(this),
                 messages);
 
+        Visitors visitors = new Visitors(world, islands);
+        Travel travel = new Travel(world);
+        Visits visits = new Visits(getServer(), getLogger(), islands, visitors, travel, messages);
+
         getServer().getPluginManager().registerEvents(new Protection(settings.world(), islands, messages), this);
+        getServer().getPluginManager().registerEvents(visitors, this);
         Objects.requireNonNull(getCommand("island")).setExecutor(new IslandCommand(getServer(), getLogger(), islands,
-                cell -> builder.build(world, cell), new Travel(world), messages, purchase));
+                cell -> builder.build(world, cell), travel, messages, purchase, visits));
 
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new IslandPlaceholders(getServer(), islands, getPluginMeta().getVersion()).register();

@@ -68,7 +68,7 @@ class IslandsOnSqliteTest {
         share();
         close();
         open();
-        assertEquals(Optional.of(new Island(1, ALICE, Set.of(BOB), Set.of())), islands.of(BOB));
+        assertEquals(Optional.of(new Island(1, ALICE, Set.of(BOB), Set.of(), true)), islands.of(BOB));
         assertEquals(islands.of(ALICE), islands.at(8, 8));
     }
 
@@ -174,6 +174,28 @@ class IslandsOnSqliteTest {
         assertEquals(Outcome.DONE, islands.accept(BOB, ALICE));
         assertEquals(islands.of(ALICE), islands.of(BOB));
         assertEquals(islands.of(ALICE), islands.at(8, 8));
+    }
+
+    @Test
+    void anyoneVisitsUntilTheOwnerClosesIt() {
+        assertEquals(Outcome.NOTHING_TO_VISIT, islands.visit(CAROL, ALICE));
+        assertEquals(Outcome.NO_ISLAND, islands.setOpen(ALICE, false));
+        share();
+        assertEquals(Outcome.DONE, islands.visit(CAROL, BOB));
+        assertEquals(Outcome.NOT_OWNER, islands.setOpen(BOB, false));
+        assertEquals(Outcome.DONE, islands.setOpen(ALICE, false));
+        assertEquals(Outcome.DONE, islands.setOpen(ALICE, false));
+
+        // Still closed after a change and a restart.
+        islands.kick(ALICE, BOB);
+        assertEquals(Outcome.CLOSED, islands.visit(CAROL, ALICE));
+        close();
+        open();
+        assertEquals(Outcome.CLOSED, islands.visit(CAROL, ALICE));
+        assertEquals(Outcome.DONE, islands.visit(ALICE, ALICE));
+
+        assertEquals(Outcome.DONE, islands.setOpen(ALICE, true));
+        assertEquals(Outcome.DONE, islands.visit(CAROL, ALICE));
     }
 
     @Test

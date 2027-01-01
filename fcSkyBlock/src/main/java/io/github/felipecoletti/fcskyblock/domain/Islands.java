@@ -44,6 +44,11 @@ public final class Islands {
                 .filter(island -> island.covers(cell.plotAt(blockX, blockZ), rules.growth().start()));
     }
 
+    /** The island whose reserved place a block is in, even where the island doesn't reach. */
+    public Optional<Island> around(int blockX, int blockZ) {
+        return Optional.ofNullable(byCell.get(Cell.at(blockX, blockZ)));
+    }
+
     Optional<Island> numbered(long number) {
         return Optional.ofNullable(byCell.get(Cell.of(number)));
     }
@@ -173,6 +178,35 @@ public final class Islands {
         forget(island);
 
         return Outcome.DONE;
+    }
+
+    /** Opens the island to visits or closes it. */
+    public Outcome setOpen(UUID owner, boolean open) {
+        Island island = byPlayer.get(owner);
+
+        if (island == null) {
+            return Outcome.NO_ISLAND;
+        }
+
+        if (!island.owner().equals(owner)) {
+            return Outcome.NOT_OWNER;
+        }
+
+        store.setOpen(island.number(), open);
+        remember(island.opened(open));
+
+        return Outcome.DONE;
+    }
+
+    /** Whether a player can go to the island that a host has or shares. Whoever shares it always can. */
+    public Outcome visit(UUID player, UUID host) {
+        Island island = byPlayer.get(host);
+
+        if (island == null) {
+            return Outcome.NOTHING_TO_VISIT;
+        }
+
+        return island.open() || island.has(player) ? Outcome.DONE : Outcome.CLOSED;
     }
 
     void expand(Island island, Plot plot) {

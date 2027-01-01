@@ -10,8 +10,9 @@ import java.util.UUID;
  * @param number decides where it is, so it is never used again, not even after the island is abandoned
  * @param members who shares it, without the owner
  * @param bought the chunks it has besides the ones every island starts with
+ * @param open whether anyone can visit it
  */
-public record Island(long number, UUID owner, Set<UUID> members, Set<Plot> bought) {
+public record Island(long number, UUID owner, Set<UUID> members, Set<Plot> bought, boolean open) {
     public Island {
         members = Set.copyOf(members);
         bought = Set.copyOf(bought);
@@ -43,20 +44,24 @@ public record Island(long number, UUID owner, Set<UUID> members, Set<Plot> bough
         Set<Plot> changed = new HashSet<>(bought);
         changed.add(plot);
 
-        return new Island(number, owner, members, changed);
+        return new Island(number, owner, members, changed, open);
     }
 
     Island with(UUID player) {
         Set<UUID> changed = new HashSet<>(members);
         changed.add(player);
 
-        return new Island(number, owner, changed, bought);
+        return new Island(number, owner, changed, bought, open);
     }
 
     Island without(UUID player) {
         Set<UUID> changed = new HashSet<>(members);
         changed.remove(player);
 
-        return new Island(number, owner, changed, bought);
+        return new Island(number, owner, changed, bought, open);
+    }
+
+    Island opened(boolean toVisits) {
+        return new Island(number, owner, members, bought, toVisits);
     }
 }

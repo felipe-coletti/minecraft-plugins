@@ -13,6 +13,9 @@ public enum Outcome {
     NOT_MEMBER,
     /** The owner can't leave while others share the island. */
     HAS_MEMBERS,
+    /** The player to visit has no island. */
+    NOTHING_TO_VISIT,
+    CLOSED,
     /** The player is somewhere else than on their island. */
     NOT_ON_ISLAND,
     /** The island can't grow further to that side. */
