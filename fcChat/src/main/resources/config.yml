@@ -1,0 +1,4 @@
+# How each message looks, in MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+# <name> is who wrote it and <message> is what they wrote. Any placeholder of PlaceholderAPI works. One that no plugin
+# answers is shown as it is written.
+format: '<gray>[%fcrankup_rank%]</gray> <name><gray>:</gray> <message>'

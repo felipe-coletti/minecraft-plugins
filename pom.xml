@@ -18,6 +18,7 @@
         <module>libraries/storage</module>
         <module>libraries/templates</module>
         <module>libraries/yaml</module>
+        <module>fcChat</module>
         <module>fcEconomy</module>
         <module>fcFly</module>
         <module>fcMines</module>
