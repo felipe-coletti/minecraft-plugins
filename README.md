@@ -6,7 +6,8 @@ Plugins for Minecraft: Java Edition servers, in Java, one folder each. Each one 
 | ------ | ---- |
 | [fcEconomy](fcEconomy) | Player balances, payments and a ranking, for any plugin that speaks Vault. |
 | [fcFly](fcFly) | `/fly` turns flight on and off for the player who runs it, in any game mode. |
-| [fcMines](fcMines) | Mines whose blocks come back, each for who has its permission. |
+| [fcMines](fcMines) | Mines that the staff builds, where each ore comes back by itself, each for who has its permission. |
+| [fcMinesClassic](fcMinesClassic) | Mines that are a box of blocks, filled again all at once, each for who has its permission. |
 | [fcPermissions](fcPermissions) | Groups and permissions, for any plugin. |
 | [fcRankUp](fcRankUp) | `/rankup` buys the next rank, with any economy and permission plugin that speaks Vault. |
 | [fcScoreBoard](fcScoreBoard) | A sidebar with what any plugin gives to PlaceholderAPI. |
@@ -31,7 +32,7 @@ mvn clean verify -Daether.artifactResolver.postProcessor.trustedChecksums.record
 
 ## Shared code
 
-What more than one plugin does the same way is in [`libraries`](libraries), one folder for each purpose: [`messages`](libraries/messages) sends the messages of a configuration, [`money`](libraries/money) charges and pays players with the economy of the server, [`storage`](libraries/storage) keeps data in a SQLite file and [`yaml`](libraries/yaml) reads files where a mistake must not pass unnoticed. Each plugin that uses them carries its own copy inside its jar, so a server needs nothing else installed and two plugins never have to agree on a version.
+What more than one plugin does the same way is in [`libraries`](libraries), one folder for each purpose: [`messages`](libraries/messages) sends the messages of a configuration, [`mines`](libraries/mines) has what every mine needs, such as its area and who may use it, [`money`](libraries/money) charges and pays players with the economy of the server, [`storage`](libraries/storage) keeps data in a SQLite file and [`yaml`](libraries/yaml) reads files where a mistake must not pass unnoticed. Each plugin that uses them carries its own copy inside its jar, so a server needs nothing else installed and two plugins never have to agree on a version.
 
 ## License
 

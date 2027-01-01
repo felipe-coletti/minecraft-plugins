@@ -6,19 +6,13 @@ messages:
   unknown-mine: '<red>There is no mine <mine>.'
   no-mines: '<gray>There are no mines yet.'
   list-title: '<gray>Mines'
-  list-classic: '<gray>- <green><mine></green>: <left>% left, full again in <time>'
-  list-natural: '<gray>- <green><mine></green>: each ore comes back in <time>'
+  list-mine: '<gray>- <green><mine></green>: each ore comes back in <time>'
   list-locked: '<gray>- <red><mine></red>: not for you yet'
   arrived: '<gray>You are at the mine <green><mine></green>.'
   failed: '<red>It was not possible to take you there.'
   locked: "<red>You can't use this mine yet."
   no-building: "<red>You can't build in a mine."
   scenery: '<red>Only the ores of this mine can be broken.'
-  taken-out: '<gray>The mine is being filled again.'
-  filling: '<gray>Filling the mine <green><mine></green>.'
-  not-filled: "<red>The mine <mine> can't be filled. The server's log says why."
   ores-back: '<gray>The ores of <green><mine></green> are coming back.'
-  already-filling: '<red>It is already being filled.'
-  confirm: '<red>This erases everything from <white><from></white> to <white><to></white> in the world <white><world></white>, now and each time the mine is filled. To go on, use <white>/mine refill <mine> confirm</white>.'
   reloaded: '<gray>The mines were read again.'
   reload-failed: '<red>Nothing changed. In mines.yml, <problem>'

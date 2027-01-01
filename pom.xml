@@ -13,12 +13,14 @@
 
     <modules>
         <module>libraries/messages</module>
+        <module>libraries/mines</module>
         <module>libraries/money</module>
         <module>libraries/storage</module>
         <module>libraries/yaml</module>
         <module>fcEconomy</module>
         <module>fcFly</module>
         <module>fcMines</module>
+        <module>fcMinesClassic</module>
         <module>fcPermissions</module>
         <module>fcRankUp</module>
         <module>fcScoreBoard</module>
