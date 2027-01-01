@@ -31,6 +31,7 @@ chest:
 messages:
   only-players: '<red>Only players can use this command.'
   created: '<green>Your island is ready.'
+  creation-failed: '<red>Your island could not be built. Try again later.'
   home: '<gray>Welcome to your island.'
   teleport-failed: '<red>You could not be taken to the island.'
   has-island: '<red>You already have an island.'

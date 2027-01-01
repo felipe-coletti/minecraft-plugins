@@ -2,6 +2,7 @@ name: fcPermissions
 description: Groups and permissions, for any plugin
 version: '${project.version}'
 author: Felipe Coletti
+website: https://github.com/felipe-coletti/minecraft-plugins/tree/main/fcPermissions
 
 main: io.github.felipecoletti.fcpermissions.PermissionsPlugin
 api-version: '1.21.11'

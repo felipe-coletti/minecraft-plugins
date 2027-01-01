@@ -2,6 +2,7 @@ name: fcRankUp
 description: Ranks that players buy one after the other
 version: '${project.version}'
 author: Felipe Coletti
+website: https://github.com/felipe-coletti/minecraft-plugins/tree/main/fcRankUp
 
 main: io.github.felipecoletti.fcrankup.RankUpPlugin
 api-version: '1.21.11'

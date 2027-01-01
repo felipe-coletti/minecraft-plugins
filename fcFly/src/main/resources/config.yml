@@ -1,0 +1,5 @@
+# Colors are written with &: https://minecraft.wiki/w/Formatting_codes
+messages:
+  only-players: '&cOnly players can use this command.'
+  enabled: '&aYou can fly now.'
+  disabled: '&7You can no longer fly.'

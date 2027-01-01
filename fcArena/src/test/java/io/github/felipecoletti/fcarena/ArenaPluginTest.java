@@ -6,16 +6,26 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
+import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.FishHook;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.SplashPotion;
+import org.bukkit.entity.ThrownPotion;
 import org.bukkit.entity.Wolf;
+import org.bukkit.event.entity.AreaEffectCloudApplyEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.entity.PotionSplashEvent;
+import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.potion.PotionType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -29,7 +39,10 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -94,6 +107,28 @@ class ArenaPluginTest {
         // What the game says of TNT: the entity is not the player's, but the damage is.
         assertFalse(hits(world.spawn(alice.getLocation(), Wolf.class), alice, bob));
         assertTrue(hits(alice, alice, alice));
+    }
+
+    @Test
+    void harmfulPotionsReachOnlyWhoMayFight() {
+        PlayerMock carol = server.addPlayer("Carol");
+        at(alice, 5);
+        at(bob, 6);
+        at(carol, 15);
+        assertEquals(List.of(1.0, 0.0), splash(PotionType.HARMING, bob, carol));
+        assertEquals(List.of(1.0, 1.0), splash(PotionType.HEALING, bob, carol));
+        assertEquals(List.of(bob), cloud(PotionType.POISON, bob, carol));
+        assertEquals(List.of(bob, carol), cloud(PotionType.HEALING, bob, carol));
+    }
+
+    @Test
+    void aFishingRodPullsOnlyWhoMayFight() {
+        at(alice, 5);
+        at(bob, 6);
+        assertTrue(fishes(bob));
+        at(bob, 15);
+        assertFalse(fishes(bob));
+        assertTrue(fishes(world.spawn(bob.getLocation(), Wolf.class)));
     }
 
     @Test
@@ -162,6 +197,40 @@ class ArenaPluginTest {
         }
 
         return new EntityDamageByEntityEvent(direct, victim, DamageCause.ENTITY_ATTACK, source.build(), 1).callEvent();
+    }
+
+    /** How strongly a potion that Alice threw reaches each player. */
+    private List<Double> splash(PotionType type, PlayerMock... players) {
+        ThrownPotion potion = world.spawn(alice.getLocation(), SplashPotion.class);
+        potion.setShooter(alice);
+        ItemStack item = new ItemStack(Material.SPLASH_POTION);
+        // Not as the base of the potion, which the simulated server leaves out of its effects.
+        item.editMeta(PotionMeta.class, meta ->
+                type.getPotionEffects().forEach(effect -> meta.addCustomEffect(effect, true)));
+        potion.setItem(item);
+        Map<LivingEntity, Double> reached = new HashMap<>();
+        List.of(players).forEach(player -> reached.put(player, 1.0));
+        PotionSplashEvent event = new PotionSplashEvent(potion, null, null, null, reached);
+        event.callEvent();
+
+        return Stream.of(players).map(event::getIntensity).toList();
+    }
+
+    /** The players that a cloud of a potion that Alice threw reaches. */
+    private List<LivingEntity> cloud(PotionType type, PlayerMock... players) {
+        AreaEffectCloud cloud = world.spawn(alice.getLocation(), AreaEffectCloud.class);
+        cloud.setSource(alice);
+        cloud.setBasePotionType(type);
+        AreaEffectCloudApplyEvent event = new AreaEffectCloudApplyEvent(cloud, new ArrayList<>(List.of(players)));
+        event.callEvent();
+
+        return event.getAffectedEntities();
+    }
+
+    private boolean fishes(Entity caught) {
+        FishHook hook = world.spawn(alice.getLocation(), FishHook.class);
+
+        return new PlayerFishEvent(alice, caught, hook, PlayerFishEvent.State.CAUGHT_ENTITY).callEvent();
     }
 
     private boolean leaves(PlayerMock player, TeleportCause cause) {

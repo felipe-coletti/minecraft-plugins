@@ -2,6 +2,7 @@ name: fcEconomy
 description: Player balances, for any plugin that speaks Vault
 version: '${project.version}'
 author: Felipe Coletti
+website: https://github.com/felipe-coletti/minecraft-plugins/tree/main/fcEconomy
 
 main: io.github.felipecoletti.fceconomy.EconomyPlugin
 api-version: '1.21.11'

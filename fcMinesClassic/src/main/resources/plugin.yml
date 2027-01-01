@@ -2,6 +2,7 @@ name: fcMinesClassic
 description: Mines that fill up again, each for who may use it
 version: '${project.version}'
 author: Felipe Coletti
+website: https://github.com/felipe-coletti/minecraft-plugins/tree/main/fcMinesClassic
 
 main: io.github.felipecoletti.fcminesclassic.ClassicMinesPlugin
 api-version: '1.21.11'

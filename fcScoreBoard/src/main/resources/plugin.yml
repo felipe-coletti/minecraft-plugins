@@ -2,6 +2,7 @@ name: fcScoreBoard
 description: A sidebar with what any plugin gives to PlaceholderAPI
 version: '${project.version}'
 author: Felipe Coletti
+website: https://github.com/felipe-coletti/minecraft-plugins/tree/main/fcScoreBoard
 
 main: io.github.felipecoletti.fcscoreboard.ScoreBoardPlugin
 api-version: '1.21.11'

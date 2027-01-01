@@ -2,6 +2,7 @@ name: fcWarp
 description: Places with a name that players go to
 version: '${project.version}'
 author: Felipe Coletti
+website: https://github.com/felipe-coletti/minecraft-plugins/tree/main/fcWarp
 
 main: io.github.felipecoletti.fcwarp.WarpPlugin
 api-version: '1.21.11'

@@ -1,14 +1,17 @@
 name: fcFly
-description: Allows players to fly even in survival mode
-version: '1.0'
+description: Turns flight on and off, in any game mode
+version: '${project.version}'
+author: Felipe Coletti
+website: https://github.com/felipe-coletti/minecraft-plugins/tree/main/fcFly
 
 main: io.github.felipecoletti.fcfly.FlyPlugin
 api-version: '1.18'
 
 commands:
   fly:
-    description: Allows to fly using /fly
+    description: Turns your flight on or off
     usage: /<command>
+    permission: fcfly.fly
 
 permissions:
   fcfly.fly:

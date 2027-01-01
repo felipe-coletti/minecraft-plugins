@@ -18,6 +18,18 @@ Plugins for Minecraft: Java Edition servers, in Java, one folder each. Each one 
 | [fcSpawn](fcSpawn) | Where players arrive, go back to with `/spawn` and come back to when they die. |
 | [fcWarp](fcWarp) | Places with a name that players go to with `/warp`, each open to all or only to some. |
 
+## Installing
+
+Download the `.jar` of each plugin you want from the [releases](https://github.com/felipe-coletti/minecraft-plugins/releases), put it in the server's `plugins/` folder and restart the server. The README of each plugin says what else it needs.
+
+They need [Paper](https://papermc.io) 1.21.11 or newer and don't work on Spigot, except fcFly, made for both from 1.18.2 on.
+
+| Paper | Checked |
+| ----- | ------- |
+| 1.21.11 | Every plugin, with simulated players |
+| 26.1.2 | Every plugin, with simulated players |
+| 26.4.1, a beta | Every plugin starts and its commands work from the console |
+
 ## Building
 
 It needs Java 21 and Maven.
@@ -33,6 +45,14 @@ The versions of the dependencies and of what builds the plugins are in [`pom.xml
 ```bash
 mvn clean verify -Daether.artifactResolver.postProcessor.trustedChecksums.record=true
 ```
+
+## Releasing
+
+1. Raise the version in the `pom.xml` of each plugin that changed.
+2. Create a tag that starts with `v` and push it. GitHub builds and tests everything and drafts a release with every plugin.
+3. Read the draft and publish it.
+
+The same code always gives the same `.jar` with the same version of Java, so anyone can check a published one.
 
 ## Shared code
 

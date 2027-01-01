@@ -37,6 +37,8 @@
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Fixed, so that the same code always gives the same jar and anyone can check a published one. -->
+        <project.build.outputTimestamp>2027-01-01T00:00:00Z</project.build.outputTimestamp>
     </properties>
 
     <repositories>
@@ -135,6 +137,14 @@
             </plugins>
         </pluginManagement>
         <resources>
+            <!-- The license asks to go with every copy, and each jar is one. -->
+            <resource>
+                <directory>${maven.multiModuleProjectDirectory}</directory>
+                <includes>
+                    <include>LICENSE</include>
+                </includes>
+                <targetPath>META-INF</targetPath>
+            </resource>
             <resource>
                 <directory>src/main/resources</directory>
                 <includes>
