@@ -22,6 +22,16 @@ The command runs in the root of the repository and writes the plugin to `fcSkyBl
 
 The permissions are in [`plugin.yml`](src/main/resources/plugin.yml). The size of the islands, what chunks cost, how many players share one, what the chest has and every message are in [`config.yml`](src/main/resources/config.yml). `%fcskyblock_owner%` gives the owner of the player's island and `%fcskyblock_members%` how many share it.
 
+## Changing the island
+
+New islands are copies of `plugins/fcSkyBlock/island.nbt`, in the format of the structure blocks of the game. To use one of your own:
+
+1. Build it in any world, with one block of bedrock, under where players arrive, and one chest. It can have up to 8 blocks to the west and north of the bedrock and 7 to the east and south, so that it fits in the first chunk.
+2. Save it with a structure block, from `/give @s structure_block`.
+3. Copy the file that the game writes, in `generated/minecraft/structures/` of the folder of the world, to `plugins/fcSkyBlock/island.nbt` and restart the server.
+
+The islands that already exist stay as they are. What goes in the chest is in `config.yml`, whatever it had when the map was saved.
+
 ## Decisions
 
 - **A world of its own:** the plugin creates the world and refuses one that already exists, so it never builds over something else. After a `/reload` the world is already there: restart the server instead.
@@ -31,7 +41,7 @@ The permissions are in [`plugin.yml`](src/main/resources/plugin.yml). The size o
 - **Whoever shares it can buy:** the chunk is of the island, not of who paid. It stays when they leave and is lost when the island is abandoned.
 - **Only who shares it changes it:** blocks, chests, animals and items on the ground are closed to everyone else. Monsters can always be fought. Players hurting each other is left to the server.
 - **Nothing gets out:** water, lava, pistons and explosions stop at the border of the island they come from. What is outside every island can't be changed.
-- **A place to come back to:** the middle of the island stands on bedrock, so `/island` always finds ground.
+- **A place to come back to:** the map has one block of bedrock, which goes in the middle of the chunk, so `/island` always finds ground.
 - **A wait between islands:** without it, a player could create one after another only for the chest.
 
 ## Not included
@@ -40,4 +50,4 @@ Portals follow the server's own rules: one lit on an island leads to the server'
 
 ## Tests
 
-The tests cover the rules of the islands and the database. The simulated server they use, [MockBukkit](https://github.com/MockBukkit/MockBukkit), has no world generation or teleport: check the protection and the world on a real server after changing them.
+The tests cover the rules of the islands, the map and the database. The simulated server they use, [MockBukkit](https://github.com/MockBukkit/MockBukkit), has no world generation, structures or teleport: check the protection, a new island and the world on a real server after changing them.

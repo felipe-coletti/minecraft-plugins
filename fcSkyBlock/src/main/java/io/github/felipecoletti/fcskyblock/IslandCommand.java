@@ -1,9 +1,9 @@
 package io.github.felipecoletti.fcskyblock;
 
+import io.github.felipecoletti.fcskyblock.domain.Cell;
 import io.github.felipecoletti.fcskyblock.domain.Island;
 import io.github.felipecoletti.fcskyblock.domain.Islands;
 import io.github.felipecoletti.fcskyblock.domain.Outcome;
-import io.github.felipecoletti.fcskyblock.world.IslandBuilder;
 import io.github.felipecoletti.fcskyblock.world.Travel;
 import io.github.felipecoletti.libraries.messages.Messages;
 import org.bukkit.Server;
@@ -16,6 +16,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -27,12 +28,13 @@ public final class IslandCommand implements TabExecutor {
     private final Server server;
     private final Logger logger;
     private final Islands islands;
-    private final IslandBuilder builder;
+    private final Consumer<Cell> builder;
     private final Travel travel;
     private final Messages messages;
     private final Purchase purchase;
 
-    public IslandCommand(Server server, Logger logger, Islands islands, IslandBuilder builder, Travel travel,
+    /** {@code builder} builds a new island in its cell. */
+    public IslandCommand(Server server, Logger logger, Islands islands, Consumer<Cell> builder, Travel travel,
                          Messages messages, Purchase purchase) {
         this.server = server;
         this.logger = logger;
@@ -102,7 +104,7 @@ public final class IslandCommand implements TabExecutor {
         Island island = islands.of(id).orElseThrow();
 
         try {
-            builder.build(island.cell());
+            builder.accept(island.cell());
         } catch (RuntimeException exception) {
             islands.undoCreation(island);
             throw exception;

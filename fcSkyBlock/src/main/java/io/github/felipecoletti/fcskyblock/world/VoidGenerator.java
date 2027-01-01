@@ -1,5 +1,6 @@
 package io.github.felipecoletti.fcskyblock.world;
 
+import io.github.felipecoletti.fcskyblock.domain.Blueprint;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.Biome;
@@ -30,6 +31,6 @@ public final class VoidGenerator extends ChunkGenerator {
     /** Without it, the server would look for ground that doesn't exist. */
     @Override
     public Location getFixedSpawnLocation(World world, Random random) {
-        return new Location(world, 0, IslandBuilder.GROUND + 1, 0);
+        return new Location(world, 0, Blueprint.BEDROCK_HEIGHT + 3, 0);
     }
 }
