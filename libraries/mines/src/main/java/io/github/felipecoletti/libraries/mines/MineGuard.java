@@ -10,6 +10,8 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockExplodeEvent;
+import org.bukkit.event.block.BlockIgniteEvent;
+import org.bukkit.event.block.BlockIgniteEvent.IgniteCause;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
@@ -17,10 +19,13 @@ import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerBucketFillEvent;
 
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Supplier;
 
 /** Lets only who may use a mine break its blocks and only the staff change anything else in it. */
 public final class MineGuard<M extends Mine> implements Listener {
+    private static final Set<IgniteCause> FROM_MONSTERS = Set.of(IgniteCause.FIREBALL, IgniteCause.EXPLOSION);
+
     private final Supplier<Mines<M>> mines;
     private final Access access;
     private final Kind<M> kind;
@@ -80,6 +85,15 @@ public final class MineGuard<M extends Mine> implements Listener {
             event.setCancelled(true);
         }
     }
+
+    /** What a blaze or a ghast throws. */
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onIgnite(BlockIgniteEvent event) {
+        if (FROM_MONSTERS.contains(event.getCause()) && mine(event.getBlock()).isPresent()) {
+            event.setCancelled(true);
+        }
+    }
+
     private void guard(Cancellable event, Player player, Block block) {
         if (mine(block).isPresent() && !access.mayBuild(player)) {
             refuse(event, player, "no-building");

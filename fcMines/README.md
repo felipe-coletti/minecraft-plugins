@@ -35,6 +35,7 @@ To change a mine later, the staff uses creative mode: what they break there does
 - **Only the ores change:** the rest of the place is never touched, so it can be as natural as whoever builds it wants.
 - **Ores are never lost:** each one to bring back is written down before it breaks, so it comes back even if the server crashes or the mine leaves `mines.yml`. If the staff put something else in its place, that stays.
 - **Nobody buried:** until an ore comes back, there is a solid block in its place.
+- **Monsters that spare the place:** a mine may have monsters, born near whoever is in it. Not even creepers and endermen change its blocks, nor those around it. Without them in `mines.yml`, none is born there, no matter how dark it is.
 - **Only what is inside:** explosions and creatures don't break the blocks of a mine either, but what is around it needs a protection plugin. The area may include the whole place.
 
 ## Tests

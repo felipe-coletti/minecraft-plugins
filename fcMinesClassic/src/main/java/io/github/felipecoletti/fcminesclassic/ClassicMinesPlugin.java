@@ -10,6 +10,7 @@ import io.github.felipecoletti.libraries.mines.Access;
 import io.github.felipecoletti.libraries.mines.MineCommand;
 import io.github.felipecoletti.libraries.mines.MineGuard;
 import io.github.felipecoletti.libraries.mines.Mines;
+import io.github.felipecoletti.libraries.mines.MonsterSpawner;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -25,12 +26,14 @@ import java.util.SplittableRandom;
 public class ClassicMinesPlugin extends JavaPlugin {
     private static final String MINES = "mines.yml";
     private static final int TICKS_PER_SECOND = 20;
+    private static final int TICKS_BETWEEN_MONSTERS = 40;
 
     private final Access access = new Access("fcminesclassic");
 
     private SqliteApprovals approvals;
     private Refills refills;
     private Filler filler;
+    private MonsterSpawner<ClassicMine> spawner;
 
     @Override
     public void onEnable() {
@@ -61,6 +64,9 @@ public class ClassicMinesPlugin extends JavaPlugin {
         Objects.requireNonNull(getCommand("classicmine")).setExecutor(
                 new MineCommand<>(getServer(), refills::mines, access, kind, this::reloadMines, messages));
         getServer().getPluginManager().registerEvents(new MineGuard<>(refills::mines, access, kind, messages), this);
+        spawner = new MonsterSpawner<>(getServer(), refills::mines, new SplittableRandom());
+        getServer().getPluginManager().registerEvents(spawner, this);
+        getServer().getScheduler().runTaskTimer(this, spawner, TICKS_BETWEEN_MONSTERS, TICKS_BETWEEN_MONSTERS);
         // The first time only after every plugin has started: some of them load worlds.
         getServer().getScheduler().runTaskTimer(this, filler::fillDue, 1, TICKS_PER_SECOND);
 
@@ -71,6 +77,10 @@ public class ClassicMinesPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (spawner != null) {
+            spawner.clear();
+        }
+
         if (filler != null) {
             filler.cancelAll();
         }

@@ -136,7 +136,7 @@ class MinesPluginTest {
     void aWrongFileKeepsTheMines() throws IOException {
         reload("a: {" + MINE + "}");
         assertEquals("Nothing changed. In mines.yml, a has \"x\", which is none of arrival, from, meanwhile, "
-                + "ores, seconds, to, world", reload("a: {x: 1}"));
+                + "monster-limit, monsters, ores, seconds, to, world", reload("a: {x: 1}"));
         assertTrue(breakBlock(0, 0, 0));
     }
 

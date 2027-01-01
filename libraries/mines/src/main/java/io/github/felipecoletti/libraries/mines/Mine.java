@@ -11,6 +11,8 @@ public interface Mine {
 
     Place arrival();
 
+    Monsters monsters();
+
     /** Whether who arrives at it has the feet or the head in an area. */
     default boolean arrivesIn(Area other) {
         int x = (int) Math.floor(arrival().x());
