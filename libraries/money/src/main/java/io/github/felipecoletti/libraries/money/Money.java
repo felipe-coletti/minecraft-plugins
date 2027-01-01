@@ -1,8 +1,7 @@
-package io.github.felipecoletti.fcshop.server;
+package io.github.felipecoletti.libraries.money;
 
-import io.github.felipecoletti.fcshop.domain.Wallet;
 import net.milkbowl.vault.economy.Economy;
-import org.bukkit.entity.Player;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.plugin.ServicesManager;
 
 import java.math.BigDecimal;
@@ -31,10 +30,18 @@ public final class Money {
     }
 
     public String format(BigDecimal amount) {
-        return economy().format(amount.doubleValue());
+        return format(amount.doubleValue());
     }
 
-    public Wallet wallet(Player player) {
+    public String format(double amount) {
+        return economy().format(amount);
+    }
+
+    public double balance(OfflinePlayer player) {
+        return economy().getBalance(player);
+    }
+
+    public Wallet wallet(OfflinePlayer player) {
         return new Wallet() {
             @Override
             public int decimals() {
@@ -63,8 +70,8 @@ public final class Money {
         };
     }
 
-    // An exception of the other plugin counts as a refusal, so items already taken are still returned.
-    private boolean confirmed(String action, Player player, BooleanSupplier change) {
+    // An exception of the other plugin counts as a refusal, so what was exchanged for the money is still returned.
+    private boolean confirmed(String action, OfflinePlayer player, BooleanSupplier change) {
         RuntimeException cause = null;
 
         try {

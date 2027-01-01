@@ -3,12 +3,12 @@ package io.github.felipecoletti.fcskyblock.domain;
 /** A place for one island. The world is a grid of them and each island is in the middle of its own. */
 public record Cell(int x, int z) {
     /**
-     * The side of a cell, in blocks. Not an option, because changing it would move every island. With the largest
-     * radius, 200, neighbors are still over 100 blocks apart.
+     * The side of a cell, in blocks. Not an option, because changing it would move every island.
      */
     public static final int SIZE = 512;
 
-    // Puts the center of the cell in the middle of a chunk, so that a new island fits in a single one.
+    // Puts the center of the cell in the middle of a chunk, so that a new island fits in a single one and has as many
+    // chunks to each side.
     private static final int OFFSET = 8;
 
     /** The cell of the island with this number, from one on, in a spiral around the center of the world. */
@@ -52,8 +52,18 @@ public record Cell(int x, int z) {
         return z * SIZE + OFFSET;
     }
 
-    /** Whether a block is at most {@code radius} blocks from the center, in each direction. */
-    public boolean covers(int blockX, int blockZ, int radius) {
-        return Math.abs(blockX - centerX()) <= radius && Math.abs(blockZ - centerZ()) <= radius;
+    /** The chunk of the island that a block is in. */
+    Plot plotAt(int blockX, int blockZ) {
+        return new Plot((blockX >> 4) - (centerX() >> 4), (blockZ >> 4) - (centerZ() >> 4));
+    }
+
+    /** The lowest x of the blocks of a chunk. */
+    public int firstX(Plot plot) {
+        return ((centerX() >> 4) + plot.x()) << 4;
+    }
+
+    /** The lowest z of the blocks of a chunk. */
+    public int firstZ(Plot plot) {
+        return ((centerZ() >> 4) + plot.z()) << 4;
     }
 }

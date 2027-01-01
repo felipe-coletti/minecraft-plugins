@@ -1,5 +1,7 @@
 package io.github.felipecoletti.fcrankup.domain;
 
+import io.github.felipecoletti.libraries.money.Wallet;
+
 import java.util.Optional;
 
 /** How an attempt to buy the next rank ended. */

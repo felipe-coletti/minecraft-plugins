@@ -6,7 +6,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -38,10 +37,13 @@ class CellTest {
     }
 
     @Test
-    void coversUpToTheRadius() {
-        Cell cell = new Cell(-1, 1);
-        assertTrue(cell.covers(cell.centerX() - 100, cell.centerZ() + 100, 100));
-        assertFalse(cell.covers(cell.centerX() - 101, cell.centerZ(), 100));
-        assertFalse(cell.covers(cell.centerX(), cell.centerZ() + 101, 100));
+    void theIslandIsBuiltInTheMiddleChunk() {
+        for (Cell cell : new Cell[] {new Cell(0, 0), new Cell(-3, 2)}) {
+            assertEquals(new Plot(0, 0), cell.plotAt(cell.centerX() - 8, cell.centerZ() + 7));
+            assertEquals(new Plot(-1, 1), cell.plotAt(cell.centerX() - 9, cell.centerZ() + 8));
+            Plot plot = new Plot(-2, 3);
+            assertEquals(plot, cell.plotAt(cell.firstX(plot), cell.firstZ(plot)));
+            assertEquals(plot, cell.plotAt(cell.firstX(plot) + 15, cell.firstZ(plot) + 15));
+        }
     }
 }

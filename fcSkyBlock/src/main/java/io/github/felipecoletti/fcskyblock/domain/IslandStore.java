@@ -19,6 +19,8 @@ public interface IslandStore {
 
     void removeMember(UUID player);
 
+    void addPlot(long island, Plot plot);
+
     void delete(long island);
 
     /** Deletes an island that could not be built, as if its owner had never created it. */

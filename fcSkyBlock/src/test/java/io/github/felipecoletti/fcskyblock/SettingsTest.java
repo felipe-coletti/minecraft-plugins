@@ -1,6 +1,8 @@
 package io.github.felipecoletti.fcskyblock;
 
+import io.github.felipecoletti.fcskyblock.domain.Growth;
 import org.bukkit.Material;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
@@ -13,6 +15,7 @@ import org.mockbukkit.mockbukkit.MockBukkit;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Objects;
@@ -46,11 +49,27 @@ class SettingsTest {
         assertEquals(new ItemStack(Material.LAVA_BUCKET), settings.chest().getFirst());
     }
 
+    @Test
+    void whatTheFileDoesNotSayIsAsShipped() throws InvalidConfigurationException {
+        YamlConfiguration file = new YamlConfiguration();
+        file.loadFromString("{world: skyblock, chunks: {start: 5}, max-members: 4, hours-between-islands: 24}");
+        file.setDefaults(config);
+        Growth growth = Settings.read(file).rules().growth();
+        assertEquals(new Growth(5, 13, new BigDecimal("1000.0"), new BigDecimal("100.0")), growth);
+    }
+
     @ParameterizedTest
     @CsvSource({
         "world, ../world",
-        "radius, 201",
-        "radius, 0",
+        "radius, 100",
+        "chunks.start, 0",
+        "chunks.start, 2",
+        "chunks.start, 15",
+        "chunks.max, 27",
+        "chunks.start, three",
+        "chunks.price, 0",
+        "chunks.price, cheap",
+        "chunks.price-increase, -1",
         "max-members, 0",
         "hours-between-islands, -1",
         "chest.not_an_item, 1",

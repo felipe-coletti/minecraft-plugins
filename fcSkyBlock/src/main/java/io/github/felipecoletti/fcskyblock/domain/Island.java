@@ -9,10 +9,12 @@ import java.util.UUID;
  *
  * @param number decides where it is, so it is never used again, not even after the island is abandoned
  * @param members who shares it, without the owner
+ * @param bought the chunks it has besides the ones every island starts with
  */
-public record Island(long number, UUID owner, Set<UUID> members) {
+public record Island(long number, UUID owner, Set<UUID> members, Set<Plot> bought) {
     public Island {
         members = Set.copyOf(members);
+        bought = Set.copyOf(bought);
 
         if (members.contains(owner)) {
             throw new IllegalArgumentException("The owner is not one of the members");
@@ -32,17 +34,29 @@ public record Island(long number, UUID owner, Set<UUID> members) {
         return members.size() + 1;
     }
 
+    /** Whether a chunk is part of it, when islands start with a square of this side. */
+    boolean covers(Plot plot, int start) {
+        return plot.isWithin(start) || bought.contains(plot);
+    }
+
+    Island with(Plot plot) {
+        Set<Plot> changed = new HashSet<>(bought);
+        changed.add(plot);
+
+        return new Island(number, owner, members, changed);
+    }
+
     Island with(UUID player) {
         Set<UUID> changed = new HashSet<>(members);
         changed.add(player);
 
-        return new Island(number, owner, changed);
+        return new Island(number, owner, changed, bought);
     }
 
     Island without(UUID player) {
         Set<UUID> changed = new HashSet<>(members);
         changed.remove(player);
 
-        return new Island(number, owner, changed);
+        return new Island(number, owner, changed, bought);
     }
 }

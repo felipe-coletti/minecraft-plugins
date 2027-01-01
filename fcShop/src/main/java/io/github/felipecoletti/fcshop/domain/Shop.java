@@ -1,5 +1,7 @@
 package io.github.felipecoletti.fcshop.domain;
 
+import io.github.felipecoletti.libraries.money.Wallet;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Collection;

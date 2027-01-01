@@ -1,7 +1,9 @@
 package io.github.felipecoletti.fcrankup.domain;
 
+import io.github.felipecoletti.libraries.money.Wallet;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -11,8 +13,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class PromotionTest {
-    private static final Rank MINER = new Rank("miner", "Miner", 10);
-    private static final Rank KING = new Rank("king", "King", 100);
+    private static final Rank MINER = new Rank("miner", "Miner", BigDecimal.TEN);
+    private static final Rank KING = new Rank("king", "King", new BigDecimal(100));
     private static final Ladder LADDER = new Ladder("Novice", List.of(MINER, KING));
 
     private final FakeWallet wallet = new FakeWallet();
@@ -69,11 +71,10 @@ class PromotionTest {
 
     @Test
     void refusesInvalidLadders() {
-        assertInvalid(() -> new Rank("miner", "Miner", 0));
-        assertInvalid(() -> new Rank("miner", "Miner", Double.NaN));
-        assertInvalid(() -> new Rank("", "Miner", 1));
+        assertInvalid(() -> new Rank("miner", "Miner", BigDecimal.ZERO));
+        assertInvalid(() -> new Rank("", "Miner", BigDecimal.ONE));
         assertInvalid(() -> new Ladder("Novice", List.of()));
-        assertInvalid(() -> new Ladder("Novice", List.of(MINER, new Rank("MINER", "Other", 1))));
+        assertInvalid(() -> new Ladder("Novice", List.of(MINER, new Rank("MINER", "Other", BigDecimal.ONE))));
         assertInvalid(() -> new Ladder("Miner", List.of(MINER)));
     }
 
@@ -91,28 +92,33 @@ class PromotionTest {
         private boolean refusesDeposits;
 
         @Override
-        public boolean has(double amount) {
-            return balance >= amount;
+        public int decimals() {
+            return 2;
         }
 
         @Override
-        public boolean withdraw(double amount) {
+        public boolean has(BigDecimal amount) {
+            return balance >= amount.doubleValue();
+        }
+
+        @Override
+        public boolean withdraw(BigDecimal amount) {
             if (refusesWithdrawals) {
                 return false;
             }
 
-            balance -= amount;
+            balance -= amount.doubleValue();
 
             return true;
         }
 
         @Override
-        public boolean deposit(double amount) {
+        public boolean deposit(BigDecimal amount) {
             if (refusesDeposits) {
                 return false;
             }
 
-            balance += amount;
+            balance += amount.doubleValue();
 
             return true;
         }
