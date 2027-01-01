@@ -22,7 +22,7 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-class PlaceTest {
+class PlacesTest {
     @TempDir
     private Path folder;
     private ServerMock server;
@@ -46,14 +46,14 @@ class PlaceTest {
         assertEquals(Set.of(), PlaceFile.read(file).getKeys(false));
 
         YamlConfiguration yaml = new YamlConfiguration();
-        Place.at(location).write(yaml);
+        Places.write(Places.of(location), yaml);
         PlaceFile.write(file, yaml);
-        assertEquals(Optional.of(location), Place.read(PlaceFile.read(file)).in(server));
+        assertEquals(Optional.of(location), Places.locate(Places.read(PlaceFile.read(file)), server));
     }
 
     @Test
     void isNowhereWhileItsWorldIsNotLoaded() {
-        assertEquals(Optional.empty(), new Place("gone", 1, 2, 3, 0, 0).in(server));
+        assertEquals(Optional.empty(), Places.locate(new Place("gone", 1, 2, 3, 0, 0), server));
     }
 
     @ParameterizedTest
@@ -66,7 +66,7 @@ class PlaceTest {
     void refusesWhatIsNotAPlace(String text) throws InvalidConfigurationException {
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.loadFromString(text);
-        assertThrows(IllegalArgumentException.class, () -> Place.read(yaml));
+        assertThrows(IllegalArgumentException.class, () -> Places.read(yaml));
     }
 
     @Test

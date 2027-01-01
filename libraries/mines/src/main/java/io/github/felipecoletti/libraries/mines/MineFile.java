@@ -1,5 +1,7 @@
 package io.github.felipecoletti.libraries.mines;
 
+import io.github.felipecoletti.libraries.places.Area;
+import io.github.felipecoletti.libraries.places.Coordinates;
 import io.github.felipecoletti.libraries.yaml.StrictYaml;
 
 import java.util.ArrayList;
@@ -14,7 +16,6 @@ import java.util.regex.Pattern;
 public final class MineFile {
     private static final Pattern NAME = Pattern.compile("[a-z0-9_-]+");
     private static final Set<String> COMMON = Set.of("world", "from", "to", "arrival");
-    private static final int MAX_COORDINATE = 30_000_000;
 
     private MineFile() {
     }
@@ -42,43 +43,9 @@ public final class MineFile {
 
         Map<?, ?> options = StrictYaml.map(content, name, known);
 
-        if (!(options.get("world") instanceof String world)) {
-            throw new IllegalArgumentException(name + " needs the name of its world");
-        }
+        Area area = Coordinates.area(options, name);
 
-        Area area = Area.between(world, corner(options.get("from"), name + ", from"),
-                corner(options.get("to"), name + ", to"));
-
-        return new MineEntry(name, area, arrival(options.get("arrival"), name), options);
-    }
-
-    private static int[] corner(Object content, String place) {
-        List<Double> numbers = numbers(content, place, 3);
-
-        if (numbers.stream().anyMatch(number -> number != Math.rint(number))) {
-            throw new IllegalArgumentException(place + " needs whole numbers");
-        }
-
-        return numbers.stream().mapToInt(Double::intValue).toArray();
-    }
-
-    private static Arrival arrival(Object content, String name) {
-        List<Double> numbers = numbers(content, name + ", arrival", 5);
-
-        return new Arrival(numbers.get(0), numbers.get(1), numbers.get(2), numbers.get(3).floatValue(),
-                numbers.get(4).floatValue());
-    }
-
-    private static List<Double> numbers(Object content, String place, int size) {
-        if (content instanceof List<?> list && list.size() == size && list.stream().allMatch(MineFile::isCoordinate)) {
-            return list.stream().map(number -> ((Number) number).doubleValue()).toList();
-        }
-
-        throw new IllegalArgumentException(place + " needs " + size + " numbers, as in the example");
-    }
-
-    private static boolean isCoordinate(Object content) {
-        // False also for what is not a number, which compares as false with everything.
-        return content instanceof Number number && Math.abs(number.doubleValue()) <= MAX_COORDINATE;
+        return new MineEntry(name, area, Coordinates.place(options.get("arrival"), area.world(), name + ", arrival"),
+                options);
     }
 }

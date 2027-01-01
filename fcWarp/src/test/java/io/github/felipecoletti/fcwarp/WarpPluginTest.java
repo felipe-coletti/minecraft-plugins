@@ -1,6 +1,7 @@
 package io.github.felipecoletti.fcwarp;
 
 import io.github.felipecoletti.libraries.places.Place;
+import io.github.felipecoletti.libraries.places.Places;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Location;
 import org.junit.jupiter.api.AfterEach;
@@ -101,7 +102,7 @@ class WarpPluginTest {
     void saysSoWhenTheWorldIsGone() throws IOException {
         Warps warps = new Warps(folder.resolve("warps.yml"));
         warps.set("old", new Place("gone", 1, 2, 3, 0, 0));
-        assertEquals(Optional.empty(), warps.find("old").orElseThrow().in(server));
+        assertEquals(Optional.empty(), Places.locate(warps.find("old").orElseThrow(), server));
     }
 
     @ParameterizedTest

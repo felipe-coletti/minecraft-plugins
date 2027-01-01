@@ -1,7 +1,7 @@
 package io.github.felipecoletti.fcwarp;
 
 import io.github.felipecoletti.libraries.messages.Messages;
-import io.github.felipecoletti.libraries.places.Place;
+import io.github.felipecoletti.libraries.places.Places;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -58,7 +58,7 @@ final class EditCommand implements TabExecutor {
             return;
         }
 
-        warps.set(name, Place.at(player.getLocation()));
+        warps.set(name, Places.of(player.getLocation()));
         access.declare(name);
         messages.send(player, "set", warp);
     }

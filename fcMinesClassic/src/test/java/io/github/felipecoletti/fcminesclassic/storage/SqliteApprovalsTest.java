@@ -1,6 +1,6 @@
 package io.github.felipecoletti.fcminesclassic.storage;
 
-import io.github.felipecoletti.libraries.mines.Area;
+import io.github.felipecoletti.libraries.places.Area;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

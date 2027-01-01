@@ -2,6 +2,7 @@ package io.github.felipecoletti.fcwarp;
 
 import io.github.felipecoletti.libraries.messages.Messages;
 import io.github.felipecoletti.libraries.places.Place;
+import io.github.felipecoletti.libraries.places.Places;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
@@ -66,7 +67,7 @@ final class WarpCommand implements TabExecutor {
             return;
         }
 
-        Optional<Location> location = place.get().in(player.getServer());
+        Optional<Location> location = Places.locate(place.get(), player.getServer());
 
         if (location.isEmpty()) {
             messages.send(player, "failed", warp);

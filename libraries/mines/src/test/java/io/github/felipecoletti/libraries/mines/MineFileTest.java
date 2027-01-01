@@ -1,5 +1,7 @@
 package io.github.felipecoletti.libraries.mines;
 
+import io.github.felipecoletti.libraries.places.Area;
+import io.github.felipecoletti.libraries.places.Place;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -21,7 +23,7 @@ class MineFileTest {
         Mines<Plain> mines = parse("b: {" + MINE + ", size: 3}\na: {" + MINE.replace("w,", "v,") + ", size: 4}");
         assertEquals(List.of("b", "a"), mines.all().stream().map(Plain::name).toList());
         Plain mine = mines.find("B").orElseThrow();
-        assertEquals(new Plain("b", new Area("w", 0, 0, 0, 9, 9, 9), new Arrival(5.5, 10, 5, 90, 0), 3), mine);
+        assertEquals(new Plain("b", new Area("w", 0, 0, 0, 9, 9, 9), new Place("w", 5.5, 10, 5, 90, 0), 3), mine);
         assertEquals(Optional.of(mine), mines.at("w", 9, 0, 9));
         assertEquals(Optional.empty(), mines.at("w", 9, 0, 10));
         assertEquals(List.of(), parse("# only comments").all());
@@ -68,6 +70,6 @@ class MineFileTest {
                 new Plain(entry.name(), entry.area(), entry.arrival(), entry.whole("size", 1, 9)));
     }
 
-    private record Plain(String name, Area area, Arrival arrival, int size) implements Mine {
+    private record Plain(String name, Area area, Place arrival, int size) implements Mine {
     }
 }

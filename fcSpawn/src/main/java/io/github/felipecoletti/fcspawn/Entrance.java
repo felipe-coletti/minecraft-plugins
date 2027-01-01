@@ -1,5 +1,6 @@
 package io.github.felipecoletti.fcspawn;
 
+import io.github.felipecoletti.libraries.places.Places;
 import io.papermc.paper.event.player.AsyncPlayerSpawnLocationEvent;
 import org.bukkit.Location;
 import org.bukkit.Server;
@@ -39,6 +40,6 @@ final class Entrance implements Listener {
     }
 
     private Optional<Location> place() {
-        return file.spawn().flatMap(spawn -> spawn.in(server));
+        return file.spawn().flatMap(spawn -> Places.locate(spawn, server));
     }
 }

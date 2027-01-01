@@ -2,6 +2,7 @@ package io.github.felipecoletti.fcspawn;
 
 import io.github.felipecoletti.libraries.places.Place;
 import io.github.felipecoletti.libraries.places.PlaceFile;
+import io.github.felipecoletti.libraries.places.Places;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.IOException;
@@ -22,7 +23,7 @@ final class SpawnFile {
         YamlConfiguration yaml = PlaceFile.read(file);
 
         if (!yaml.getKeys(false).isEmpty()) {
-            spawn = Place.read(yaml);
+            spawn = Places.read(yaml);
         }
     }
 
@@ -34,7 +35,7 @@ final class SpawnFile {
     void set(Place replacement) throws IOException {
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.options().setHeader(List.of(HEADER));
-        replacement.write(yaml);
+        Places.write(replacement, yaml);
         PlaceFile.write(file, yaml);
         spawn = replacement;
     }

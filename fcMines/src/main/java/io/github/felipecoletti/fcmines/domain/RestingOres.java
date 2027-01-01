@@ -1,7 +1,7 @@
 package io.github.felipecoletti.fcmines.domain;
 
-import io.github.felipecoletti.libraries.mines.Area;
 
+import io.github.felipecoletti.libraries.places.Area;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.HashMap;
@@ -16,7 +16,7 @@ import java.util.Map;
 public final class RestingOres {
     private final RestStore store;
     private final Clock clock;
-    private final Map<Place, Rest> rests = new HashMap<>();
+    private final Map<Spot, Rest> rests = new HashMap<>();
 
     public RestingOres(RestStore store, Clock clock) {
         this.store = store;
@@ -24,7 +24,7 @@ public final class RestingOres {
         store.load().forEach(rest -> rests.put(rest.place(), rest));
     }
 
-    public void add(Place place, String ore, String meanwhile, Duration after) {
+    public void add(Spot place, String ore, String meanwhile, Duration after) {
         put(new Rest(place, ore, meanwhile, clock.instant().plus(after)));
     }
 
@@ -42,7 +42,7 @@ public final class RestingOres {
     }
 
     /** Leaves the place as it is now, for good. */
-    public void forget(Place place) {
+    public void forget(Spot place) {
         if (rests.containsKey(place)) {
             store.delete(place);
             rests.remove(place);

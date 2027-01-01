@@ -1,8 +1,8 @@
 package io.github.felipecoletti.fcminesclassic.domain;
 
-import io.github.felipecoletti.libraries.mines.Area;
-import io.github.felipecoletti.libraries.mines.Arrival;
 import io.github.felipecoletti.libraries.mines.Mines;
+import io.github.felipecoletti.libraries.places.Area;
+import io.github.felipecoletti.libraries.places.Place;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RefillsTest {
     private static final Mixture STONE = new Mixture(Map.of("stone", 1));
-    private static final Arrival OUTSIDE = new Arrival(0, 100, 0, 0, 0);
+    private static final Place OUTSIDE = new Place("world", 0, 100, 0, 0, 0);
 
     // 100 blocks.
     private final ClassicMine mine = mine("a", Area.between("world", new int[] {9, 0, 9}, new int[] {0, 0, 0}));
