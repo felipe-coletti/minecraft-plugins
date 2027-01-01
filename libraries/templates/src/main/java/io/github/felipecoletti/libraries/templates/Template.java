@@ -1,4 +1,4 @@
-package io.github.felipecoletti.fcscoreboard;
+package io.github.felipecoletti.libraries.templates;
 
 import java.util.ArrayList;
 import java.util.List;

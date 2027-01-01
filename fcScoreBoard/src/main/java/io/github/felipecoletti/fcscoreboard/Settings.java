@@ -1,5 +1,7 @@
 package io.github.felipecoletti.fcscoreboard;
 
+import io.github.felipecoletti.libraries.templates.Renderer;
+import io.github.felipecoletti.libraries.templates.Template;
 import net.kyori.adventure.text.minimessage.ParsingException;
 import org.bukkit.configuration.ConfigurationSection;
 

@@ -16,6 +16,7 @@
         <module>libraries/mines</module>
         <module>libraries/money</module>
         <module>libraries/storage</module>
+        <module>libraries/templates</module>
         <module>libraries/yaml</module>
         <module>fcEconomy</module>
         <module>fcFly</module>

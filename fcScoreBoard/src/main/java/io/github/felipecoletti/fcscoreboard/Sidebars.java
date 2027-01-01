@@ -1,5 +1,6 @@
 package io.github.felipecoletti.fcscoreboard;
 
+import io.github.felipecoletti.libraries.templates.Renderer;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Server;
 import org.bukkit.entity.Player;
