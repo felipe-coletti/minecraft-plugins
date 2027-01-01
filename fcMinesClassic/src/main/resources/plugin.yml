@@ -1,0 +1,26 @@
+name: fcMinesClassic
+description: Mines that fill up again, each for who may use it
+version: '${project.version}'
+author: Felipe Coletti
+
+main: io.github.felipecoletti.fcminesclassic.ClassicMinesPlugin
+api-version: '1.21.11'
+softdepend: [PlaceholderAPI]
+
+commands:
+  classicmine:
+    description: Shows the mines or goes to one
+    usage: /<command> [mine]
+    aliases: [classicmines]
+    permission: fcminesclassic.use
+
+permissions:
+  fcminesclassic.use:
+    description: Allows to see the mines and to go to those one may use
+    default: true
+  fcminesclassic.build:
+    description: Allows to build in the mines
+    default: op
+  fcminesclassic.admin:
+    description: Allows to fill the mines and to read them again, with /classicmine refill <mine> and /classicmine reload
+    default: op

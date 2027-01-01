@@ -1,7 +1,5 @@
 package io.github.felipecoletti.fcmines;
 
-import io.github.felipecoletti.fcmines.domain.Area;
-import io.github.felipecoletti.fcmines.domain.ClassicMine;
 import io.github.felipecoletti.fcmines.domain.NaturalMine;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.GameMode;
@@ -25,7 +23,6 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.time.Duration;
-import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -33,12 +30,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The file and what players meet, on a simulated server that doesn't fill mines. */
+/** The file and what players meet, on a simulated server. */
 class MinesPluginTest {
-    private static final String CLASSIC = "mode: classic, world: w, from: [9, 9, 9], to: [0, 0, 0], arrival: [5, 10, 5, 90, 0], "
-            + "blocks: {stone: 3, coal_ore: 1}, minutes: 10";
-
-    private static final String NATURAL = "mode: natural, world: w, from: [0, 0, 0], to: [9, 9, 9], arrival: [5, 5, 5, 0, 0], "
+    private static final String MINE = "world: w, from: [0, 0, 0], to: [9, 9, 9], arrival: [5, 5, 5, 0, 0], "
             + "ores: [coal_ore, iron_ore], seconds: 60";
 
     private ServerMock server;
@@ -62,44 +56,7 @@ class MinesPluginTest {
 
     @Test
     void readsAMine() {
-        ClassicMine mine = MinesFile.parse("a: {" + CLASSIC + "}").classic().getFirst();
-        assertEquals(new Area("w", 0, 0, 0, 9, 9, 9), mine.area());
-        assertEquals(Duration.ofMinutes(10), mine.every());
-        assertEquals(0, mine.refillBelow());
-        assertEquals(List.of("stone", "coal_ore"), List.copyOf(mine.mixture().parts().keySet()));
-        assertEquals(List.of(), MinesFile.parse("# only comments").all());
-    }
-
-    @ParameterizedTest
-    @CsvSource(delimiter = '|', value = {
-        "minutes: 10|minutes: 0|minutes: \"0\" is not a whole number from 1 to 1440",
-        "minutes: 10|minutes: 1.5|is not a whole number",
-        "minutes: 10|minute: 10|which is none of",
-        ", minutes: 10|''|minutes: \"null\" is not",
-        "minutes: 10|minutes: 10, refill-below: 100|refill-below: \"100\"",
-        "world: w, |''|needs the name of its world",
-        "from: [9, 9, 9]|from: [9, 9]|from needs 3 numbers",
-        "from: [9, 9, 9]|from: [9.5, 9, 9]|from needs whole numbers",
-        "from: [9, 9, 9]|from: [.nan, 9, 9]|from needs 3 numbers",
-        "from: [9, 9, 9]|from: [900, 9, 9]|is too big",
-        "from: [9, 9, 9]|from: [199, 99, 199]|is too big",
-        "arrival: [5, 10, 5, 90, 0]|arrival: [5, 9, 5, 90, 0]|players arrive at a inside a",
-        "stone: 3|stnoe: 3|there is no solid block stnoe",
-        "stone: 3|water: 3|there is no solid block water",
-        "stone: 3|stick: 3|there is no solid block stick",
-        "stone: 3|stone: 0|is not a whole number",
-        "'{stone: 3, coal_ore: 1}'|{}|needs blocks"
-    })
-    void refusesWhatItDoesNotUnderstandAndSaysWhy(String right, String wrong, String reason) {
-        assertTrue(CLASSIC.contains(right));
-        String text = "a: {" + CLASSIC.replace(right, wrong) + "}";
-        String message = assertThrows(IllegalArgumentException.class, () -> MinesFile.parse(text)).getMessage();
-        assertTrue(message.contains(reason), message);
-    }
-
-    @Test
-    void readsANaturalMine() {
-        NaturalMine mine = (NaturalMine) MinesFile.parse("a: {" + NATURAL + "}").all().getFirst();
+        NaturalMine mine = MinesFile.parse("a: {" + MINE + "}").all().getFirst();
         assertEquals(Set.of("coal_ore", "iron_ore"), mine.ores());
         assertEquals("stone", mine.meanwhile());
         assertEquals(Duration.ofSeconds(60), mine.after());
@@ -112,21 +69,19 @@ class MinesPluginTest {
         "seconds: 60|seconds: 60, meanwhile: iron_ore|iron_ore can't be an ore and what is in its place",
         "seconds: 60|seconds: 60, meanwhile: air|there is no solid block air",
         "seconds: 60|seconds: 60, blocks: {stone: 1}|which is none of",
-        "mode: natural|mode: classic|which is none of",
-        "mode: natural|mode: other|a needs a mode",
         "'[coal_ore, iron_ore]'|[]|needs ores",
         "'[coal_ore, iron_ore]'|[coal]|there is no solid block coal"
     })
-    void refusesAWrongNaturalMine(String right, String wrong, String reason) {
-        assertTrue(NATURAL.contains(right));
-        String text = "a: {" + NATURAL.replace(right, wrong) + "}";
+    void refusesWhatItDoesNotUnderstandAndSaysWhy(String right, String wrong, String reason) {
+        assertTrue(MINE.contains(right));
+        String text = "a: {" + MINE.replace(right, wrong) + "}";
         String message = assertThrows(IllegalArgumentException.class, () -> MinesFile.parse(text)).getMessage();
         assertTrue(message.contains(reason), message);
     }
 
     @Test
-    void onlyTheOresOfANaturalMineAreBrokenAndComeBack() throws IOException {
-        reload("a: {" + NATURAL + "}");
+    void onlyTheOresAreBrokenAndComeBack() throws IOException {
+        reload("a: {" + MINE + "}");
         world.getBlockAt(1, 1, 1).setType(Material.IRON_ORE);
         world.getBlockAt(2, 1, 1).setType(Material.STONE);
         assertTrue(breakBlock(1, 1, 1));
@@ -134,6 +89,9 @@ class MinesPluginTest {
         alice.addAttachment(plugin, "fcmines.mine.a", true);
         assertTrue(breakBlock(2, 1, 1));
         assertEquals("Only the ores of this mine can be broken.", message(alice));
+        alice.performCommand("mine");
+        assertEquals("Mines", message(alice));
+        assertEquals("- a: each ore comes back in 1:00", message(alice));
 
         mine(1, 1, 1);
         assertEquals(Material.STONE, world.getBlockAt(1, 1, 1).getType());
@@ -146,8 +104,8 @@ class MinesPluginTest {
     }
 
     @Test
-    void theStaffChangesANaturalMineInCreativeMode() throws IOException {
-        reload("a: {" + NATURAL + "}");
+    void theStaffChangesAMineInCreativeMode() throws IOException {
+        reload("a: {" + MINE + "}");
         world.getBlockAt(1, 1, 1).setType(Material.IRON_ORE);
         world.getBlockAt(2, 1, 1).setType(Material.IRON_ORE);
         alice.setOp(true);
@@ -164,26 +122,8 @@ class MinesPluginTest {
     }
 
     @Test
-    void refusesANameThatIsAnAction() {
-        assertThrows(IllegalArgumentException.class, () -> MinesFile.parse("refill: {" + CLASSIC + "}"));
-    }
-
-    @Test
-    void onlyWhoMayUseAMineBreaksItsBlocks() throws IOException {
-        reload("a: {" + CLASSIC + "}");
-        assertTrue(breakBlock(0, 0, 0));
-        assertEquals("You can't use this mine yet.", message(alice));
-        assertFalse(breakBlock(10, 0, 0));
-        alice.addAttachment(plugin, "fcmines.mine.a", true);
-        assertFalse(breakBlock(0, 0, 0));
-        alice.performCommand("mine");
-        assertEquals("Mines", message(alice));
-        assertEquals("- a: 100% left, full again in 0:00", message(alice));
-    }
-
-    @Test
     void onlyTheStaffBuildsInAMine() throws IOException {
-        reload("a: {" + CLASSIC + "}");
+        reload("a: {" + MINE + "}");
         alice.addAttachment(plugin, "fcmines.mine.a", true);
         assertTrue(placeBlock(5, 5, 5));
         assertEquals("You can't build in a mine.", message(alice));
@@ -193,21 +133,10 @@ class MinesPluginTest {
     }
 
     @Test
-    void asksBeforeErasingAnything() throws IOException {
-        reload("a: {" + CLASSIC + "}");
-        world.getBlockAt(5, 5, 5).setType(Material.GOLD_BLOCK);
-        server.getScheduler().performTicks(100);
-        String answer = run("mine refill a");
-        assertTrue(answer.startsWith("This erases everything from 0 0 0 to 9 9 9 in the world w"), answer);
-        assertTrue(answer.endsWith("/mine refill a confirm."), answer);
-        server.getScheduler().performTicks(100);
-        assertEquals(Material.GOLD_BLOCK, world.getBlockAt(5, 5, 5).getType());
-    }
-
-    @Test
     void aWrongFileKeepsTheMines() throws IOException {
-        reload("a: {" + CLASSIC + "}");
-        assertEquals("Nothing changed. In mines.yml, a needs a mode, classic or natural", reload("a: {x: 1}"));
+        reload("a: {" + MINE + "}");
+        assertEquals("Nothing changed. In mines.yml, a has \"x\", which is none of arrival, from, meanwhile, "
+                + "ores, seconds, to, world", reload("a: {x: 1}"));
         assertTrue(breakBlock(0, 0, 0));
     }
 

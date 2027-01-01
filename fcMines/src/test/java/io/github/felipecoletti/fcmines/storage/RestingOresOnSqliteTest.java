@@ -1,9 +1,9 @@
 package io.github.felipecoletti.fcmines.storage;
 
-import io.github.felipecoletti.fcmines.domain.Area;
 import io.github.felipecoletti.fcmines.domain.Place;
 import io.github.felipecoletti.fcmines.domain.Rest;
 import io.github.felipecoletti.fcmines.domain.RestingOres;
+import io.github.felipecoletti.libraries.mines.Area;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

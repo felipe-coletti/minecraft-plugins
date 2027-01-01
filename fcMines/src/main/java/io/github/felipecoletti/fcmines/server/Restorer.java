@@ -20,7 +20,7 @@ public final class Restorer {
     }
 
     /** For an ore that is about to be broken. */
-    void mined(Block block, NaturalMine mine) {
+    public void mined(Block block, NaturalMine mine) {
         // First, for the ore to come back even if the server stops right after.
         resting.add(place(block), block.getBlockData().getAsString(), mine.meanwhile(), mine.after());
         Material meanwhile = Material.matchMaterial(mine.meanwhile());
@@ -33,7 +33,7 @@ public final class Restorer {
     }
 
     /** For a place that the staff changed by hand. */
-    void changed(Block block) {
+    public void changed(Block block) {
         resting.forget(place(block));
     }
 

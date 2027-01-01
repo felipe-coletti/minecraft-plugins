@@ -21,10 +21,6 @@
             <artifactId>paper-api</artifactId>
         </dependency>
         <dependency>
-            <groupId>me.clip</groupId>
-            <artifactId>placeholderapi</artifactId>
-        </dependency>
-        <dependency>
             <groupId>org.xerial</groupId>
             <artifactId>sqlite-jdbc</artifactId>
         </dependency>
@@ -46,6 +42,7 @@
                 <configuration>
                     <sources>
                         <source>../libraries/messages/src/main/java</source>
+                        <source>../libraries/mines/src/main/java</source>
                         <source>../libraries/storage/src/main/java</source>
                         <source>../libraries/yaml/src/main/java</source>
                     </sources>

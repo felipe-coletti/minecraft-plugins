@@ -1,5 +1,9 @@
 package io.github.felipecoletti.fcmines.domain;
 
+import io.github.felipecoletti.libraries.mines.Area;
+import io.github.felipecoletti.libraries.mines.Arrival;
+import io.github.felipecoletti.libraries.mines.Mine;
+
 import java.time.Duration;
 import java.util.Set;
 

@@ -1,5 +1,7 @@
 package io.github.felipecoletti.fcmines.domain;
 
+import io.github.felipecoletti.libraries.mines.Area;
+
 import java.time.Clock;
 import java.time.Duration;
 import java.util.HashMap;

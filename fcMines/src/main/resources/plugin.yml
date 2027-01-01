@@ -1,11 +1,10 @@
 name: fcMines
-description: Mines whose blocks come back, each for who may use it
+description: Mines whose ores come back, each for who may use it
 version: '${project.version}'
 author: Felipe Coletti
 
 main: io.github.felipecoletti.fcmines.MinesPlugin
 api-version: '1.21.11'
-softdepend: [PlaceholderAPI]
 
 commands:
   mine:
@@ -19,8 +18,8 @@ permissions:
     description: Allows to see the mines and to go to those one may use
     default: true
   fcmines.build:
-    description: Allows to build in the mines, in creative mode for the natural ones
+    description: Allows to build in the mines, in creative mode
     default: op
   fcmines.admin:
-    description: Allows to fill the mines and to read them again, with /mine refill <mine> and /mine reload
+    description: Allows to bring the ores back and to read them again, with /mine refill <mine> and /mine reload
     default: op
