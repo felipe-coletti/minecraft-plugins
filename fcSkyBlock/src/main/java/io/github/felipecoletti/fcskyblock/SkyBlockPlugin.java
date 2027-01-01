@@ -27,6 +27,7 @@ public class SkyBlockPlugin extends JavaPlugin {
     private static final String MAP = "island.nbt";
 
     private SqliteIslandStore store;
+    private Creation creation;
 
     @Override
     public void onEnable() {
@@ -83,10 +84,12 @@ public class SkyBlockPlugin extends JavaPlugin {
         Travel travel = new Travel(world);
         Visits visits = new Visits(getServer(), getLogger(), islands, visitors, travel, messages);
 
+        creation = new Creation(islands, cell -> builder.build(world, cell));
+
         getServer().getPluginManager().registerEvents(new Protection(settings.world(), islands, messages), this);
         getServer().getPluginManager().registerEvents(visitors, this);
         Objects.requireNonNull(getCommand("island")).setExecutor(new IslandCommand(getServer(), getLogger(), islands,
-                cell -> builder.build(world, cell), travel, messages, purchase, visits));
+                creation, travel, messages, purchase, visits));
 
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new IslandPlaceholders(getServer(), islands, getPluginMeta().getVersion()).register();
@@ -95,6 +98,10 @@ public class SkyBlockPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (creation != null) {
+            creation.undoUnfinished();
+        }
+
         if (store != null) {
             store.close();
         }

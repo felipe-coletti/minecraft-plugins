@@ -19,6 +19,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.CompletableFuture;
 
 /** Builds new islands, each a copy of the same map, in the format of the structure blocks of the game. */
 public final class IslandBuilder {
@@ -51,7 +52,17 @@ public final class IslandBuilder {
                 items);
     }
 
-    public void build(World world, Cell cell) {
+    /** Builds in the main thread, once the chunks are loaded: waiting for them there would freeze the server. */
+    public CompletableFuture<Void> build(World world, Cell cell) {
+        int chunkX = cell.centerX() >> 4;
+        int chunkZ = cell.centerZ() >> 4;
+
+        // Also the chunks around, which the game looks at when it places blocks on the border.
+        return CompletableFuture.runAsync(() -> place(world, cell), building ->
+                world.getChunksAtAsync(chunkX - 1, chunkZ - 1, chunkX + 1, chunkZ + 1, false, building));
+    }
+
+    private void place(World world, Cell cell) {
         Spot bedrock = blueprint.bedrock();
         Location corner = new Location(world, cell.centerX() - bedrock.x(),
                 Blueprint.BEDROCK_HEIGHT - bedrock.y(), cell.centerZ() - bedrock.z());

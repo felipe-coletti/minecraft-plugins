@@ -20,7 +20,13 @@ public final class Travel {
         int x = cell.centerX();
         int z = cell.centerZ();
 
-        return world.getChunkAtAsync(x >> 4, z >> 4).thenCompose(chunk -> player.teleportAsync(
-                new Location(world, x + 0.5, world.getHighestBlockYAt(x, z) + 1, z + 0.5)));
+        return world.getChunkAtAsync(x >> 4, z >> 4).thenCompose(chunk -> {
+            int ground = world.getHighestBlockYAt(x, z);
+
+            // While the island is still being built, the player would fall out of the world.
+            return ground < world.getMinHeight()
+                    ? CompletableFuture.completedFuture(false)
+                    : player.teleportAsync(new Location(world, x + 0.5, ground + 1, z + 0.5));
+        });
     }
 }

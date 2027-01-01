@@ -1,6 +1,5 @@
 package io.github.felipecoletti.fcskyblock;
 
-import io.github.felipecoletti.fcskyblock.domain.Cell;
 import io.github.felipecoletti.fcskyblock.domain.Island;
 import io.github.felipecoletti.fcskyblock.domain.Islands;
 import io.github.felipecoletti.fcskyblock.domain.Outcome;
@@ -16,12 +15,11 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /** {@code /island} and what comes after it. Alone, it takes the player home. */
-public final class IslandCommand implements TabExecutor {
+final class IslandCommand implements TabExecutor {
     private static final List<String> ACTIONS = List.of("create", "invite", "accept", "kick", "leave", "buy", "visit",
             "open", "close");
     private static final List<String> ACTIONS_ON_PLAYERS = List.of("invite", "accept", "kick", "visit");
@@ -29,19 +27,18 @@ public final class IslandCommand implements TabExecutor {
     private final Server server;
     private final Logger logger;
     private final Islands islands;
-    private final Consumer<Cell> builder;
+    private final Creation creation;
     private final Travel travel;
     private final Messages messages;
     private final Purchase purchase;
     private final Visits visits;
 
-    /** {@code builder} builds a new island in its cell. */
-    public IslandCommand(Server server, Logger logger, Islands islands, Consumer<Cell> builder, Travel travel,
-                         Messages messages, Purchase purchase, Visits visits) {
+    IslandCommand(Server server, Logger logger, Islands islands, Creation creation, Travel travel,
+                  Messages messages, Purchase purchase, Visits visits) {
         this.server = server;
         this.logger = logger;
         this.islands = islands;
-        this.builder = builder;
+        this.creation = creation;
         this.travel = travel;
         this.messages = messages;
         this.purchase = purchase;
@@ -107,16 +104,14 @@ public final class IslandCommand implements TabExecutor {
             return;
         }
 
-        Island island = islands.of(id).orElseThrow();
-
-        try {
-            builder.accept(island.cell());
-        } catch (RuntimeException exception) {
-            islands.undoCreation(island);
-            throw exception;
-        }
-
-        goHome(player, "created");
+        creation.build(islands.of(id).orElseThrow()).whenComplete((built, failure) -> {
+            if (failure == null) {
+                goHome(player, "created");
+            } else {
+                logger.log(Level.SEVERE, "Could not build the island of " + player.getName(), failure);
+                messages.send(player, "creation-failed");
+            }
+        });
     }
 
     private void invite(Player player, String name) {
